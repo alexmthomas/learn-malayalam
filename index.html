@@ -250,6 +250,7 @@ label{font-weight:600;font-size:15px}
 .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px -16px;padding:0 16px}.chips::-webkit-scrollbar{display:none}.chip2{flex:none}
 .drow .ml{flex:0 0 38%;max-width:none}
 .fb{background:none!important;padding:4px 0}
+.seg{display:flex;gap:6px}.sm.on{background:var(--leaf);border-color:var(--leaf);color:#fff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -869,11 +870,19 @@ function touchStreak(){const t=today();if(S.last!==t){S.streak=S.last===yesterda
 function busy(){return view.name==="lesson"||view.name==="wsess"}
 
 /* ---------------- speech ---------------- */
+// Recorded clips (Google Chirp 3 HD voices): CLIPS[i] plays from audio/<f|m>/NNN.mp3. The device's own voice is only a fallback.
+const CLIPS=["അ","ആ","ഇ","ഈ","ഉ","ഊ","എ","ഏ","ഐ","ഒ","ഓ","ഔ","അം","ക","ഗ","ങ","ച","ജ","ഞ","ട","ഡ","ണ","ത","ദ","ന","പ","ബ","മ","യ","ര","ല","വ","സ","ശ","ഷ","ഹ","ള","ഴ","റ","കാ","കി","കീ","കു","കൂ","കെ","കേ","കൈ","കൊ","കോ","ക്","ൻ","ർ","ൽ","ൾ","ൺ","മ്മ","ല്ല","ട്ട","ക്ക","നമസ്കാരം","സുഖമാണോ?","സുഖമാണ്","നന്ദി","ശരി","ക്ഷമിക്കണം","വീണ്ടും കാണാം","അതെ","അല്ല","ഇല്ല","ഞാൻ","നീ","നിങ്ങൾ","അവൻ","അവൾ","അവർ","അമ്മ","അച്ഛൻ","ചേട്ടൻ","ചേച്ചി","അനിയൻ","അനിയത്തി","കുട്ടി","വീട്","പൂച്ച","പട്ടി","വെള്ളം","ചായ","പാൽ","ചോറ്","മീൻ","പഴം","തേങ്ങ","മാങ്ങ","ചക്ക","ഒന്ന്","രണ്ട്","മൂന്ന്","നാല്","അഞ്ച്","ആറ്","ഏഴ്","എട്ട്","ഒമ്പത്","പത്ത്","എന്താണ്?","എവിടെ?","എത്ര?","എപ്പോൾ?","നിങ്ങളുടെ പേര് എന്താണ്?","എന്റെ പേര്  ആണ്","എനിക്ക് മനസ്സിലായില്ല","പതുക്കെ പറയാമോ?","ഇത് വീട് ആണ്","ഇത് എന്റെ അമ്മ ആണ്","എനിക്ക് ചായ വേണം","എനിക്ക് വെള്ളം വേണം","ഞാൻ ചായ കുടിക്കുന്നു","അവൻ ചോറ് കഴിക്കുന്നു","എനിക്ക് മലയാളം കുറച്ച് അറിയാം","ഖ","ഘ","ഛ","ഝ","ഠ","ഢ","ഥ","ധ","ഫ","ഭ","ആന","മരം","ച്ഛ","ചേ","ച്ചി","നി","ത്തി","മകൻ","മകൾ","ഭർത്താവ്","ത്താ","വ്","ഭാര്യ","ഭാ","ര്യ","അപ്പൂപ്പൻ","പ്പൂ","പ്പ","അമ്മൂമ്മ","മ്മൂ","ട്ടി","ആൺകുട്ടി","പെൺകുട്ടി","പെ","കുടുംബം","ടും","ബം","സുഹൃത്ത്","സു","ഹൃ","ത്ത്","ആൾ","അധ്യാപകൻ","ധ്യാ","ഡോക്ടർ","ഡോ","ക്ട","ഞാ","ങ്ങ","നമ്മൾ","ഞങ്ങൾ","ഇത്","ത്","അത്","എന്റെ","ന്റെ","നിന്റെ","വെ","ള്ളം","ചാ","കാപ്പി","പ്പി","പാ","ചോ","റ്","അരി","രി","മീ","ഇറച്ചി","മുട്ട","മു","ഴം","തേ","മാ","ഉപ്പ്","പ്പ്","പഞ്ചസാര","ഞ്ച","സാ","മുളക്","ഉള്ളി","ള്ളി","കറി","റി","ദോശ","ദോ","ഇഡ്ഡലി","ഡ്ഡ","ലി","പുട്ട്","പു","ട്ട്","അപ്പം","പ്പം","ഭക്ഷണം","ക്ഷ","ണം","മധുരം","ധു","രം","വീ","ട്","മുറി","വാതിൽ","വാ","തി","ജനൽ","കസേര","സേ","മേശ","മേ","കട്ടിൽ","പുസ്തകം","സ്ത","കം","പേന","പേ","കത്ത്","പണം","കുട","താക്കോൽ","താ","ക്കോ","വിളക്ക്","വി","ക്ക്","കണ്ണാടി","ണ്ണാ","ടി","വസ്ത്രം","സ്ത്രം","ചെരുപ്പ്","ചെ","രു","തല","മുഖം","ഖം","കണ്ണ്","ണ്ണ്","മൂക്ക്","മൂ","ചെവി","വായ","പല്ല്","ല്ല്","മുടി","വിരൽ","കാൽ","വയറ്","ഹൃദയം","യം","പൂവ്","പൂ","ഇല","മഴ","വെയിൽ","യി","കാറ്റ്","റ്റ്","കടൽ","പുഴ","കായൽ","മല","ആകാശം","ശം","സൂര്യൻ","സൂ","ചന്ദ്രൻ","ന്ദ്ര","നക്ഷത്രം","ത്രം","ഭൂമി","ഭൂ","മി","തീ","മണ്ണ്","കല്ല്","ച്ച","പശു","ശു","ആട്","കോഴി","ഴി","പക്ഷി","ക്ഷി","കാക്ക","പാമ്പ്","മ്പ്","കുരങ്ങൻ","കടുവ","ടു","കുതിര","എലി","തവള","ഉറുമ്പ്","റു","ന്ന്","ണ്ട്","നാ","ല്","ഞ്ച്","ഴ്","മ്പ","ഇരുപത്","നൂറ്","നൂ","ആയിരം","ഇന്ന്","ഇന്നലെ","ന്ന","ലെ","നാളെ","ളെ","ഇപ്പോൾ","പ്പോ","പിന്നെ","പി","ന്നെ","രാവിലെ","രാ","ഉച്ച","വൈകുന്നേരം","വൈ","ന്നേ","രാത്രി","ത്രി","ദിവസം","ദി","സം","ആഴ്ച","ഴ്ച","മാസം","വർഷം","ഷം","സമയം","മണിക്കൂർ","ണി","ക്കൂ","നിറം","റം","ചുവപ്പ്","ചു","പച്ച","നീല","മഞ്ഞ","ഞ്ഞ","വെള്ള","ള്ള","കറുപ്പ്","നല്ല","ചീത്ത","ചീ","ത്ത","വലിയ","ചെറിയ","പുതിയ","പഴയ","ചൂട്","ചൂ","തണുപ്പ്","ണു","എളുപ്പം","ളു","ബുദ്ധിമുട്ട്","ബു","ദ്ധി","തെറ്റ്","തെ","കൂടുതൽ","കുറച്ച്","ച്ച്","എല്ലാം","ല്ലാം","എരിവ്","വരുക","പോകുക","പോ","കഴിക്കുക","ക്കു","കുടിക്കുക","ഉറങ്ങുക","ങ്ങു","കാണുക","കേൾക്കുക","പറയുക","യു","ചോദിക്കുക","അറിയുക","പഠിക്കുക","ഠി","എഴുതുക","ഴു","തു","വായിക്കുക","ഇരിക്കുക","നിൽക്കുക","നടക്കുക","ഓടുക","കളിക്കുക","ളി","ചെയ്യുക","യ്യു","കൊടുക്കുക","വാങ്ങുക","പാടുക","ചിരിക്കുക","ചി","കരയുക","തുറക്കുക","അടയ്ക്കുക","യ്ക്കു","സ്നേഹിക്കുക","സ്നേ","ഹി","വേണം","വേ","വേണ്ട","ണ്ട","സ്കൂൾ","സ്കൂ","ആശുപത്രി","കട","അമ്പലം","ലം","പള്ളി","റോഡ്","റോ","ഡ്","വഴി","നാട്","നഗരം","ഗ്രാമം","ഗ്രാ","മം","കേരളം","ളം","ബസ്","സ്","തീവണ്ടി","ണ്ടി","വണ്ടി","എന്ത്","ന്ത്","ആര്","ര്","എവിടെ","ടെ","എപ്പോൾ","എങ്ങനെ","നെ","എന്തുകൊണ്ട്","ന്തു","എത്ര","ത്ര","ഏത്","സ്കാ","ന്ദി","ദയവായി","സ്വാഗതം","സ്വാ","തം","ഉണ്ട്","സുഖമാണോ","ണോ","മലയാളം","യാ","ഭാഷ","അക്ഷരം","വാക്ക്","പേര്","കഥ","പാട്ട്","ചോദ്യം","ദ്യം","ഉത്തരം","സഹായം","ഹാ","സ്നേഹം","ഹം","സന്തോഷം","ന്തോ","ജോലി","ജോ","ഋ","അഃ","കൃ","കൗ","൧","൨","൩","൪","൫","൬","൭","൮","൯","൰"];
+const CLIP_IX=new Map(CLIPS.map((t,i)=>[t,i]));
+const VKEY="mlLearn.voice";
+let voiceSex=LS.get(VKEY)==="m"?"m":"f";
+const clipFor=t=>{const i=CLIP_IX.get(String(t).replace("…","").trim());return i==null?null:"audio/"+voiceSex+"/"+String(i).padStart(3,"0")+".mp3"};
+const player=new Audio();player.preload="auto";
 let voice=null;
 const pickVoice=()=>{try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/^ml/i.test(v.lang))||null}catch(e){}};
 if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=()=>{pickVoice();if(!busy())render()}}
-const canSpeak=()=>!!voice;
-const speak=t=>{if(!voice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace("…",""));u.voice=voice;u.lang=voice.lang;u.rate=.8;speechSynthesis.speak(u)}catch(e){}};
+const canSpeak=()=>true;
+const speak=t=>{const c=clipFor(t);if(c){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}player.pause();player.src=c;player.play().catch(()=>{});return}if(!voice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace("…",""));u.voice=voice;u.lang=voice.lang;u.rate=.8;speechSynthesis.speak(u)}catch(e){}};
+const voicePick=()=>`<div class="acct vp"><span>Voice</span><span class="seg">${[["f","Female"],["m","Male"]].map(([k,n])=>`<button class="sm${voiceSex===k?" on":""}" data-act="voice" data-id="${k}" aria-pressed="${voiceSex===k}">${n}</button>`).join("")}</span></div>`;
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
 
 /* ---------------- helpers ---------------- */
@@ -951,6 +960,7 @@ function accountView(){
 <div class="pcard edit"><label for="myname">Your name</label><div class="row"><input id="myname" class="txt" maxlength="30" autocomplete="name" value="${esc(who.name)}"><button class="sm" data-act="myname">Save</button></div><p class="tip" id="namemsg" aria-live="polite" style="margin:6px 0 0">${esc(nameMsg)}</p></div>
 <p class="tip">${n}/${L.length} lessons · ${d.xp||0} XP</p>
 ${loc.map(l=>{const ld=l.p||{};return `<div class="banner"><p style="margin:0 0 8px">Saved on this device before you signed in: <b>${esc(l.name)}</b> (${Object.keys(ld.done||{}).length} lessons, ${ld.xp||0} XP).</p><div class="row"><button class="sm" data-act="gmerge" data-id="${esc(l.id)}">Add it to my progress</button><button class="sm" data-act="gdrop" data-id="${esc(l.id)}">Not mine</button></div></div>`}).join("")}
+${voicePick()}
 <div class="acct"><span>Signed in as <b>${esc(fbUser&&(fbUser.email||fbUser.displayName)||"you")}</b></span><button class="sm" data-act="gout">Sign out</button></div>
 <button class="go" data-act="golearn" style="margin-top:18px">Back to lessons</button></main>`;
 }
@@ -968,6 +978,7 @@ ${conn?`<div class="empty"><p>Loading learners…</p>${slow?`<p class="tip">Stil
 <div class="ls">${list||`<p class="tip">No learners yet.</p>`}</div>
 <form id="addf" class="pcard edit" style="margin-top:14px"><label for="pname">Add a learner</label><div class="row"><input id="pname" class="txt" maxlength="30" autocomplete="off" placeholder="Name"><button class="sm add" type="submit">Add</button></div><p class="tip" id="addmsg"></p></form>
 ${old?`<button class="go alt" data-act="import">Bring in progress from before (${old.xp} XP, ${Object.keys(old.done).length} lessons)</button>`:""}`}
+${voicePick()}
 </main>`;
 }
 function learnView(){
@@ -1687,6 +1698,7 @@ app.addEventListener("click",e=>{
   const act=b.dataset.act,pid=b.dataset.id;
   if(act){
     if(act==="pick")pick(pid);
+    else if(act==="voice"){voiceSex=pid==="m"?"m":"f";LS.set(VKEY,voiceSex);render();speak("നമസ്കാരം")}
     else if(act==="edit"){editId=pid;delId=null;render();const i=document.getElementById("rn-"+pid);if(i)i.focus()}
     else if(act==="cancel"){editId=delId=null;render()}
     else if(act==="del"){delId=pid;render()}
