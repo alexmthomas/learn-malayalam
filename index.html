@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b4a3b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Malayalam">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Learn Malayalam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@500;700;800&family=Noto+Sans+Malayalam:wght@400;500;600&family=Manjari:wght@400;700&family=Chilanka&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07201a);--ink:light-dark(#10231d,#eef5f1);--mute:light-dark(#53665f,#a9bdb5);
+--green:#0b4a3b;--leaf:light-dark(#0f6b52,#3fb58f);--gold:#e3a72b;--gold2:light-dark(#9a6a00,#f2c35c);
+--card:light-dark(#f2f6f3,#0e2d25);--line:light-dark(#d9e3de,#1d4639);--ok:light-dark(#127a4a,#4fd197);--bad:light-dark(#b3261e,#ff8a80);
+--ml:"Baloo Chettan 2","Noto Sans Malayalam","Kartika","Malayalam Sangam MN",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:"Baloo Chettan 2",Inter,sans-serif;line-height:1.05;margin:0}
+.ml{font-family:var(--ml)}
+#app{min-height:100%;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* hero */
+.hero{background:var(--green);color:#fff;position:relative;overflow:hidden}
+.hero{min-height:clamp(270px,42vw,330px)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .t{position:relative;padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,5vw) 24px;max-width:760px;margin:0 auto}
+.hero h1{font-size:clamp(34px,8vw,52px);color:#fff}
+.hero h1 .ml{color:var(--gold);display:block;font-size:clamp(26px,6.5vw,40px);font-weight:700;margin-top:6px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.stats span{background:rgba(0,0,0,.32);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
+
+/* path */
+.unit{margin:26px 0 8px;font-size:22px;color:var(--leaf)}
+.unit small{display:block;font:14px Inter,sans-serif;color:var(--mute);margin-top:4px}
+.ls{display:grid;gap:10px}
+.lesson{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;min-height:76px;width:100%}
+.lesson .g{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 26px/1 var(--ml);background:var(--leaf);color:#fff;padding-top:4px}
+.lesson.done .g{background:var(--gold);color:#3a2600}
+.lesson.lock{opacity:.5}
+.lesson.lock .g{background:var(--line);color:var(--mute)}
+.lesson b{display:block;font-size:17px}
+.lesson span.s{font-size:14px;color:var(--mute)}
+.lesson .st{font-size:14px;color:var(--gold2);font-weight:600;white-space:nowrap}
+.lesson.next{border-color:var(--gold)}
+
+/* tab bar */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs button{min-height:64px;display:grid;place-items:center;gap:0;font-size:13px;font-weight:600;color:var(--mute)}
+nav.tabs button .ml{font-size:24px;line-height:1;padding-top:6px}
+nav.tabs button[aria-current=page]{color:var(--leaf)}
+nav.tabs button[aria-current=page] .ml{color:var(--gold2)}
+
+/* lesson screen */
+.top{display:flex;align-items:center;gap:12px;padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:8px}
+.x{width:44px;height:44px;border-radius:50%;font-size:26px;line-height:1;color:var(--mute)}
+.bar{flex:1;height:14px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .3s}
+.stage{padding-top:12px}
+.kicker{font-size:15px;color:var(--mute);font-weight:600;margin:0 0 10px}
+.flash{background:var(--green);color:#fff;border-radius:26px;padding:28px 20px 24px;text-align:center;position:relative}
+.flash .big{font:700 clamp(72px,24vw,132px)/1.15 var(--ml);color:#fff;word-break:keep-all}
+.flash .big.w{font-size:clamp(40px,12vw,68px)}
+.flash .tr{font-size:26px;font-weight:600;color:var(--gold);margin-top:4px}
+.flash .en{font-size:19px;margin-top:4px}
+.flash .note{font-size:15px;opacity:.85;margin:14px auto 0;max-width:46ch}
+.say{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:rgba(255,255,255,.14);border-radius:99px;padding:10px 18px;min-height:44px;font-weight:600;color:#fff}
+.say svg{width:20px;height:20px}
+.intro{background:var(--card);border-radius:20px;padding:20px;border:2px solid var(--line)}
+.intro h2{font-size:30px;margin-bottom:8px}
+.intro p{margin:8px 0}
+.q{font:700 clamp(54px,18vw,96px)/1.2 var(--ml);text-align:center;margin:8px 0 4px}
+.q.w{font-size:clamp(32px,9vw,52px)}
+.q.en{font-family:"Baloo Chettan 2",Inter,sans-serif;font-size:clamp(28px,7vw,40px)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.opt{background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;min-height:64px;padding:10px 12px;font-size:18px;font-weight:600}
+.opt.ml{font-size:28px;font-weight:700;padding-top:14px}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;border-radius:16px;padding:14px 16px;font-weight:600}
+.fb.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.fb.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.fb .ml{font-size:22px}
+.go{display:block;width:100%;margin-top:18px;background:var(--gold);color:#2b1c00;border-radius:16px;min-height:56px;font-size:18px;font-weight:700;border-bottom:4px solid #b07a10}
+.go.alt{background:var(--card);color:var(--ink);border:2px solid var(--line);border-bottom-width:4px}
+.listen{display:grid;place-items:center;margin:10px auto 0;width:120px;height:120px;border-radius:50%;background:var(--leaf);color:#fff}
+.listen svg{width:56px;height:56px}
+.done-c{text-align:center;padding-top:30px}
+.done-c .ml.big2{font:800 64px/1.1 var(--ml);color:var(--gold2)}
+.done-c h2{font-size:36px;margin:8px 0}
+.done-c .nums{display:flex;justify-content:center;gap:12px;margin:20px 0;flex-wrap:wrap}
+.done-c .nums div{background:var(--card);border-radius:16px;padding:12px 18px;min-width:110px}
+.done-c .nums b{display:block;font-size:30px;color:var(--leaf)}
+
+/* alphabet */
+.ahead{padding-top:calc(22px + env(safe-area-inset-top,0px))}
+.ahead h1{font-size:36px}
+.ahead p{color:var(--mute);margin:6px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:10px}
+.cell{background:var(--card);border:2px solid var(--line);border-radius:14px;min-height:84px;display:grid;place-items:center;padding:6px 2px;text-align:center}
+.cell .ml{font-size:32px;font-weight:700;line-height:1.2}
+.cell small{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.cell.sel{border-color:var(--gold)}
+.detail{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0}
+.detail>div{display:flex;gap:14px;align-items:center;background:var(--green);color:#fff;border-radius:18px;padding:12px 16px}
+.detail .ml{font-size:48px;font-weight:700;line-height:1.1;padding-top:6px}
+.detail p{margin:0;font-size:15px}
+.detail b{color:var(--gold);font-size:18px}
+h2.sec{font-size:22px;margin:22px 0 4px;color:var(--leaf)}
+.tip{font-size:15px;color:var(--mute);margin:4px 0 0}
+.banner.home ol{margin:8px 0;padding-left:22px}.banner.home li{margin:3px 0}.banner.home p{margin:8px 0}.banner.home .s{font-size:14px;opacity:.8}
+.banner{background:color-mix(in srgb,var(--gold) 18%,var(--bg));border-radius:14px;padding:12px 14px;font-size:15px;margin-top:14px}
+.empty{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;text-align:center}
+.empty .ml{font-size:48px;color:var(--gold2);font-weight:700}
+.rlist{display:grid;gap:8px;margin-top:14px}
+.ritem{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:10px 14px}
+.ritem .ml{font-size:24px;font-weight:700}
+.ritem span{color:var(--mute);font-size:15px;text-align:end}
+.reset{margin-top:28px;color:var(--mute);text-decoration:underline;min-height:44px;font-size:15px}
+.confirm{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.confirm button{min-height:44px;padding:0 16px;border-radius:12px;background:var(--card);border:2px solid var(--line);font-weight:600}
+.confirm button.d{border-color:var(--bad);color:var(--bad)}
+/* context & writing */
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}
+.how div{background:var(--card);border-radius:16px;padding:12px 14px}
+.how b{display:block;color:var(--leaf);font:700 19px/1.2 "Baloo Chettan 2",Inter,sans-serif}
+.how p{margin:4px 0 0;font-size:15px}
+.cg{border-collapse:separate;border-spacing:5px;width:100%;min-width:340px;margin-top:6px}
+.cg th{font-size:13px;color:var(--mute);font-weight:600;text-align:center;padding:2px;line-height:1.2}
+.cg th[scope=row]{text-align:start;color:var(--ink);font-size:14px;width:88px}
+.cg th[scope=row] small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.cg td{padding:0}.cg .cell{width:100%;min-height:72px}
+.badge{display:inline-block;background:color-mix(in srgb,var(--leaf) 15%,transparent);color:var(--leaf);border-radius:99px;padding:3px 12px;font-size:14px;font-weight:600}
+.flash .badge{background:rgba(255,255,255,.15);color:#fff}
+.wcard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px}
+.wtop{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.wtop b{font-size:17px}
+.wg{font-size:24px;font-weight:700;color:var(--leaf);line-height:1.3;padding-top:4px}
+.lvls{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.lv{min-height:44px;padding:0 14px;border-radius:99px;border:2px solid var(--line);font-weight:600;font-size:14px;background:var(--bg)}
+.lv.done{background:var(--gold);border-color:#b07a10;color:#2b1c00}
+.lv:disabled{opacity:.45;cursor:default}
+.wask{font-size:clamp(26px,7vw,36px);margin:4px 0}
+.wask .ml{color:var(--gold2)}
+.pad{width:min(100%,400px);aspect-ratio:1;margin:12px auto 0;border-radius:22px;background:light-dark(#fff,#0b2a22);border:2px solid var(--line);box-shadow:0 2px 0 var(--line)}
+#pad{display:block;width:100%;height:100%;border-radius:20px;touch-action:none;cursor:crosshair}
+.tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px auto 0;max-width:400px}
+.tools .go{margin-top:0;flex:1 1 100%}
+.tools .fb{flex:1 1 100%;margin-top:0}
+.score{font:800 26px/1 "Baloo Chettan 2",Inter,sans-serif;margin-right:6px}
+/* dictionary */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sbox{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0 4px;margin-top:6px}
+.sbox .txt{width:100%;font-size:17px;min-height:52px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.chip2{min-height:40px;padding:0 14px;border-radius:99px;border:2px solid var(--line);background:var(--bg);font-weight:600;font-size:14px}
+.chip2.on{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.dlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px}
+.drow{display:flex;gap:12px;align-items:center;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px;min-height:60px}
+.drow .ml{font-size:22px;font-weight:700;color:var(--leaf);padding-top:4px;flex:none;max-width:55%;overflow-wrap:anywhere}
+.drow b{display:block;font-size:15px;line-height:1.25}.drow small{color:var(--mute);font-size:13px}
+.back{margin:10px 0 8px}
+.dcard{background:var(--card);border:2px solid var(--gold);border-radius:20px;padding:16px;margin-bottom:18px}
+.dhead{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.dhead .sm{display:inline-flex;gap:6px;align-items:center}.dhead .sm svg{width:18px;height:18px}
+.dml{font-size:clamp(40px,11vw,60px);font-weight:700;line-height:1.15;color:var(--leaf);overflow-wrap:anywhere}
+.dtr{font-size:22px;font-weight:700;color:var(--gold2)}
+.den{font-size:18px;margin:2px 0 6px}
+.dcard h3{font-size:20px;margin:16px 0 8px;color:var(--leaf)}
+.aks{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ak{display:grid;place-items:center;min-width:64px;min-height:72px;padding:6px 8px;border-radius:14px;background:var(--bg);border:2px solid var(--line)}
+.ak .ml{font-size:30px;font-weight:700;line-height:1.2}.ak small{font-size:14px;font-weight:600;color:var(--gold2)}
+.plus{color:var(--mute);font-weight:700}
+.sound{margin:10px 0 0;font-size:16px}.sound b{color:var(--gold2)}
+.parts{margin:12px 0 0;padding-inline-start:22px;display:grid;gap:10px}
+.parts .ph .ml{font-size:24px;font-weight:700}
+.parts ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.parts ul li{display:flex;gap:8px;align-items:baseline;font-size:15px}
+.pg{font-size:20px;min-width:34px;color:var(--leaf);font-weight:700}
+/* learners */
+.pcard{display:flex;gap:8px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px}
+.pcard.edit{display:block;padding:14px 16px}
+.pick{flex:1;display:flex;gap:14px;align-items:center;text-align:start;min-height:64px;padding:4px 6px;border-radius:12px}
+.av{width:52px;height:52px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;font:700 24px/1 "Baloo Chettan 2",Inter,sans-serif;flex:none}
+.pick b{display:block;font-size:18px;overflow-wrap:anywhere}.pick .s{color:var(--mute);font-size:14px}
+.sm{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);font-weight:600;background:var(--bg)}
+.sm.d{border-color:var(--bad);color:var(--bad)}
+.sm.add{background:var(--gold);border-color:#b07a10;color:#2b1c00}
+.txt{font:16px Inter,sans-serif;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;flex:1 1 180px}
+.txt:focus{outline:3px solid var(--gold);outline-offset:1px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+label{font-weight:600;font-size:15px}
+.chip{background:var(--gold);color:#2b1c00;border-radius:99px;padding:0 14px;min-height:36px;font-weight:700;font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><p class="wrap" style="padding-top:40px">Loading lessons…</p></div>
+<nav class="tabs" id="tabs" aria-label="Sections">
+  <button id="t-learn" data-tab="learn"><span class="ml">പ</span>Learn</button>
+  <button id="t-write" data-tab="write"><span class="ml">എ</span>Write</button>
+  <button id="t-dict" data-tab="dict"><span class="ml">വാ</span>Dictionary</button>
+  <button id="t-abc" data-tab="abc"><span class="ml">അ</span>Alphabet</button>
+  <button id="t-rev" data-tab="rev"><span class="ml">↻</span>Review</button>
+</nav>
+<script>
+{
+/* ---------------- course content ---------------- */
+// item: [malayalam, romanization, meaning-or-sound, note?]
+const U = [
+ {t:"The script: vowels",d:"Malayalam has its own rounded script. Start with the vowel letters.",ls:[
+  {id:"v1",n:"First vowels",k:"letter",g:"അ",intro:"Malayalam writing is a syllable script: each letter is a sound, and you read it left to right. Vowels come in short and long pairs, and the long one is held twice as long.",it:[
+   ["അ","a","a as in ‘about’"],["ആ","aa","a as in ‘father’","The long partner of അ."],["ഇ","i","i as in ‘sit’"],["ഈ","ee","ee as in ‘see’"],["ഉ","u","u as in ‘put’"],["ഊ","oo","oo as in ‘food’"]]},
+  {id:"v2",n:"More vowels",k:"letter",g:"എ",it:[
+   ["എ","e","e as in ‘bed’"],["ഏ","ē","ay as in ‘say’","Long e, held a little longer."],["ഐ","ai","ai as in ‘aisle’"],["ഒ","o","short o, as in ‘obey’"],["ഓ","ō","long o, as in ‘bone’"],["ഔ","au","ow as in ‘loud’","Rare; mostly in borrowed words."],["അം","am","a with a final m","The small circle ം adds an m sound."]]}]},
+ {t:"The script: consonants",d:"Every consonant carries a built-in ‘a’ sound: ക is ‘ka’, not just ‘k’.",ls:[
+  {id:"c1",n:"Throat & palate",k:"letter",g:"ക",intro:"Each consonant already includes the vowel ‘a’. Consonants are arranged in rows by where in the mouth they are made, starting at the throat (ക row) and moving forward to the palate (ച row). Every row runs plain, breathy, voiced, voiced breathy, nasal; here you learn the everyday plain, voiced and nasal ones. The Alphabet tab shows the whole grid.",it:[
+   ["ക","ka","k as in ‘skin’ (no puff of air)"],["ഗ","ga","g as in ‘go’"],["ങ","nga","ng as in ‘sing’","Usually doubled: ങ്ങ."],["ച","cha","ch as in ‘church’"],["ജ","ja","j as in ‘jam’"],["ഞ","nja","ny as in ‘canyon’"]]},
+  {id:"c2",n:"Two kinds of t, d, n",k:"letter",g:"ത",intro:"Malayalam has two families of t, d and n. Retroflex ones (ട ഡ ണ) curl the tongue tip back to the roof of the mouth. Dental ones (ത ദ ന) touch the back of the top teeth. In romanization the dental t is often written ‘th’. In this app a dot under a letter (ṭ ḍ ṇ ḷ ṣ) marks a curled-tongue sound.",it:[
+   ["ട","ṭa","retroflex t, tongue curled back"],["ഡ","ḍa","retroflex d, tongue curled back"],["ണ","ṇa","retroflex n, tongue curled back"],["ത","tha","soft dental t, tongue on teeth"],["ദ","da","dental d, tongue on teeth"],["ന","na","n as in ‘no’"]]},
+  {id:"c3",n:"Lips & liquids",k:"letter",g:"മ",it:[
+   ["പ","pa","p as in ‘spin’"],["ബ","ba","b as in ‘bat’"],["മ","ma","m as in ‘map’"],["യ","ya","y as in ‘yes’"],["ര","ra","a light, tapped r"],["ല","la","l as in ‘love’"],["വ","va","between v and w"]]},
+  {id:"c4",n:"S, h and special sounds",k:"letter",g:"ഴ",intro:"ഴ is the famous Malayalam sound: curl the tongue far back and say a soft ‘r’ mixed with ‘l’. You hear it in പഴം (pazham, fruit) and in the city name Kozhikode.",it:[
+   ["സ","sa","s as in ‘sun’"],["ശ","sha","soft sh, as in ‘ship’"],["ഷ","ṣha","sh with tongue curled back"],["ഹ","ha","h as in ‘hat’"],["ള","ḷa","retroflex l, tongue curled back"],["ഴ","zha","curled-back r/l blend, unique to Malayalam"],["റ","ṟa","a firmer, rolled r","Doubled റ്റ sounds like ‘tt’."]]}]},
+ {t:"Joining letters",d:"Small marks attach to a consonant to change its vowel.",ls:[
+  {id:"s1",n:"Vowel signs",k:"letter",g:"കാ",intro:"To write ‘kaa’ or ‘ki’, you don’t use the full vowel letter. You add a vowel sign to ക. Some signs go after the letter, some before it, and some wrap around it.",it:[
+   ["കാ","kaa","ക + ാ (sign for aa)"],["കി","ki","ക + ി (sign for i)"],["കീ","kee","ക + ീ (sign for ee)"],["കു","ku","ക + ു (sign for u)"],["കൂ","koo","ക + ൂ (sign for oo)"],["കെ","ke","െ goes before the letter"],["കേ","kē","േ goes before the letter"],["കൈ","kai","ൈ goes before the letter"],["കൊ","ko","െ + ക + ാ wraps around it"],["കോ","kō","േ + ക + ാ wraps around it"],["ക്","k","് removes the vowel","At the end of a word it sounds like a short, half ‘u’."]]},
+  {id:"s2",n:"Chillu & double letters",k:"letter",g:"ൻ",intro:"Chillu letters are pure consonants with no vowel, used mostly at the end of words. Double consonants are written stacked or joined, and you hold them a little longer.",it:[
+   ["ൻ","n","final n, as in അവൻ (avan, he)"],["ർ","r","final r, as in അവർ (avar, they)"],["ൽ","l","final l, as in പാൽ (paal, milk)"],["ൾ","ḷ","final retroflex l, as in അവൾ (aval, she)"],["ൺ","ṇ","final retroflex n, as in കൂൺ (koon, mushroom)"],["മ്മ","mma","double m, as in അമ്മ"],["ല്ല","lla","double l, as in നല്ല"],["ട്ട","ṭṭa","double retroflex t, as in പട്ടി"],["ക്ക","kka","double k, as in ചക്ക"]]}]},
+ {t:"First words",d:"Real words you will hear every day in Kerala.",ls:[
+  {id:"w1",n:"Hello & thanks",k:"word",g:"ന",intro:"നമസ്കാരം is a respectful greeting for any time of day. Among friends people often just ask ‘sukhamaano?’ (are you well?).",it:[
+   ["നമസ്കാരം","namaskaaram","hello (respectful)"],["സുഖമാണോ?","sukhamaano?","how are you?"],["സുഖമാണ്","sukhamaanu","I’m fine"],["നന്ദി","nandi","thank you"],["ശരി","shari","okay / right"],["ക്ഷമിക്കണം","kshamikkanam","sorry / excuse me"],["വീണ്ടും കാണാം","veendum kaanaam","see you again"]]},
+  {id:"w2",n:"Yes, no & people",k:"word",g:"ഞ",intro:"Malayalam has two ‘no’ words. അല്ല (alla) means ‘it is not’; ഇല്ല (illa) means ‘there isn’t’ or ‘I don’t’. ‘You’ also comes in a casual form (നീ) and a polite one (നിങ്ങൾ).",it:[
+   ["അതെ","athe","yes"],["അല്ല","alla","no, it isn’t"],["ഇല്ല","illa","no, there isn’t"],["ഞാൻ","njaan","I"],["നീ","nee","you (casual)"],["നിങ്ങൾ","ningal","you (polite or plural)"],["അവൻ","avan","he"],["അവൾ","aval","she"],["അവർ","avar","they"]]},
+  {id:"w3",n:"Family & home",k:"word",g:"അ",intro:"Kerala families use words for elder and younger siblings, and people call older friends chettan or chechi too.",it:[
+   ["അമ്മ","amma","mother"],["അച്ഛൻ","achan","father"],["ചേട്ടൻ","chettan","elder brother"],["ചേച്ചി","chechi","elder sister"],["അനിയൻ","aniyan","younger brother"],["അനിയത്തി","aniyathi","younger sister"],["കുട്ടി","kutti","child"],["വീട്","veedu","house"],["പൂച്ച","poocha","cat"],["പട്ടി","patti","dog"]]},
+  {id:"w4",n:"Food & drink",k:"word",g:"ച",it:[
+   ["വെള്ളം","vellam","water"],["ചായ","chaaya","tea"],["പാൽ","paal","milk"],["ചോറ്","choru","cooked rice"],["മീൻ","meen","fish"],["പഴം","pazham","banana / fruit"],["തേങ്ങ","thenga","coconut"],["മാങ്ങ","maanga","mango"],["ചക്ക","chakka","jackfruit"]]},
+  {id:"w5",n:"Numbers 1–10",k:"word",g:"൧",intro:"Most numbers end in the half-u sound written with ്. Today people use ordinary digits 1, 2, 3, though Malayalam also has its own numerals such as ൧ (1).",it:[
+   ["ഒന്ന്","onnu","one (1)"],["രണ്ട്","randu","two (2)"],["മൂന്ന്","moonnu","three (3)"],["നാല്","naalu","four (4)"],["അഞ്ച്","anchu","five (5)"],["ആറ്","aaru","six (6)"],["ഏഴ്","ēzhu","seven (7)"],["എട്ട്","ettu","eight (8)"],["ഒമ്പത്","ombathu","nine (9)"],["പത്ത്","pathu","ten (10)"]]}]},
+ {t:"Talking",d:"Questions and your first sentences.",ls:[
+  {id:"p1",n:"Useful questions",k:"word",g:"?",intro:"Question words usually come near the end of the sentence. Adding ‘-o’ to a word turns it into a yes/no question: sukhamaanu (fine) → sukhamaano? (fine?).",it:[
+   ["എന്താണ്?","enthaanu?","what is it?"],["എവിടെ?","evide?","where?"],["എത്ര?","ethra?","how much / how many?"],["എപ്പോൾ?","eppol?","when?"],["നിങ്ങളുടെ പേര് എന്താണ്?","ningalude peru enthaanu?","what is your name?"],["എന്റെ പേര് … ആണ്","ente peru … aanu","my name is …"],["എനിക്ക് മനസ്സിലായില്ല","enikku manassilaayilla","I didn’t understand"],["പതുക്കെ പറയാമോ?","pathukke parayaamo?","can you say it slowly?"]]},
+  {id:"p2",n:"First sentences",k:"word",g:"ആ",intro:"Malayalam puts the verb last: ‘I tea drink’. ആണ് (aanu) means ‘is’ and also goes at the end. Verbs don’t change for I, you, he or she: -unnu marks the present for everyone.",it:[
+   ["ഇത് വീട് ആണ്","ithu veedu aanu","this is a house"],["ഇത് എന്റെ അമ്മ ആണ്","ithu ente amma aanu","this is my mother"],["എനിക്ക് ചായ വേണം","enikku chaaya venam","I want tea"],["എനിക്ക് വെള്ളം വേണം","enikku vellam venam","I want water"],["ഞാൻ ചായ കുടിക്കുന്നു","njaan chaaya kudikkunnu","I am drinking tea"],["അവൻ ചോറ് കഴിക്കുന്നു","avan choru kazhikkunnu","he is eating rice"],["എനിക്ക് മലയാളം കുറച്ച് അറിയാം","enikku malayaalam kurachu ariyaam","I know a little Malayalam"]]}]}
+];
+const L = U.flatMap(u=>u.ls);
+for(const l of L) l.items=l.it.map(([ml,tr,en,note],i)=>({key:l.id+":"+i,ml,tr,en,note,k:l.k}));
+const ALL = L.flatMap(l=>l.items);
+const byKey = Object.fromEntries(ALL.map(x=>[x.key,x]));
+
+// full alphabet chart
+const V=[["അ","a"],["ആ","aa"],["ഇ","i"],["ഈ","ee"],["ഉ","u"],["ഊ","oo"],["ഋ","ru"],["എ","e"],["ഏ","ē"],["ഐ","ai"],["ഒ","o"],["ഓ","ō"],["ഔ","au"],["അം","am"],["അഃ","ah"]];
+const C=[["ക","ka"],["ഖ","kha"],["ഗ","ga"],["ഘ","gha"],["ങ","nga"],["ച","cha"],["ഛ","chha"],["ജ","ja"],["ഝ","jha"],["ഞ","nja"],["ട","ṭa"],["ഠ","ṭha"],["ഡ","ḍa"],["ഢ","ḍha"],["ണ","ṇa"],["ത","tha"],["ഥ","thha"],["ദ","da"],["ധ","dha"],["ന","na"],["പ","pa"],["ഫ","pha"],["ബ","ba"],["ഭ","bha"],["മ","ma"],["യ","ya"],["ര","ra"],["ല","la"],["വ","va"],["ശ","sha"],["ഷ","ṣha"],["സ","sa"],["ഹ","ha"],["ള","ḷa"],["ഴ","zha"],["റ","ṟa"]];
+const CH=[["ൻ","n"],["ർ","r"],["ൽ","l"],["ൾ","ḷ"],["ൺ","ṇ"]];
+const SG=[["കാ","kaa"],["കി","ki"],["കീ","kee"],["കു","ku"],["കൂ","koo"],["കൃ","kru"],["കെ","ke"],["കേ","kē"],["കൈ","kai"],["കൊ","ko"],["കോ","kō"],["കൗ","kau"],["കം","kam"],["ക്","k"]];
+const NUM=[["൧","1"],["൨","2"],["൩","3"],["൪","4"],["൫","5"],["൬","6"],["൭","7"],["൮","8"],["൯","9"],["൰","10"]];
+
+/* ---------------- how the script is organised ---------------- */
+const VP=[["അ","ആ"],["ഇ","ഈ"],["ഉ","ഊ"],["എ","ഏ"],["ഒ","ഓ"]];
+const VX=[["ഐ","diphthong"],["ഔ","diphthong"],["ഋ","rare, Sanskrit words"],["അം","nasal ending"],["അഃ","breathy ending"]];
+const COLS=["plain","breathy","voiced","voiced breathy","nasal"];
+const ROWS=[
+ {n:"Throat",d:"back of tongue, soft palate",c:["ക","ഖ","ഗ","ഘ","ങ"]},
+ {n:"Palate",d:"middle of tongue, hard palate",c:["ച","ഛ","ജ","ഝ","ഞ"]},
+ {n:"Curled tongue",d:"tongue tip curled back",c:["ട","ഠ","ഡ","ഢ","ണ"]},
+ {n:"Teeth",d:"tongue tip on upper teeth",c:["ത","ഥ","ദ","ധ","ന"]},
+ {n:"Lips",d:"both lips",c:["പ","ഫ","ബ","ഭ","മ"]}];
+const OTH=[
+ {n:"Semivowels and liquids",s:"semivowel or liquid",d:"Glide-like sounds between vowels and consonants.",c:["യ","ര","ല","വ"]},
+ {n:"Hissing sounds and h",s:"hissing sound or h",d:"Three kinds of s/sh, from the palate, the curled tongue and the teeth, plus h.",c:["ശ","ഷ","സ","ഹ"]},
+ {n:"Special Malayalam sounds",s:"special Malayalam sound",d:"Dravidian sounds with no Sanskrit equivalent.",c:["ള","ഴ","റ"]}];
+const ROM=Object.fromEntries([...V,...C,...CH,...SG]);
+for(const x of ALL)if(!ROM[x.ml])ROM[x.ml]=x.tr;
+/* ---------------- dictionary ---------------- */
+// "# Category" lines, then malayalam|romanization|english
+const DICT_SRC=`# People
+അമ്മ|amma|mother
+അച്ഛൻ|achan|father
+ചേട്ടൻ|chettan|elder brother
+ചേച്ചി|chechi|elder sister
+അനിയൻ|aniyan|younger brother
+അനിയത്തി|aniyathi|younger sister
+മകൻ|makan|son
+മകൾ|makal|daughter
+ഭർത്താവ്|bharthaavu|husband
+ഭാര്യ|bhaarya|wife
+അപ്പൂപ്പൻ|appooppan|grandfather
+അമ്മൂമ്മ|ammoomma|grandmother
+കുട്ടി|kutti|child
+ആൺകുട്ടി|aankutti|boy
+പെൺകുട്ടി|penkutti|girl
+കുടുംബം|kudumbam|family
+സുഹൃത്ത്|suhruthu|friend
+ആൾ|aal|person
+അധ്യാപകൻ|adhyaapakan|teacher (male)
+ഡോക്ടർ|doktar|doctor
+# Pronouns
+ഞാൻ|njaan|I
+നീ|nee|you (casual)
+നിങ്ങൾ|ningal|you (polite or plural)
+അവൻ|avan|he
+അവൾ|aval|she
+അവർ|avar|they; he or she (respectful)
+നമ്മൾ|nammal|we (including you)
+ഞങ്ങൾ|njangal|we (not including you)
+ഇത്|ithu|this
+അത്|athu|that
+എന്റെ|ente|my
+നിന്റെ|ninte|your (casual)
+# Food
+വെള്ളം|vellam|water
+ചായ|chaaya|tea
+കാപ്പി|kaappi|coffee
+പാൽ|paal|milk
+ചോറ്|choru|cooked rice
+അരി|ari|rice (uncooked)
+മീൻ|meen|fish
+ഇറച്ചി|irachi|meat
+മുട്ട|mutta|egg
+പഴം|pazham|banana; fruit
+തേങ്ങ|thenga|coconut
+മാങ്ങ|maanga|mango
+ചക്ക|chakka|jackfruit
+ഉപ്പ്|uppu|salt
+പഞ്ചസാര|panchasaara|sugar
+മുളക്|mulaku|chilli
+ഉള്ളി|ulli|onion
+കറി|kari|curry
+ദോശ|dosha|dosa
+ഇഡ്ഡലി|iddali|idli
+പുട്ട്|puttu|puttu (steamed rice cake)
+അപ്പം|appam|appam (rice pancake)
+ഭക്ഷണം|bhakshanam|food; meal
+മധുരം|madhuram|sweetness; sweet
+# Home
+വീട്|veedu|house; home
+മുറി|muri|room
+വാതിൽ|vaathil|door
+ജനൽ|janal|window
+കസേര|kasera|chair
+മേശ|mesha|table
+കട്ടിൽ|kattil|bed
+പുസ്തകം|pusthakam|book
+പേന|pena|pen
+കത്ത്|kathu|letter (mail)
+പണം|panam|money
+കുട|kuda|umbrella
+താക്കോൽ|thaakkol|key
+വിളക്ക്|vilakku|lamp
+കണ്ണാടി|kannaadi|mirror; spectacles
+വസ്ത്രം|vasthram|clothes
+ചെരുപ്പ്|cheruppu|sandals; footwear
+# Body
+തല|thala|head
+മുഖം|mukham|face
+കണ്ണ്|kannu|eye
+മൂക്ക്|mookku|nose
+ചെവി|chevi|ear
+വായ|vaaya|mouth
+പല്ല്|pallu|tooth
+മുടി|mudi|hair
+കൈ|kai|hand; arm
+വിരൽ|viral|finger
+കാൽ|kaal|leg; foot
+വയറ്|vayaru|stomach
+ഹൃദയം|hrudayam|heart
+# Nature
+മരം|maram|tree
+പൂവ്|poovu|flower
+ഇല|ila|leaf
+മഴ|mazha|rain
+വെയിൽ|veyil|sunshine
+കാറ്റ്|kaattu|wind
+കടൽ|kadal|sea
+പുഴ|puzha|river
+കായൽ|kaayal|backwater; lake
+മല|mala|hill; mountain
+ആകാശം|aakaasham|sky
+സൂര്യൻ|sooryan|sun
+ചന്ദ്രൻ|chandran|moon
+നക്ഷത്രം|nakshathram|star
+ഭൂമി|bhoomi|earth (the planet)
+തീ|thee|fire
+മണ്ണ്|mannu|soil
+കല്ല്|kallu|stone
+# Animals
+പൂച്ച|poocha|cat
+പട്ടി|patti|dog
+ആന|aana|elephant
+പശു|pashu|cow
+ആട്|aadu|goat
+കോഴി|kozhi|chicken; hen
+പക്ഷി|pakshi|bird
+കാക്ക|kaakka|crow
+പാമ്പ്|paambu|snake
+കുരങ്ങൻ|kurangan|monkey
+കടുവ|kaduva|tiger
+കുതിര|kuthira|horse
+എലി|eli|rat; mouse
+തവള|thavala|frog
+ഉറുമ്പ്|urumbu|ant
+# Numbers
+ഒന്ന്|onnu|one (1)
+രണ്ട്|randu|two (2)
+മൂന്ന്|moonnu|three (3)
+നാല്|naalu|four (4)
+അഞ്ച്|anchu|five (5)
+ആറ്|aaru|six (6)
+ഏഴ്|ezhu|seven (7)
+എട്ട്|ettu|eight (8)
+ഒമ്പത്|ombathu|nine (9)
+പത്ത്|pathu|ten (10)
+ഇരുപത്|irupathu|twenty (20)
+നൂറ്|nooru|hundred (100)
+ആയിരം|aayiram|thousand (1000)
+# Time
+ഇന്ന്|innu|today
+ഇന്നലെ|innale|yesterday
+നാളെ|naale|tomorrow
+ഇപ്പോൾ|ippol|now
+പിന്നെ|pinne|later; then
+രാവിലെ|raavile|morning
+ഉച്ച|ucha|noon
+വൈകുന്നേരം|vaikunneram|evening
+രാത്രി|raathri|night
+ദിവസം|divasam|day
+ആഴ്ച|aazhcha|week
+മാസം|maasam|month
+വർഷം|varsham|year
+സമയം|samayam|time
+മണിക്കൂർ|manikkoor|hour
+# Colours
+നിറം|niram|colour
+ചുവപ്പ്|chuvappu|red
+പച്ച|pacha|green
+നീല|neela|blue
+മഞ്ഞ|manja|yellow
+വെള്ള|vella|white
+കറുപ്പ്|karuppu|black
+# Describing
+നല്ല|nalla|good
+ചീത്ത|cheetha|bad
+വലിയ|valiya|big
+ചെറിയ|cheriya|small
+പുതിയ|puthiya|new
+പഴയ|pazhaya|old (things)
+ചൂട്|choodu|heat; hot
+തണുപ്പ്|thanuppu|cold
+എളുപ്പം|eluppam|easy
+ബുദ്ധിമുട്ട്|buddhimuttu|difficulty; hard
+ശരി|shari|right; okay
+തെറ്റ്|thettu|wrong; mistake
+കൂടുതൽ|kooduthal|more
+കുറച്ച്|kurachu|a little; some
+എല്ലാം|ellaam|all; everything
+എരിവ്|erivu|spicy heat
+# Verbs
+വരുക|varuka|to come
+പോകുക|pokuka|to go
+കഴിക്കുക|kazhikkuka|to eat
+കുടിക്കുക|kudikkuka|to drink
+ഉറങ്ങുക|uranguka|to sleep
+കാണുക|kaanuka|to see
+കേൾക്കുക|kelkkuka|to hear; to listen
+പറയുക|parayuka|to say; to tell
+ചോദിക്കുക|chodikkuka|to ask
+അറിയുക|ariyuka|to know
+പഠിക്കുക|padikkuka|to study; to learn
+എഴുതുക|ezhuthuka|to write
+വായിക്കുക|vaayikkuka|to read
+ഇരിക്കുക|irikkuka|to sit
+നിൽക്കുക|nilkkuka|to stand
+നടക്കുക|nadakkuka|to walk
+ഓടുക|oduka|to run
+കളിക്കുക|kalikkuka|to play
+ചെയ്യുക|cheyyuka|to do
+കൊടുക്കുക|kodukkuka|to give
+വാങ്ങുക|vaanguka|to buy; to receive
+പാടുക|paaduka|to sing
+ചിരിക്കുക|chirikkuka|to laugh; to smile
+കരയുക|karayuka|to cry
+തുറക്കുക|thurakkuka|to open
+അടയ്ക്കുക|adaykkuka|to close
+സ്നേഹിക്കുക|snehikkuka|to love
+വേണം|venam|want; need
+വേണ്ട|venda|don’t want; no need
+# Places
+സ്കൂൾ|skool|school
+ആശുപത്രി|aashupathri|hospital
+കട|kada|shop
+അമ്പലം|ambalam|temple
+പള്ളി|palli|church; mosque
+റോഡ്|rodu|road
+വഴി|vazhi|way; path
+നാട്|naadu|homeland; native place
+നഗരം|nagaram|city
+ഗ്രാമം|graamam|village
+കേരളം|keralam|Kerala
+ബസ്|bas|bus
+തീവണ്ടി|theevandi|train
+വണ്ടി|vandi|vehicle
+# Questions
+എന്ത്|enthu|what
+ആര്|aaru|who
+എവിടെ|evide|where
+എപ്പോൾ|eppol|when
+എങ്ങനെ|engane|how
+എന്തുകൊണ്ട്|enthukondu|why
+എത്ര|ethra|how much; how many
+ഏത്|ethu|which
+# Phrases
+നമസ്കാരം|namaskaaram|hello (respectful)
+നന്ദി|nandi|thank you
+ക്ഷമിക്കണം|kshamikkanam|sorry; excuse me
+ദയവായി|dayavaayi|please
+സ്വാഗതം|swaagatham|welcome
+അതെ|athe|yes
+അല്ല|alla|no (it isn’t)
+ഇല്ല|illa|no (there isn’t)
+ഉണ്ട്|undu|there is; have
+സുഖമാണോ|sukhamaano|how are you?
+# Language
+മലയാളം|malayaalam|Malayalam
+ഭാഷ|bhaasha|language
+അക്ഷരം|aksharam|letter (of the alphabet)
+വാക്ക്|vaakku|word
+പേര്|peru|name
+കഥ|katha|story
+പാട്ട്|paattu|song
+ചോദ്യം|chodyam|question
+ഉത്തരം|utharam|answer
+സഹായം|sahaayam|help
+സ്നേഹം|sneham|love
+സന്തോഷം|santhosham|happiness
+ജോലി|joli|job; work`;
+const DICT=[];{let cat="";for(const line of DICT_SRC.split("\n")){if(line.startsWith("# ")){cat=line.slice(2);continue}const [ml,tr,en]=line.split("|");if(en)DICT.push({ml,tr,en,cat})}}
+const CATS=[...new Set(DICT.map(e=>e.cat))];
+
+// splitting Malayalam into written syllables (aksharas) and naming their parts
+const isC=c=>!!c&&c>="ക"&&c<="ഹ",isIV=c=>!!c&&((c>="അ"&&c<="ഔ")||c==="ൠ"||c==="ൡ");
+const isSign=c=>!!c&&((c>="ാ"&&c<="ൌ")||c==="ൗ"||c==="ൢ"||c==="ൣ");
+const isMod=c=>c==="ം"||c==="ഃ",isChil=c=>!!c&&((c>="ൺ"&&c<="ൿ")||(c>="ൔ"&&c<="ൖ"));
+const VIR="്",ZW=c=>c==="‍"||c==="‌";
+function aksharas(s){
+  const a=[...s],out=[];let i=0;
+  while(i<a.length){
+    const ch=a[i++];let t=ch;
+    if(isC(ch)){
+      while(a[i]===VIR){let j=i+1;while(ZW(a[j]))j++;
+        if(isC(a[j])){t+=a.slice(i,j+1).join("");i=j+1}else{t+=a.slice(i,j).join("");i=j;break}}
+      while(isSign(a[i]))t+=a[i++];
+      if(isMod(a[i]))t+=a[i++];
+    }else if(isIV(ch)){if(isMod(a[i]))t+=a[i++]}
+    out.push(t);
+  }
+  return out;
+}
+const IVR={"അ":"a","ആ":"aa","ഇ":"i","ഈ":"ee","ഉ":"u","ഊ":"oo","ഋ":"ru","എ":"e","ഏ":"ē","ഐ":"ai","ഒ":"o","ഓ":"ō","ഔ":"au"};
+const SGN={"ാ":["aa","written after"],"ി":["i","written after"],"ീ":["ee","written after"],"ു":["u","attached below or to the side"],"ൂ":["oo","attached below or to the side"],"ൃ":["ru","attached below"],
+ "െ":["e","written before the consonant"],"േ":["ē (long e)","written before the consonant"],"ൈ":["ai","written before the consonant"],"ൊ":["o","wraps around the consonant"],"ോ":["ō (long o)","wraps around the consonant"],"ൌ":["au","wraps around the consonant"],"ൗ":["au","written after"]};
+const CHR={"ൻ":["n","ന"],"ർ":["r","ര"],"ൽ":["l","ല"],"ൾ":["ḷ","ള"],"ൺ":["ṇ","ണ"],"ൿ":["k","ക"]};
+// clusters whose sound isn't just the letters' sounds run together: [part that ends the previous syllable, part that starts this one, written-unit sound]
+const CJ={"ങ്ങ":["","ng","nga"],"ഞ്ഞ":["","nj","nja"],"ന്റ":["n","t","nta"],"റ്റ":["t","t","tta"],"ണ്ട":["ṇ","ḍ","ṇḍa"],"മ്പ":["m","b","mba"],
+ "ങ്ക":["ng","k","nka"],"ഞ്ച":["n","ch","ncha"],"ന്ത":["n","th","ntha"],"ന്ദ":["n","d","nda"],"ച്ഛ":["ch","ch","cha"]};
+const root=c=>(ROM[c]||"").replace(/a$/,"");
+const RTX="ട"; // a single ട between vowels is said like ḍ (വീട് veedu, കട kada)
+/* t: one written unit; last: it ends the word; prev: a syllable comes before it in the same word.
+   Returns rom (sound of the written unit), coda (sound that closes the previous spoken syllable),
+   body (rest of the sound, which starts a new spoken syllable) and join (the whole unit attaches to the previous syllable). */
+function akInfo(t,last,prev){
+  const a=[...t],parts=[];
+  if(isChil(a[0])){const [r,b]=CHR[a[0]]||["",""];return {rom:r,coda:"",body:r,join:prev,parts:[{g:a[0],d:`chillu ${r}: a final ${r} with no vowel at all${b?`, a short form of ${b}`:""}. It closes the syllable before it.`}]}}
+  if(isIV(a[0])){let r=IVR[a[0]]||"";parts.push({g:a[0],d:`vowel letter ${r} · ${famOf(a[0])||"vowel"}. Full vowel letters are used at the start of a word.`});
+    if(a[1]==="ം"){r+="m";parts.push({g:"◌ം",d:"anusvara: adds an m sound"})}else if(a[1]==="ഃ"){r+="h";parts.push({g:"◌ഃ",d:"visarga: adds a breathy h"})}
+    return {rom:r,coda:"",body:r,join:false,parts}}
+  if(!isC(a[0]))return {rom:"",coda:"",body:"",join:false,parts:[]};
+  const cons=[];let k=0,dead=false;
+  while(isC(a[k])){cons.push(a[k]);k++;
+    if(a[k]===VIR){k++;while(ZW(a[k]))k++;if(!isC(a[k])){dead=true;break}}else break}
+  const cl=cons.join(VIR),gem=cons.length===2&&cons[0]===cons[1];
+  let coda="",onset,unit;
+  if(CJ[cl]){[coda,onset,unit]=CJ[cl];unit=unit.replace(/a$/,"")}
+  else if(cons.length>1){const n=cons.length,dbl=n>2&&cons[n-1]===cons[n-2],cut=dbl?n-1:1;coda=cons.slice(0,cut).map(root).join("");onset=cons.slice(cut).map(root).join("");unit=gem?onset:coda+onset}
+  else{onset=unit=(prev&&cons[0]===RTX)?"ḍ":root(cons[0])}
+  cons.forEach((c,ix)=>{parts.push({g:c,d:`${ROM[c]||c} · ${famOf(c)||"consonant"}`});
+    if(ix<cons.length-1)parts.push({g:"◌്",d:"virama: joins it straight onto the next consonant, with no vowel between"})});
+  if((gem||cl==="റ്റ")&&!coda)parts.push({g:"",d:`A doubled letter: hold the ${onset} sound a little longer.`});
+  else if(gem||cl==="റ്റ")parts.push({g:"",d:`A doubled letter: the ${unit} sound is held. Its first half ends the syllable before it, so you say …${coda}·${onset}…`});
+  else if(cons.length>1)parts.push({g:"",d:`Joined letters: “${coda}” ends the syllable before it and “${onset}” starts this one.`});
+  else if(unit==="ḍ")parts.push({g:"",d:"Between vowels a single ട is said with a softer, d-like sound."});
+  const rest=a.slice(k),sign=rest.find(isSign),mod=rest.find(isMod);
+  let vow="a";
+  if(dead){vow=last?"u":"";parts.push({g:"◌്",d:last?"virama at the end of a word: no ‘a’, said as a short, half ‘u’":"virama: removes the built-in ‘a’"})}
+  else if(sign){const [v,pos]=SGN[sign]||["",""];vow=v.split(" ")[0];parts.push({g:"◌"+sign,d:`vowel sign ${v}, ${pos}. It replaces the built-in ‘a’.`})}
+  else parts.push({g:"",d:"No vowel sign, so it keeps its built-in ‘a’."});
+  if(mod){vow+=mod==="ം"?"m":"h";parts.push({g:"◌"+mod,d:mod==="ം"?"anusvara: adds an m sound":"visarga: adds a breathy h"})}
+  if(!prev){onset=unit;coda=""} // nothing before it to close
+  return {rom:unit+vow,coda,body:onset+vow,join:dead&&!last&&prev,parts};
+}
+// spoken syllables of a word: doubled and joined letters split across syllables (പച്ച → pach · cha)
+function spoken(info){
+  const s=[];
+  for(const x of info){
+    if(x.join&&s.length){s[s.length-1]+=x.body;continue}
+    if(x.coda&&s.length)s[s.length-1]+=x.coda;
+    s.push(x.body);
+  }
+  return s.filter(Boolean);
+}
+const norm=s=>s.toLowerCase().replace(/[^a-zē ō]/g,"").replace(/[ēō]/g,m=>m==="ē"?"e":"o").replace(/h/g,"").replace(/(.)\1+/g,"$1");
+function dsearch(q){
+  q=q.trim().toLowerCase();if(!q)return [];
+  const ml=/[ഀ-ൿ]/.test(q),nq=norm(q);
+  const sc=e=>{
+    if(ml)return e.ml===q?5:e.ml.startsWith(q)?3:e.ml.includes(q)?1:0;
+    const en=e.en.toLowerCase(),words=en.split(/[^a-z’']+/);
+    if(words.includes(q)||en===q||e.tr===q)return 5;
+    if(en.startsWith(q)||e.tr.startsWith(q))return 4;
+    if(words.some(w=>w.startsWith(q)))return 3;
+    if(nq.length>2&&norm(e.tr).startsWith(nq))return 2;
+    if(en.includes(q)||e.tr.includes(q))return 1;
+    return 0};
+  return DICT.map(e=>[e,sc(e)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]).slice(0,40);
+}
+const MEAN=Object.fromEntries([...DICT.map(x=>[x.ml,x.en]),...ALL.filter(x=>x.k==="word").map(x=>[x.ml,x.en])]);
+function famOf(g){
+  for(const [s,l] of VP){if(g===s)return `Vowel · short (long form ${l})`;if(g===l)return `Vowel · long form of ${s}`}
+  const vx=VX.find(x=>x[0]===g);if(vx)return `Vowel · ${vx[1]}`;
+  for(const r of ROWS){const i=r.c.indexOf(g);if(i>=0)return `Consonant · ${r.n.toLowerCase()} row, ${COLS[i]}`}
+  for(const o of OTH)if(o.c.includes(g))return `Consonant · ${o.s}`;
+  if(CH.some(x=>x[0]===g))return "Chillu · final consonant with no vowel";
+  if(SG.some(x=>x[0]===g))return "Consonant ക + vowel sign";
+  return "";
+}
+
+/* ---------------- writing practice groups ---------------- */
+const WG=[
+ {id:"wv1",t:"Vowels: short and long pairs",c:["അ","ആ","ഇ","ഈ","ഉ","ഊ"],ctx:"Malayalam vowels come in pairs: a short one, and a long one held about twice as long. The long letter is usually the short one with something added. ആ is അ with the aa-sign ാ attached; ഈ is ഇ with an extra loop on the right; ഊ is ഉ with an extra loop. Full vowel letters are only written at the start of a word. Elsewhere a vowel appears as a small sign on a consonant."},
+ {id:"wv2",t:"Vowels: e, o and the glides",c:["എ","ഏ","ഒ","ഓ","ഐ","ഔ"],ctx:"എ/ഏ and ഒ/ഓ are short/long pairs too, and again the long letter adds an extra hook or tail to the short one. ഐ (ai) and ഔ (au) glide from one vowel into another; ഔ is ഒ with the au-mark ൗ on the right."},
+ {id:"wk",t:"Throat row: ക ഖ ഗ ഘ ങ",c:["ക","ഖ","ഗ","ഘ","ങ"],ctx:"The 25 main consonants sit in five rows, ordered by where in the mouth the sound is made, from the throat forward to the lips. This first row is made with the back of the tongue against the soft palate. Every row has the same five steps: plain (ക ka), breathy (ഖ kha), voiced (ഗ ga), voiced breathy (ഘ gha), nasal (ങ nga). Learn the pattern once and it repeats in every row."},
+ {id:"wc",t:"Palate row: ച ഛ ജ ഝ ഞ",c:["ച","ഛ","ജ","ഝ","ഞ"],ctx:"The same five steps, one place further forward: the middle of the tongue presses on the hard palate. ച cha, ഛ chha, ജ ja, ഝ jha, ഞ nja. The breathy letters (ഛ, ഝ) are rare and appear mostly in Sanskrit words."},
+ {id:"wT",t:"Curled-tongue row: ട ഠ ഡ ഢ ണ",c:["ട","ഠ","ഡ","ഢ","ണ"],ctx:"Retroflex sounds: curl the tip of the tongue back to the roof of the mouth. ട ṭa, ഠ ṭha, ഡ ḍa, ഢ ḍha, ണ ṇa (the dot under the letter marks the curled tongue). English ears hear them as ordinary t, d and n, but to a Malayali they are clearly different from the teeth row that comes next."},
+ {id:"wt",t:"Teeth row: ത ഥ ദ ധ ന",c:["ത","ഥ","ദ","ധ","ന"],ctx:"Dental sounds: the tongue tip touches the back of the upper teeth, softer than an English t. ത tha, ഥ thha, ദ da, ധ dha, ന na. Telling this row apart from the curled-tongue row is the key to clear Malayalam pronunciation."},
+ {id:"wp",t:"Lips row: പ ഫ ബ ഭ മ",c:["പ","ഫ","ബ","ഭ","മ"],ctx:"The last row is made with both lips: പ pa, ഫ pha, ബ ba, ഭ bha, മ ma. Together the five rows make the 5 × 5 grid shown on the Alphabet tab."},
+ {id:"wy",t:"Semivowels and liquids",c:["യ","ര","ല","വ"],ctx:"After the grid come sounds that glide like vowels: യ ya, ര ra (a light tap), ല la, and വ va (between v and w). They are very common, so they are worth writing well."},
+ {id:"ws",t:"Hissing sounds and h",c:["ശ","ഷ","സ","ഹ"],ctx:"Three s-like sounds, ordered front to back like the rows: ശ soft sh from the palate, ഷ sh with the tongue curled back, സ s at the teeth. Then ഹ h."},
+ {id:"wd",t:"Special Malayalam sounds",c:["ള","ഴ","റ"],ctx:"These three come from Malayalam's Dravidian roots: ള is a curled-tongue l, ഴ zha curls the tongue far back for a soft r/l blend, and റ is a firmer, rolled r. Doubled, റ്റ sounds like ‘tt’."},
+ {id:"wg",t:"Vowel signs on a consonant",c:["കാ","കി","കീ","കു","കൂ","കെ","കേ","കൈ"],ctx:"Inside words, a vowel is written as a sign on a consonant, replacing its built-in ‘a’. Some signs follow the consonant (ാ ി ീ), some attach below or to its side (ു ൂ), and some go in front of it (െ േ ൈ) even though you hear them after. Write consonant and sign together as one unit."},
+ {id:"wch",t:"Chillu letters",c:["ൻ","ർ","ൽ","ൾ","ൺ"],ctx:"A chillu is a consonant with no vowel at all, used at the end of a word or syllable. Each one grows out of its base letter: ൻ from ന, ർ from ര, ൽ from ല, ൾ from ള, ൺ from ണ."},
+ {id:"ww",t:"First words",c:["അമ്മ","ആന","പാൽ","മീൻ","വീട്","മരം","ചായ","നന്ദി"],ctx:"Now put it all together: a vowel letter at the start (അമ്മ, ആന), vowel signs (പാൽ, മീൻ), chillu endings (പാൽ, മീൻ), a doubled letter (മ്മ), the ം ending (മരം), and the ് mark that removes a vowel (വീട്)."}
+];
+// The level 1 tracing animation is switched off for now; set to true to bring it back.
+const SHOW_GUIDE=false;
+const LV=[{n:"Trace",d:"Trace over the faint letter with your finger. A close match counts as correct.",pass:80},
+ {n:"With hints",d:"A blank pad and the sound. Write the letter your way; tap Hint to flash it for a moment if you get stuck.",pass:75},
+ {n:"From memory",d:"A blank pad and only the sound. No hints.",pass:75}];
+
+/* ---------------- state & storage ---------------- */
+// Learners live in the artifact database at data/users/<account id>/<learner id>
+// = {name, created, p:{done,xp,streak,last,miss}}. Falls back to this browser if the db can't be used.
+const blank=()=>({done:{},xp:0,streak:0,last:"",miss:{},write:{}});
+const clone=o=>JSON.parse(JSON.stringify(o));
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const LOCALP="mlLearn.profiles.v1",LAST="mlLearn.lastProfile",OLD="mlLearn.v1";
+let S=blank(),who=null,profiles=[],mode="connecting",store=null,note="",slow=false;
+let saving=false,dirty=false,pt=0,editId=null,delId=null,autoPicked=false;
+const oldData=()=>{const o=LS.get(OLD);return o&&!LS.get("mlLearn.imported")&&(o.xp>0||Object.keys(o.done||{}).length)?Object.assign(blank(),o):null};
+const newId=()=>"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const colPath=()=>"data/users/"+store.uid;
+const saveLocalAll=()=>LS.set(LOCALP,profiles);
+function goLocal(msg){
+  mode="local";note=msg||"";
+  const loc=LS.get(LOCALP)||[];
+  for(const p of profiles){const i=loc.findIndex(x=>x.id===p.id);if(i>=0)loc[i]=clone(p);else loc.push(clone(p))}
+  profiles=loc;
+  if(who){const p=profiles.find(x=>x.id===who.id);if(p)p.p=clone(S);else profiles.push({id:who.id,name:who.name,created:who.created,p:clone(S)})}
+  saveLocalAll();
+  if(!who){const last=LS.get(LAST);if(last&&profiles.some(x=>x.id===last)&&!autoPicked){autoPicked=true;pick(last);return}}
+  if(!busy())render();
+}
+function writeFailed(c){
+  goLocal(c==="quota_exceeded"?"The website's storage is full, so progress is being kept on this device for now."
+    :"Progress couldn't be saved to the website with your access to this page, so it's being kept on this device for now. Ask the page's owner for edit access to save it online.");
+}
+async function cloudWrite(fn){try{await fn();return true}catch(e){writeFailed(e&&e.code);return false}}
+function persist(){
+  if(!who)return;
+  const p=profiles.find(x=>x.id===who.id);if(p)p.p=clone(S);
+  if(mode!=="cloud"){saveLocalAll();return}
+  dirty=true;clearTimeout(pt);pt=setTimeout(flush,700);
+}
+async function flush(){
+  if(saving||!dirty||mode!=="cloud"||!who)return;
+  saving=true;dirty=false;
+  const body={name:who.name,created:who.created||Date.now(),p:clone(S)};
+  try{await store.db.collection(colPath()).doc(who.id).set(body)}
+  catch(e){saving=false;const c=e&&e.code;
+    if(c==="unavailable"){dirty=true;setTimeout(flush,1200+Math.random()*1500);return}
+    writeFailed(c);return}
+  saving=false;if(dirty)flush();
+}
+function pick(id){
+  const p=profiles.find(x=>x.id===id);if(!p)return;
+  who={id:p.id,name:p.name,created:p.created};S=Object.assign(blank(),clone(p.p||{}));
+  LS.set(LAST,id);editId=delId=null;view={name:"learn"};render();window.scrollTo(0,0);
+}
+async function createProfile(name,p){
+  const rec={id:newId(),name,created:Date.now(),p:p||blank()};
+  profiles.push(rec);
+  if(mode==="cloud")await cloudWrite(()=>store.db.collection(colPath()).doc(rec.id).set({name,created:rec.created,p:rec.p}));
+  else saveLocalAll();
+  if(!profiles.some(x=>x.id===rec.id))profiles.push(rec);
+  pick(rec.id);
+}
+async function renameProfile(id,name){
+  const p=profiles.find(x=>x.id===id);if(!p)return;
+  p.name=name;if(who&&who.id===id)who.name=name;editId=null;render();
+  if(mode==="cloud")await cloudWrite(()=>store.db.collection(colPath()).doc(id).update({name}));else saveLocalAll();
+}
+async function deleteProfile(id){
+  profiles=profiles.filter(x=>x.id!==id);if(who&&who.id===id){who=null;S=blank()}
+  editId=delId=null;render();
+  if(mode==="cloud")await cloudWrite(()=>store.db.collection(colPath()).doc(id).delete());else saveLocalAll();
+}
+async function connect(){
+  const c=window.claude;
+  if(!c||!c.use){goLocal();return}
+  const t=setTimeout(()=>{slow=true;if(mode==="connecting")render()},10000);
+  let db=null,user=null;
+  try{[db,user]=await Promise.all([c.use("db"),c.use("user")])}catch(e){}
+  let uid=null;try{uid=user?await user.id():null}catch(e){}
+  if(mode!=="connecting"){clearTimeout(t);return}
+  if(!db||!uid){clearTimeout(t);goLocal("Sign in to claude.ai to save progress on the website. Until then it's saved on this device only.");return}
+  store={db,uid};
+  db.collection(colPath()).onSnapshot(snap=>{
+    if(mode==="local")return;
+    const m=snap.metadata;
+    if(!m.fromCache){clearTimeout(t);slow=false}
+    else if(snap.empty&&mode==="connecting")return; // an empty cached copy proves nothing
+    mode="cloud";
+    profiles=snap.docs.filter(d=>d.exists).map(d=>Object.assign({id:d.id},clone(d.data())));
+    if(who){
+      const p=profiles.find(x=>x.id===who.id);
+      if(!p&&!m.fromCache&&!m.hasPendingWrites){who=null;S=blank();if(!busy())view={name:"who"}}
+      else if(p&&!dirty&&!saving&&!busy()){who.name=p.name;S=Object.assign(blank(),clone(p.p||{}))}
+    }else if(!autoPicked){
+      const last=LS.get(LAST);
+      if(last&&profiles.some(x=>x.id===last)){autoPicked=true;pick(last);return}
+    }
+    if(!busy())render();
+  },()=>{clearTimeout(t);goLocal("Couldn't reach your saved progress, so it's being kept on this device for now.")});
+}
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+const streakNow=()=>(S.last===today()||S.last===yesterday())?S.streak:0;
+function touchStreak(){const t=today();if(S.last!==t){S.streak=S.last===yesterday()?S.streak+1:1;S.last=t}}
+function busy(){return view.name==="lesson"||view.name==="wsess"}
+
+/* ---------------- speech ---------------- */
+let voice=null;
+const pickVoice=()=>{try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/^ml/i.test(v.lang))||null}catch(e){}};
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=()=>{pickVoice();if(!busy())render()}}
+const canSpeak=()=>!!voice;
+const speak=t=>{if(!voice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace("…",""));u.voice=voice;u.lang=voice.lang;u.rate=.8;speechSynthesis.speak(u)}catch(e){}};
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
+
+/* ---------------- helpers ---------------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const isLong=s=>s.length>3;
+const unlocked=i=>i===0||!!S.done[L[i-1].id]||!!S.done[L[i].id];
+const app=document.getElementById("app");
+let view={name:"who"};
+
+/* ---------------- quiz building ---------------- */
+// distractors from same kind, prefer same lesson, unique by shown field
+function options(item,field,pool){
+  // never offer a distractor that shares the same letter, sound or meaning (e.g. ന and ണ are both "na")
+  const ok=x=>x.key!==item.key&&x.ml!==item.ml&&x.tr!==item.tr&&x.en!==item.en;
+  const same=shuffle(pool.filter(ok));
+  const more=shuffle(ALL.filter(x=>x.k===item.k&&ok(x)));
+  const out=[item];
+  for(const x of same.concat(more)){if(out.length>=4)break;if(!out.some(o=>o[field]===x[field]))out.push(x)}
+  return shuffle(out);
+}
+function makeQuiz(items,pool){
+  const qs=[];
+  for(const it of items){
+    const types=it.k==="letter"?["ml2tr","tr2ml"]:["ml2en","en2ml"];
+    if(canSpeak()&&it.ml.length<14)types.push("listen");
+    qs.push({it,type:types[Math.floor(Math.random()*types.length)]});
+  }
+  return shuffle(qs).map(q=>{
+    const f=q.type==="ml2tr"?"tr":q.type==="ml2en"?"en":"ml";
+    return Object.assign(q,{field:f,opts:options(q.it,f,pool)});
+  });
+}
+
+/* ---------------- screens ---------------- */
+function hero(onWho){
+  const done=Object.keys(S.done).length;
+  const inner=onWho?`<div class="stats"><span>${profiles.length} learner${profiles.length===1?"":"s"}</span></div>`
+    :`<div class="stats"><button class="chip" id="switch" aria-label="Switch learner">${esc(who.name)} · switch</button><span>${done}/${L.length} lessons</span><span>${S.xp} XP</span><span>${streakNow()} day streak</span></div>`;
+  return `<header class="hero">
+<svg viewBox="0 0 800 280" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Kerala backwaters at sunset with coconut palms and a houseboat">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b4a3b"/><stop offset="1" stop-color="#2f7d5c"/></linearGradient>
+<linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6d58"/><stop offset="1" stop-color="#0a3b2f"/></linearGradient></defs>
+<rect width="800" height="280" fill="url(#sky)"/>
+<circle cx="640" cy="170" r="54" fill="#e3a72b"/><circle cx="640" cy="170" r="70" fill="#e3a72b" opacity=".18"/>
+<path d="M0 196 C120 180 220 188 330 182 S560 176 800 188 V280 H0Z" fill="#14543f"/>
+<rect y="206" width="800" height="74" fill="url(#wat)"/>
+<g fill="#e3a72b" opacity=".55"><rect x="600" y="218" width="80" height="3" rx="1.5"/><rect x="615" y="230" width="50" height="3" rx="1.5"/><rect x="628" y="242" width="24" height="3" rx="1.5"/></g>
+<g transform="translate(420 196)"><path d="M0 14 Q70 26 150 14 L140 4 H10Z" fill="#3a2410"/><path d="M18 4 Q75 -34 132 4Z" fill="#c98a2b"/><path d="M18 4 Q75 -34 132 4" fill="none" stroke="#7a4f17" stroke-width="3"/><g fill="#5a3a15"><rect x="40" y="-6" width="4" height="10"/><rect x="72" y="-12" width="4" height="16"/><rect x="104" y="-6" width="4" height="10"/></g><path d="M0 14 Q70 26 150 14" stroke="#e3a72b" stroke-width="2" fill="none" opacity=".6"/></g>
+<g fill="#06281f">
+<path d="M92 200 C96 150 104 110 124 70 L130 72 C112 112 104 152 100 200Z"/>
+<path d="M127 70 C100 56 70 62 48 84 C78 70 102 70 127 74Z M127 70 C150 46 184 44 206 58 C178 56 154 62 129 76Z M127 70 C120 40 98 22 72 22 C96 34 112 50 124 74Z M127 70 C140 92 168 104 196 104 C168 92 148 82 130 70Z M127 70 C106 84 92 108 90 132 C100 108 112 90 129 74Z"/>
+<path d="M232 196 C230 160 226 130 214 100 L220 98 C232 128 238 160 240 196Z"/>
+<path d="M217 99 C198 84 174 84 156 96 C180 90 198 92 217 103Z M217 99 C232 80 258 76 276 86 C254 86 236 92 219 104Z M217 99 C214 78 200 64 180 60 C198 72 208 84 214 102Z M217 99 C226 116 246 126 266 126 C246 116 232 108 219 100Z"/>
+<path d="M0 206 C40 200 70 204 100 200 L100 210 H0Z"/>
+</g>
+</svg>
+<div class="t"><h1>Learn Malayalam<span class="ml">മലയാളം പഠിക്കാം</span></h1>
+${inner}</div>
+</header>`;
+}
+const saveLine=()=>mode==="cloud"?"Progress is saved to the website under your claude.ai account, so it follows you to any phone or computer where you're signed in."
+  :mode==="connecting"?"Connecting to your saved progress…":"Progress is saved in this browser on this device only.";
+const noteBox=()=>note?`<div class="banner">${esc(note)}</div>`:"";
+function whoView(){
+  const list=profiles.slice().sort((a,b)=>(a.created||0)-(b.created||0)).map(p=>{
+    const d=p.p||{},n=Object.keys(d.done||{}).length,id=esc(p.id);
+    if(editId===p.id)return `<div class="pcard edit"><label for="rn-${id}">Name</label><div class="row"><input id="rn-${id}" class="txt" maxlength="30" value="${esc(p.name)}"></div>
+<div class="row"><button class="sm" data-act="ren" data-id="${id}">Save</button>${delId===p.id?`<button class="sm d" data-act="del-y" data-id="${id}">Erase ${esc(p.name)} and all progress</button>`:`<button class="sm d" data-act="del" data-id="${id}">Delete</button>`}<button class="sm" data-act="cancel">Cancel</button></div></div>`;
+    return `<div class="pcard"><button class="pick" data-act="pick" data-id="${id}"><span class="av">${esc((p.name||"?").trim().charAt(0).toUpperCase()||"?")}</span><span><b>${esc(p.name)}</b><span class="s">${n}/${L.length} lessons · ${d.xp||0} XP</span></span></button><button class="sm" data-act="edit" data-id="${id}" aria-label="Edit ${esc(p.name)}">Edit</button></div>`}).join("");
+  const conn=mode==="connecting";
+  const old=oldData();
+  return hero(true)+`<main class="wrap"><h2 class="unit">Who’s learning?<small>${esc(saveLine())}</small></h2>${noteBox()}
+${conn?`<div class="empty"><p>Loading learners…</p>${slow?`<p class="tip">This is taking a while.</p><button class="go alt" data-act="local">Continue on this device only</button>`:""}</div>`:`
+<div class="ls">${list||`<p class="tip">No learners yet. Add the first one below.</p>`}</div>
+<form id="addf" class="pcard edit" style="margin-top:14px"><label for="pname">Add a learner</label><div class="row"><input id="pname" class="txt" maxlength="30" autocomplete="off" placeholder="Name"><button class="sm add" type="submit">Add</button></div><p class="tip" id="addmsg"></p></form>
+${old?`<button class="go alt" data-act="import">Bring in progress from before (${old.xp} XP, ${Object.keys(old.done).length} lessons)</button>`:""}`}
+</main>`;
+}
+function learnView(){
+  let idx=0,nextSet=false;
+  const units=U.map(u=>`<h2 class="unit">${esc(u.t)}<small>${esc(u.d)}</small></h2><div class="ls">${u.ls.map(l=>{
+    const i=idx++;const done=S.done[l.id];const open=unlocked(i);
+    let cls="lesson"+(done?" done":"")+(open?"":" lock");
+    if(open&&!done&&!nextSet){cls+=" next";nextSet=true}
+    const st=done?("★".repeat(done)+"☆".repeat(3-done)):open?"Start":"Locked";
+    return `<button class="${cls}" data-lesson="${i}" ${open?"":"disabled aria-disabled=true"} id="l-${l.id}"><span class="g">${esc(l.g)}</span><span><b>${esc(l.n)}</b><span class="s">${l.items.length} ${l.k==="letter"?"letters":"words & phrases"}</span></span><span class="st">${st}</span></button>`}).join("")}</div>`).join("");
+  const sp=canSpeak()?"":`<div class="banner">Audio needs a Malayalam text-to-speech voice, and none was found on this device. On Android, install the Malayalam voice under Settings › Text-to-speech (Speech Services by Google). Until then, follow the sound hints under each letter.</div>`;
+  return hero()+`<main class="wrap">${noteBox()}${sp}${homeCard()}${units}<p class="tip" style="margin:28px 0 8px">${esc(saveLine())}</p></main>`;
+}
+// "Save to home screen" card on the Learn page, until it is dismissed or the app was opened from the home screen
+function homeHidden(){try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)return true;return localStorage.getItem("ml-home-card")==="hidden"}catch(e){return false}}
+function homeCard(){
+  if(homeHidden())return "";
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const and=/Android/.test(navigator.userAgent);
+  const steps=ios?`<ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (the square with an arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>`
+    :and?`<ol><li>Open this page in <b>Chrome</b>.</li><li>Tap the <b>⋮</b> menu at the top right.</li><li>Tap <b>Add to Home screen</b> (or <b>Install app</b>), then <b>Add</b>.</li></ol>`
+    :`<p><b>iPhone:</b> in Safari, tap Share, then Add to Home Screen.<br><b>Android:</b> in Chrome, tap the ⋮ menu, then Add to Home screen.</p>`;
+  return `<div class="banner home"><b>Keep it on your home screen</b>${steps}<p class="s">It then opens with one tap, like an app. Progress stays saved to each learner.</p><button class="sm" id="home-hide">Got it</button></div>`;
+}
+function abcView(){
+  const cell=m=>`<button class="cell" data-say="${esc(m)}" data-tr="${esc(ROM[m]||"")}"><span><span class="ml">${esc(m)}</span><small>${esc(ROM[m]||"")}</small></span></button>`;
+  const sec=(t,arr,tip)=>`<h2 class="sec">${t}</h2>${tip?`<p class="tip">${tip}</p>`:""}<div class="grid">${arr.map(([m])=>cell(m)).join("")}</div>`;
+  const how=[["Every letter is a syllable","A consonant on its own already says ‘a’: ക is ka. Small marks change that vowel or remove it."],
+    ["Vowels come in pairs","Each short vowel has a long partner, like ഇ i and ഈ ee. Full vowel letters start words; inside words, vowels become signs on consonants."],
+    ["Consonants form a grid","25 consonants sit in five rows, ordered from the throat to the lips. Each row runs plain, breathy, voiced, voiced breathy, nasal."],
+    ["Then come the extras","Glide sounds, hissing sounds, three special Malayalam sounds, vowel-less chillu letters, and joined letters for clusters such as മ്മ."]];
+  return `<main class="wrap"><div class="ahead"><h1>How the script works</h1><p>Tap any letter to see where it belongs${canSpeak()?" and to hear it":""}.</p></div>
+<div class="how">${how.map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join("")}</div>
+<div class="detail" id="detail"><div><span class="ml" id="d-ml">അ</span><p><b id="d-tr">a</b><br><span id="d-hint">Vowel · short (long form ആ)</span></p></div></div>
+<h2 class="sec">Vowels · സ്വരങ്ങൾ</h2><p class="tip">Five short/long pairs. The long letter is often the short one with an extra loop, hook or sign.</p>
+<div class="scroll"><table class="cg"><thead><tr><th></th><th>Short</th><th>Long</th></tr></thead><tbody>
+${VP.map(([s,l])=>`<tr><th scope="row">${esc(ROM[s])} / ${esc(ROM[l])}</th><td>${cell(s)}</td><td>${cell(l)}</td></tr>`).join("")}</tbody></table></div>
+<p class="tip">Other vowels: glides ഐ ai and ഔ au, plus ഋ ru (Sanskrit words), അം am and അഃ ah.</p>
+<div class="grid">${VX.map(([m])=>cell(m)).join("")}</div>
+<h2 class="sec">Consonants · വ്യഞ്ജനങ്ങൾ</h2><p class="tip">Rows go from the back of the mouth to the front. Columns are the same five steps in every row. Breathy letters are said with a puff of air and mostly appear in Sanskrit words.</p>
+<div class="scroll"><table class="cg"><thead><tr><th></th>${COLS.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>
+${ROWS.map(r=>`<tr><th scope="row">${r.n}<small>${r.d}</small></th>${r.c.map(m=>`<td>${cell(m)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+${OTH.map(o=>sec(o.n,o.c.map(m=>[m]),o.d)).join("")}
+${sec("Vowel signs on ക",SG,"A vowel after a consonant becomes a sign. Some go after the letter, some below, and some (െ േ ൈ) in front of it. ് removes the vowel entirely.")}
+${sec("Chillu letters",CH,"Consonants with no vowel, at the end of words.")}
+${sec("Malayalam numerals",NUM,"Traditional digits. Everyday writing uses 1, 2, 3.")}
+<div style="height:20px"></div></main>`;
+}
+/* ---------------- writing: views ---------------- */
+let ws=null; // the current writing session
+function writeView(){
+  const W=S.write||{};
+  const cards=WG.map(g=>{
+    const r=W[g.id]||{lv:0};
+    const lvls=LV.map((l,i)=>{const n=i+1,open=r.lv>=n-1,done=r.lv>=n;
+      return `<button class="lv${done?" done":""}" data-wg="${g.id}" data-lv="${n}" id="wl-${g.id}-${n}" ${open?"":"disabled"} aria-label="${l.n}${done?", passed":open?"":", locked"}">${done?"★ ":""}${l.n}</button>`}).join("");
+    return `<div class="wcard"><div class="wtop"><span class="wg ml">${esc(g.c.slice(0,g.id==="ww"?2:5).join(" "))}</span><b>${esc(g.t)}</b></div><div class="lvls">${lvls}</div></div>`}).join("");
+  return `<main class="wrap"><div class="ahead"><h1>Writing</h1><p>Each family of letters has three levels. Pass one to open the next.</p></div>
+<div class="how">${LV.map((l,i)=>`<div><b>Level ${i+1}: ${l.n}</b><p>${l.d}</p></div>`).join("")}</div>
+<p class="tip">Everyone’s handwriting is different. In levels 2 and 3 your letter is resized to fit, allowed to slant, stretch or squash, and compared with several Malayalam typefaces, including a handwritten one. It counts as correct if it matches the structure of any of them: the right loops, curves and tails in the right places.</p>
+<div class="ls" style="margin-top:14px">${cards}</div>${SHOW_GUIDE?`<p class="tip" style="margin-top:16px">Handwriting guides use real pen strokes from the <a href="https://gitlab.com/smc/handwriting" target="_blank" rel="noopener">SMC handwriting project</a> (MIT licence, © 2019 Santhosh Thottingal).</p>`:""}<div style="height:20px"></div></main>`;
+}
+function wsessView(){
+  const g=ws.g,n=ws.items.length,lv=LV[ws.level-1];
+  const prog=ws.phase==="intro"?0:ws.phase==="done"?100:(ws.i/n)*100;
+  const top=`<div class="top"><button class="x" id="w-quit" aria-label="Leave writing practice">×</button><div class="bar" role="progressbar" aria-valuenow="${Math.round(prog)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${prog}%"></i></div></div>`;
+  let s="";
+  if(ws.phase==="intro"){
+    s=`<div class="intro"><h2>${esc(g.t)}</h2><p>${esc(g.ctx)}</p>
+<div class="grid" style="margin:12px 0">${g.c.map(m=>`<div class="cell"><span><span class="ml">${esc(m)}</span><small>${esc(ROM[m]||"")}</small></span></div>`).join("")}</div>
+<p class="tip"><b>Level ${ws.level}: ${lv.n}.</b> ${lv.d} Get most of the ${n} ${g.id==="ww"?"words":"letters"} correct to pass.</p></div>
+<button class="go" id="w-start">Start writing</button>`;
+  }else if(ws.phase==="draw"){
+    const m=ws.items[ws.i],R=ws.result,tr=ROM[m]||"",mean=MEAN[m],fam=famOf(m);
+    const ask=ws.level===1?`Trace <span class="ml">${esc(m)}</span>`:`Write <b>${esc(tr)}</b>`;
+    const sub=[mean?`‘${esc(mean)}’`:"",fam?esc(fam):""].filter(Boolean).join(" · ");
+    let tools;
+    if(!R)tools=`<button class="sm" id="w-undo">Undo</button><button class="sm" id="w-clear">Clear</button>${SHOW_GUIDE&&ws.level===1&&hwPieces(m)?`<button class="sm" id="w-demo">Show me again</button>`:""}${ws.level===2?`<button class="sm" id="w-hint">Hint</button>`:""}${canSpeak()?`<button class="sm" id="w-say" aria-label="Hear it">Hear it</button>`:""}<button class="go" id="w-check">Check</button>`;
+    else{const pass=R.score>=lv.pass;
+      tools=`<div class="fb ${pass?"ok":"bad"}" role="status"><span class="score">${pass?"Correct!":"Try again"}</span> ${esc(R.msg)}</div>
+${pass?`<button class="sm" id="w-again">Write it again</button><button class="go" id="w-next">${ws.i+1<n?"Next":"Finish"}</button>`
+      :`<button class="go" id="w-again">Try again</button><button class="sm" id="w-next">${ws.i+1<n?"Skip for now":"Finish"}</button>`}`}
+    const guideNote=ws.level===1&&!R?(!SHOW_GUIDE?`<p class="tip">Trace over the faint letter, then press Check.</p>`:hwPieces(m)?`<p class="tip">Watch how it is written: start at dot 1 and follow the arrow, then dot 2 if there is one. Trace over it the same way.</p>`:`<p class="tip">There is no handwriting guide for this letter yet. Trace the shape from its left side, in one smooth line where you can.</p>`):"";
+    s=`<p class="kicker">${ws.i+1} of ${n} · Level ${ws.level}: ${lv.n}</p><h2 class="wask">${ask}</h2>${sub?`<p class="tip">${sub}</p>`:""}
+${ws.msg?`<div class="fb bad" role="status">${esc(ws.msg)}</div>`:""}
+<div class="pad"><canvas id="pad" aria-label="Writing pad. Draw with your finger, mouse or stylus."></canvas></div>
+${guideNote}<div class="tools">${tools}</div>`;
+  }else{
+    const r=ws.sum;
+    s=`<div class="done-c"><div class="ml big2">${r.pass?"അടിപൊളി!":"കൊള്ളാം!"}</div><h2>${r.pass?`Level ${ws.level} passed`:"Keep practising"}</h2>
+<p class="tip">${r.pass?(ws.level<3?`Level ${ws.level+1}: ${LV[ws.level].n} is now open.`:"You can write this family from memory."):`Get ${r.need} of ${r.n} correct to clear this level. Try again; it gets easier.`}</p>
+<div class="nums"><div><b>${r.passed} of ${r.n}</b>correct</div><div><b>+${r.gain}</b>XP</div></div>
+${r.pass&&ws.level<3?`<button class="go" id="w-nextlv">Go to level ${ws.level+1}: ${LV[ws.level].n}</button>`:`<button class="go" id="w-redo">Practise again</button>`}
+<button class="go alt" id="w-back">Back to writing</button></div>`;
+  }
+  return `<main class="wrap">${top}<div class="stage">${s}</div></main>`;
+}
+function startWrite(gid,level){
+  const g=WG.find(x=>x.id===gid);if(!g)return;
+  const items=shuffle(g.c).slice(0,6);
+  ws={g,level,items,i:0,strokes:[],cur:null,best:items.map(()=>0),hintOn:false,result:null,anim:0,demoed:{},fontReady:false,phase:level===1?"intro":"draw"};
+  view={name:"wsess"};render();window.scrollTo(0,0);
+  if(ws.phase==="draw"&&level>1)speak(items[0]);
+}
+function finishWrite(){
+  const lv=LV[ws.level-1],n=ws.items.length;
+  const passed=ws.best.filter(b=>b>=lv.pass).length,need=Math.ceil(n*.7),pass=passed>=need;
+  const rec=Object.assign({lv:0},S.write[ws.g.id]||{});
+  if(pass)rec.lv=Math.max(rec.lv,ws.level);
+  S.write=Object.assign({},S.write,{[ws.g.id]:rec});
+  const gain=passed+(pass?5:0);S.xp+=gain;touchStreak();persist();
+  ws.sum={n,passed,need,pass,gain};ws.phase="done";
+}
+
+/* ---------------- writing: pad, guide & scoring ---------------- */
+// Typefaces used as reference shapes. Chilanka is a handwriting-style Malayalam font.
+const FONTS=[['"Baloo Chettan 2"',600],['"Noto Sans Malayalam"',500],['Manjari',700],['Chilanka',400]];
+const GFf=(f,s)=>`${f[1]} ${s}px ${f[0]},"Noto Sans Malayalam","Kartika",sans-serif`;
+const GF=s=>GFf(FONTS[0],s);
+const mk=w=>{const c=document.createElement("canvas");c.width=c.height=Math.max(1,Math.round(w));return c};
+const penW=W=>Math.max(5,W*.036);
+const RM=matchMedia("(prefers-reduced-motion: reduce)");
+function isDark(){const m=getComputedStyle(document.body).backgroundColor.match(/\d+/g);return m?(+m[0]+ +m[1]+ +m[2])<300:false}
+function pal(){return isDark()
+  ?{ink:"#f2c35c",guide:"rgba(255,255,255,.12)",ghost:"rgba(255,255,255,.15)",trace:"rgba(255,255,255,.45)",path:"#3fb58f",ok:"rgba(79,209,151,.34)",bad:"rgba(255,120,110,.8)",dotTxt:"#07201a"}
+  :{ink:"#10231d",guide:"rgba(0,0,0,.1)",ghost:"rgba(15,107,82,.13)",trace:"rgba(15,107,82,.5)",path:"#0f6b52",ok:"rgba(18,122,74,.26)",bad:"rgba(200,40,30,.7)",dotTxt:"#ffffff"}}
+function glyphLayout(g,W,f=FONTS[0]){
+  const c=mk(4).getContext("2d");c.font=GFf(f,100);const m=c.measureText(g);
+  const l=m.actualBoundingBoxLeft||0,r=m.actualBoundingBoxRight||m.width,a=m.actualBoundingBoxAscent||70,d=m.actualBoundingBoxDescent||20;
+  const w=Math.max(1,l+r),h=Math.max(1,a+d),k=Math.min(W*.76/w,W*.68/h);
+  return {size:100*k,x:(W-w*k)/2+l*k,y:(W-h*k)/2+a*k};
+}
+function tmask(g,W,f){const Lg=glyphLayout(g,W,f),c=mk(W),t=c.getContext("2d");t.font=GFf(f,Lg.size);t.textBaseline="alphabetic";t.fillStyle="#000";t.fillText(g,Lg.x,Lg.y);return c}
+function strokePaths(ctx,strokes,lw,color){
+  ctx.strokeStyle=ctx.fillStyle=color;ctx.lineWidth=lw;ctx.lineCap=ctx.lineJoin="round";
+  for(const s of strokes){
+    if(!s.length)continue;
+    if(s.length===1){ctx.beginPath();ctx.arc(s[0][0],s[0][1],lw/2,0,7);ctx.fill();continue}
+    ctx.beginPath();ctx.moveTo(s[0][0],s[0][1]);for(let i=1;i<s.length;i++)ctx.lineTo(s[i][0],s[i][1]);ctx.stroke();
+  }
+}
+function padSetup(){
+  const cv=document.getElementById("pad");if(!cv||!ws)return;
+  const r=cv.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,3);
+  cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);
+  const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+  ws.cv=cv;ws.ctx=ctx;ws.W=r.width;
+  const pt=e=>{const b=cv.getBoundingClientRect();return [(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height]};
+  cv.onpointerdown=e=>{if(ws.result)return;e.preventDefault();ws.anim=0;try{cv.setPointerCapture(e.pointerId)}catch(x){}ws.cur=[pt(e)];ws.strokes.push(ws.cur);drawPad()};
+  cv.onpointermove=e=>{if(!ws.cur)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of (evs.length?evs:[e]))ws.cur.push(pt(ev));drawPad()};
+  cv.onpointerup=cv.onpointercancel=()=>{ws.cur=null};
+  drawPad();
+  const g=ws.items[ws.i],me=ws;
+  const ready=()=>{if(ws!==me)return;ws.fontReady=true;drawPad();if(ws.level===1&&!ws.result&&!ws.demoed[ws.i]){ws.demoed[ws.i]=1;startDemo()}};
+  if(document.fonts&&document.fonts.load)Promise.all(FONTS.map(f=>document.fonts.load(GFf(f,100),g).catch(()=>{}))).then(ready,ready);
+  else ready();
+}
+
+/* Level 1 guide: real handwriting.
+   Stroke data (pen order, one entry per letter or sign) is a simplified subset of malayalam.json from
+   SMC's handwriting project, https://gitlab.com/smc/handwriting
+   Copyright 2019 Santhosh Thottingal. MIT License:
+   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+   documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+   the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+   permit persons to whom the Software is furnished to do so, subject to the following conditions:
+   The above copyright notice and this permission notice shall be included in all copies or substantial portions of
+   the Software.
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+   WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+   COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+   OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+   Each stroke is a flat list x,y,x,y… scaled so the letter is 200 units tall. */
+const HW={"അ":[[45,200,16,151,2,110,0,76,8,50,24,30,46,16,72,8,101,5,130,7,157,13,180,22,198,35,208,50,208,68,197,87,172,107,199,123,217,138,227,151,230,164,227,174,219,183,207,189,193,193,176,195,159,194,143,190,128,182,115,171,106,156,101,137,102,114,106,86,115,62,126,42,141,25,158,12,176,4,195,0,215,1,234,6,253,17,270,32,285,53,297,80,306,111,311,149,312,193,315,152,321,117,331,86,343,61,357,41,372,26,389,15,406,8,424,6,442,7,460,13,476,22,492,34,506,50,517,68,526,90,531,109,530,127,527,143,519,157,509,170,497,180,469,194,452,197,437,196,425,192,416,184,410,172,408,158,410,140,417,120,428,104,440,94,454,88,469,86,485,89,501,95,533,118]],
+"ആ":[[22,148,13,130,6,114,2,99,0,85,0,72,2,60,6,49,11,39,25,23,44,11,66,4,89,0,114,1,137,6,156,14,171,24,176,30,179,36,180,42,178,49,174,56,167,63,144,76,167,82,174,87,180,91,183,97,184,102,182,114,174,125,162,135,148,142,134,145,124,144,114,140,102,134,91,125,82,114,75,101,71,87,70,72,76,59,87,47,104,36,124,25,145,17,166,11,185,8,201,7,219,8,225,11,230,18,235,32,240,56,256,143,261,94,267,58,274,34,282,18,292,8,301,4,322,0,334,0,345,4,355,12,364,23,379,51,391,83,394,95,393,105,390,113,385,120,370,131,351,137,340,139,328,136,318,130,310,120,305,109,304,96,306,82,314,67,333,54,353,48,373,47,392,51,410,60,426,72,439,87,449,103,454,121,454,138,448,155,436,170,417,183,389,193,352,199,307,200]],
+"ഇ":[[7,61,30,59,46,61,58,65,64,72,67,80,66,89,63,98,57,106,50,114,41,119,32,122,24,121,16,116,10,107,6,92,4,70,5,51,8,35,13,23,21,13,29,6,39,3,50,2,60,4,71,9,81,17,91,28,99,41,105,57,110,75,112,96,112,120,115,91,120,67,127,46,135,30,144,17,154,8,164,2,174,0,184,1,194,5,202,11,210,21,216,33,221,47,223,64,223,83,221,97,216,109,208,120,199,129,174,142,146,151,115,157,87,160,44,162,20,166,6,171,0,178,2,184,10,190,23,195,40,198,59,200,224,198]],
+"ഉ":[[7,51,15,45,27,41,42,40,57,41,73,45,86,52,95,61,100,73,99,82,96,90,84,104,68,113,48,117,30,114,22,110,15,103,9,94,6,82,5,68,7,51,9,39,14,28,22,19,32,12,44,6,57,2,86,0,115,5,128,9,141,16,152,25,161,35,167,47,171,61,168,91,160,114,148,129,132,140,112,147,89,151,20,158,9,163,2,171,0,179,2,187,10,194,22,199,41,200,164,198]],
+"എ":[[18,127,7,112,1,99,0,86,3,76,10,66,19,59,29,54,41,50,52,50,63,52,71,56,77,64,79,75,77,89,70,107,56,128,126,131,178,129,214,123,239,114,247,108,253,100,260,82,261,59,261,31,268,77,270,115,267,145,261,168,252,185,241,195,228,200,214,200,200,195,186,187,174,175,163,160,155,143,151,123,151,103,155,82,168,52,182,30,199,14,216,4,235,0,253,1,272,5,290,14,307,26,322,41,335,58,345,77,352,97,356,117,356,138,351,158]],
+"ഏ":[[17,125,6,112,1,99,0,88,3,78,9,70,17,63,27,58,37,55,47,55,57,57,64,61,70,68,72,77,70,90,63,106,51,126,114,128,163,127,199,122,223,114,231,109,237,102,242,94,244,86,244,64,239,39,242,78,240,110,236,136,229,156,220,171,209,180,197,185,186,185,174,182,163,175,153,165,145,152,139,138,136,121,136,103,141,84,148,66,158,50,170,36,183,25,197,15,212,8,227,3,241,1,256,0,269,2,281,5,292,11,300,19,306,28,310,40,310,54,308,64,304,74,292,89,278,101,294,104,306,108,316,113,323,119,329,127,331,135,331,151,324,168,310,183,291,194,267,200]],
+"ഒ":[[25,112,37,105,49,101,70,104,85,116,90,135,87,163,77,183,62,196,46,200,29,195,14,178,4,151,0,110,4,85,12,64,24,46,39,31,56,19,74,9,114,0,153,2,186,14,198,25,207,37,212,53,212,70,205,87,196,100,172,115,153,121,146,119,186,122,213,134,229,151,233,170,226,187,207,198,178,200,139,188]],
+"ക":[[71,89,78,45,92,16,101,7,110,2,120,0,131,1,150,11,168,32,180,62,184,99,182,129,178,153,172,171,164,184,155,192,145,196,124,194,104,183,87,167,78,151,78,140,77,157,73,171,67,182,59,190,41,199,22,198,7,188,2,180,0,169,1,158,6,144,15,129,29,112,55,93,82,79,109,70,136,66,162,65,187,69,210,75,229,84,245,95,257,108,265,122,266,138,262,153,250,169,231,185,204,200]],
+"ഗ":[[37,12,17,37,5,67,0,99,1,130,7,158,18,181,33,196,51,200,69,196,83,189,95,179,105,166,118,135,137,65,149,34,167,11,180,4,196,0,213,0,230,4,258,22,279,50,290,84,291,119,287,137,280,153,269,168,254,181,235,192,212,200]],
+"ഘ":[[24,139,8,118,0,97,0,79,6,63,17,49,32,39,49,31,66,26,84,26,98,29,110,36,117,47,117,64,111,85,95,112,69,144,266,143,280,141,290,135,297,127,301,116,303,91,298,66,284,37,266,21,246,15,225,19,206,31,189,53,178,81,174,117,178,148,188,171,204,186,224,195,247,199,273,200,326,199,367,195,398,186,419,171,431,149,436,122,435,88,429,47,418,0]],
+"ച":[[47,131,41,116,39,103,40,91,45,82,61,68,84,62,108,63,131,71,147,86,152,96,154,108,149,131,137,150,118,164,94,175,43,190,0,200,243,200,261,199,275,194,286,187,294,178,303,154,304,124,295,27,297,0]],
+"ജ":[[0,55,6,46,13,42,21,41,29,42,36,47,43,54,49,62,53,72,55,93,50,107,41,113,29,113,17,107,7,95,0,77,0,55,8,29,20,12,35,3,50,1,66,5,79,16,89,32,94,53,91,110,96,54,104,33,113,18,123,8,134,2,145,0,156,2,167,7,176,14,183,24,189,35,192,48,193,62,190,76,183,90,173,104,157,117,143,125,129,130,102,132,75,132,60,134,44,138,21,149,15,155,11,161,10,168,11,174,19,185,33,195,51,200,72,200,92,194,108,181,123,163,138,147,146,141,154,139,170,138,183,139,192,143,199,149,203,156,204,164,201,182,196,188,188,191,179,192,169,190,159,185,151,177,144,165,141,149]],
+"ഞ":[[7,127,13,115,24,106,39,101,55,101,71,105,84,113,94,127,99,146,95,169,83,186,66,195,47,197,28,190,12,172,2,144,0,103,3,79,9,58,18,41,29,27,43,16,58,9,74,7,91,8,107,14,124,25,139,40,153,61,164,87,174,118,180,155,183,198,190,157,200,120,213,88,230,62,249,39,270,22,292,10,314,2,337,0,360,2,381,10,401,23,418,40,433,63,445,91,453,125,453,143,449,159,441,172,431,182,405,196,374,200,344,194,319,179,309,168,302,156,299,141,299,123,308,90,321,63,339,41,360,25,383,14,408,8,434,6,460,9,492,17,520,31,544,51,562,74,572,102,575,132,567,165,550,200]],
+"ട":[[140,33,129,18,117,7,103,2,88,0,59,6,31,22,11,41,0,61,0,69,4,76,12,80,26,81,78,83,121,92,137,99,150,110,159,123,161,140,159,155,153,168,134,186,109,197,81,200,52,196,27,186,9,170,1,149]],
+"ഠ":[[76,0,58,0,43,5,30,13,19,25,11,40,5,57,0,95,5,133,10,151,19,167,29,181,42,191,57,198,74,200,91,198,105,191,116,181,125,169,131,154,134,137,136,101,129,65,116,33,108,20,98,10,88,3,76,0]],
+"ഡ":[[28,198,13,167,4,139,0,112,1,88,12,54,32,28,56,11,82,2,106,3,116,7,125,15,132,25,136,38,137,54,129,106,129,133,134,156,142,174,153,187,167,194,183,198,199,196,216,189,232,177,246,160,259,138,269,112,275,80,278,43,275,1,271,40,272,75,278,105,287,132,299,155,313,173,329,187,346,196,363,200,379,200,395,194,409,183,421,167,429,146,434,119,434,86,427,53,415,27,401,9,392,0]],
+"ഢ":[[27,195,12,165,4,137,0,111,1,88,12,55,31,30,54,13,79,4,103,5,113,9,122,17,128,26,132,39,133,55,126,105,126,132,130,154,139,171,150,184,163,192,178,195,194,193,210,186,226,175,240,158,252,137,262,111,268,80,270,44,268,3,264,41,266,75,271,105,280,131,292,154,307,172,323,186,340,195,357,200,374,200,390,195,404,185,415,169,424,149,429,123,429,91,428,65,424,37,415,14,406,6,394,0,373,0,353,8,339,22,331,38,332,55,337,61,345,67,372,74,415,72]],
+"ണ":[[0,101,13,90,29,82,47,78,65,77,81,82,95,91,105,106,109,126,106,158,94,180,76,192,55,193,34,185,16,166,4,139,0,101,3,85,10,69,33,38,65,12,83,4,102,0,120,0,138,6,154,18,169,37,181,63,190,97,196,141,197,194,198,152,203,115,213,83,226,56,241,34,259,17,277,6,296,1,314,2,332,9,348,22,361,42,371,69,377,103,379,144,375,193,380,139,391,96,406,61,425,35,446,17,469,7,491,4,513,7,532,16,549,31,561,50,568,74,568,101,561,132,546,165,520,200]],
+"ത":[[34,194,15,156,4,122,0,93,2,67,9,46,20,29,35,15,53,7,72,3,92,3,112,7,131,16,149,30,164,48,175,70,183,97,186,121,186,142,183,159,177,173,169,184,160,191,138,197,116,192,99,175,93,163,91,148,91,131,96,112,115,74,137,44,160,23,185,8,210,1,234,0,257,5,278,14,296,28,310,46,319,67,322,91,319,117,308,144,289,172,261,200]],
+"ഥ":[[19,3,4,67,0,100,0,131,7,158,20,180,42,195,74,199,147,200,203,199,225,193,242,181,255,161,264,132,267,94,262,63,250,39,235,20,215,8,194,1,172,0,150,4,130,12,113,25,101,42,94,63,94,88,102,116,120,147,149,180]],
+"ദ":[[41,200,26,184,10,162,0,132,0,113,4,93,15,65,30,43,49,25,71,13,93,5,116,0,138,0,159,3,176,9,189,18,197,29,199,42,194,57,181,74,158,91,125,110,170,114,197,127,205,135,209,144,208,163,196,181,174,193,145,198,112,193]],
+"ധ":[[34,0,16,39,5,75,0,107,1,135,7,159,16,177,29,190,44,198,60,199,77,193,94,181,110,162,124,135,136,100,144,56,148,3,147,56,151,100,159,135,170,162,183,182,198,194,214,200,230,199,245,192,258,180,269,162,277,139,282,112,281,80,275,46,263,7]],
+"ന":[[20,198,7,159,0,124,0,92,4,64,13,41,25,22,39,9,56,2,73,0,90,6,106,18,121,38,134,66,143,102,148,146,148,200,150,138,156,89,166,51,180,25,196,8,213,0,232,0,249,7,266,20,281,38,292,60,300,86,303,113,301,142,292,171,276,199]],
+"പ":[[30,195,11,173,2,153,0,135,5,120,17,106,32,96,49,88,68,84,87,83,104,85,119,91,129,101,134,114,131,133,120,155,99,182,94,191,94,196,110,200,158,198,248,198,304,193,322,188,334,181,341,173,344,162,341,136,333,100,326,55,328,0]],
+"ഫ":[[29,198,11,178,2,158,0,140,5,123,16,109,30,98,47,90,66,84,84,83,102,85,116,92,126,103,132,119,130,140,121,166,103,198,300,200,319,199,338,194,356,186,372,173,383,156,389,132,387,102,376,66,367,46,356,30,344,18,331,9,303,0,275,3,249,15,228,36,214,63,209,96,216,136,228,163,241,177,246,182]],
+"ബ":[[5,117,18,99,31,89,45,87,58,90,69,99,78,111,83,125,84,140,78,167,69,185,57,193,44,194,31,187,19,174,10,156,3,133,0,101,1,73,6,50,15,31,26,17,39,8,53,4,69,4,84,9,99,20,113,36,124,57,134,83,140,114,143,151,142,194,147,140,157,96,171,61,188,36,208,18,228,8,247,5,265,9,280,18,292,33,298,52,298,76,291,102,276,132,251,164,215,198,317,200,344,196,360,189,370,176,375,156,372,102,365,45,363,20,365,0]],
+"മ":[[78,147,31,122,16,110,6,97,1,85,0,72,3,61,9,50,30,30,60,14,95,4,131,0,167,1,196,6,217,14,232,24,241,36,245,50,243,66,237,82,211,115,172,147,122,173,65,190,14,198,99,198,224,200,247,196,251,192,252,187,240,150,236,120,238,101,243,80]],
+"യ":[[143,42,155,18,170,5,187,3,203,9,218,24,229,46,234,73,231,106,225,126,217,144,193,173,163,191,129,200,95,200,63,191,36,174,17,149,3,110,0,76,7,49,21,30,41,18,64,16,90,24,115,43,132,73,153,118,178,163,194,179,211,190,245,196,275,191,301,177,320,155,330,124,329,88,315,46,285,0]],
+"ര":[[42,200,19,170,6,142,0,116,1,93,8,72,20,54,35,38,54,25,97,7,143,0,166,2,186,7,205,15,220,27,231,44,238,64,239,89,234,118,216,155,194,180,172,195,149,200,129,193,112,177,102,151,100,116,107,86,115,72,126,59,141,48,160,39,182,33,209,29]],
+"ല":[[30,112,83,107,122,99,148,88,163,75,167,61,164,46,153,33,137,20,99,5,78,1,57,1,38,5,22,13,10,26,4,46,0,90,0,124,5,150,13,169,24,182,38,190,54,194,73,196,175,200,217,197,250,185,263,176,273,163,281,147,286,127,288,102,286,73,273,0]],
+"വ":[[54,197,21,156,4,119,0,86,7,58,22,36,43,18,67,7,92,2,122,2,147,5,168,12,184,22,196,34,204,48,209,63,210,80,204,114,187,148,161,177,129,198,256,200,272,196,285,190,294,181,301,170,308,144,308,114,295,22,296,0]],
+"ശ":[[28,0,17,21,8,45,2,72,0,100,7,148,22,180,31,190,42,197,64,200,86,191,105,170,119,139,126,72,133,49,144,31,158,18,175,8,193,2,212,0,231,2,250,6,268,14,284,25,297,39,307,55,313,74,315,94,310,118,295,159,277,186,257,199,238,199,220,189,207,170,198,142,197,108,200,88,207,69,216,51,228,36,242,26,258,20,274,22,291,31]],
+"ഷ":[[12,195,3,178,0,163,3,149,9,138,19,129,32,122,59,115,85,119,94,125,100,133,102,145,97,159,87,177,69,197,213,200,300,200,301,39,289,39,231,75,219,81,173,82,144,79,125,71,113,61,109,49,111,36,117,24,127,13,139,5,154,0,168,0,182,5,195,17,204,36,210,63,211,100,211,194]],
+"സ":[[43,200,33,191,20,173,7,147,0,114,0,81,5,54,13,33,25,17,39,6,54,0,71,0,88,4,105,13,121,27,135,45,147,68,157,94,162,125,163,160,159,198,157,157,159,120,165,88,175,61,188,39,202,22,218,10,235,4,251,2,266,5,280,13,292,25,300,43,305,66,305,93,297,145,299,161,303,174,309,184,318,191,329,196,353,197,379,188,403,170,422,144,433,111,434,86,430,60,421,31,406,1]],
+"ഹ":[[28,194,10,174,1,156,0,140,5,127,15,116,29,108,63,101,95,105,108,112,117,123,120,137,117,154,105,175,85,200,144,196,214,197,291,200,267,188,248,174,235,159,225,143,220,127,219,110,228,77,248,47,279,23,316,6,359,0,400,9,427,25,443,48,449,75,447,105,438,136,423,166,405,194]],
+"ള":[[5,71,11,65,19,62,28,61,37,63,46,67,53,74,59,84,61,97,60,112,53,123,43,128,32,127,20,121,9,108,2,90,0,65,2,52,5,40,11,30,18,22,36,9,58,2,80,0,101,2,119,9,132,19,137,31,135,42,128,52,119,60,96,77,123,82,140,91,150,103,153,118,150,131,140,144,126,153,106,156,43,158,28,164,17,170,9,178,7,185,10,192,19,197,36,200,61,200,159,198]],
+"ഴ":[[18,14,3,50,0,69,5,87,18,102,35,112,54,119,73,122,102,123,130,120,158,113,184,102,205,81,216,55,218,42,215,29,209,18,200,10,179,2,155,0,130,2,106,9,86,21,73,36,67,55,72,77,82,88,94,97,149,126,160,134,169,144,175,167,173,178,166,188,152,196,136,200,104,198,80,189,71,180,65,166]],
+"റ":[[26,195,7,148,0,107,2,73,12,45,28,24,49,10,73,2,97,0,121,4,143,15,160,31,173,53,177,82,173,115,158,155,131,200]],
+"ാ":[[0,37,13,15,30,3,50,0,71,5,90,19,106,40,117,67,121,99,118,136,108,163,93,183,75,195,56,200,37,198,19,189,6,173]],
+"ി":[[0,21,36,9,65,2,89,0,106,2,119,8,128,18,133,30,135,45,131,81,112,162,105,200]],
+"ീ":[[42,18,35,35,26,45,17,49,8,48,2,43,0,35,4,25,16,14,37,3,55,0,70,4,83,13,91,26,97,44,99,63,98,84,90,138,87,170,86,200]],
+"ു":[[21,6,35,1,45,0,53,2,58,7,61,15,61,25,57,47,50,72,41,94,31,117,43,121,54,126,66,133,77,143,83,155,83,169,75,186,69,192,62,196,46,200,29,198,15,190,4,178,1,171,0,163,1,154,5,145,12,135,22,125]],
+"ൂ":[[52,6,63,2,72,0,80,1,85,4,88,9,90,15,90,32,85,51,78,71,63,103,48,124,42,134,39,144,38,152,42,159,51,164,66,167,86,163,92,160,96,156,100,147,98,137,93,126,86,117,74,106,60,101,49,98,37,98,25,101,14,107,5,120,0,139,1,150,5,161,12,171,21,180,33,187,46,193,59,198,73,200,87,200,101,198,112,192,123,184,130,173,135,159,137,140,134,118]],
+"ൗ":[[21,101,8,81,1,62,0,45,3,30,10,19,18,10,28,5,37,3,49,6,59,17,73,47,83,82,114,35,131,15,149,3,165,0,175,6,181,19,182,37,177,78,165,111,146,144,124,169,98,188,69,200]],
+"െ":[[12,85,39,72,63,67,82,70,98,80,109,94,115,111,114,132,107,153,90,179,70,193,51,197,32,192,16,178,5,156,0,127,4,92,14,62,29,39,48,21,69,9,92,2,116,0,140,3,163,11,184,23,202,39,215,58,224,81,226,107,222,135,209,167,187,200]],
+"േ":[[53,36,56,46,63,55,73,62,84,64,95,62,104,56,111,47,114,36,108,17,94,5,75,0,55,3,37,13,23,26,10,48,2,73,0,99,3,124,10,145,20,165,35,182,53,194,73,200,93,199,111,191,124,175,127,157,124,138,117,124,107,112,95,103,79,99,64,101,51,109,43,123,43,138,53,152]],
+"ം":[[76,0,58,0,43,5,30,13,19,25,11,40,5,57,0,95,5,133,10,151,19,167,29,181,42,191,57,198,74,200,91,198,105,191,116,181,125,169,131,154,134,137,136,101,129,65,116,33,108,20,98,10,88,3,76,0]],
+"്":[[0,0,30,101,68,166,110,197,153,200,193,177,227,134,250,73,259,0]],
+"ൻ":[[31,196,15,176,5,156,0,136,0,118,5,101,12,87,23,76,35,69,48,65,62,66,75,72,87,83,98,101,105,126,110,157,110,197,112,163,117,135,125,111,136,93,149,80,164,70,179,65,195,64,211,65,226,70,240,77,252,87,261,99,267,112,269,127,268,143,257,170,242,189,224,199,215,200,206,199,198,195,192,189,186,180,182,169,180,154,180,137,182,117,188,94,206,47,229,0]],
+"ർ":[[17,200,5,165,0,137,0,114,4,96,13,83,24,74,37,70,53,69,69,72,85,77,101,85,116,95,128,107,138,121,145,135,147,150,144,173,136,188,124,197,111,200,97,196,84,186,74,171,68,151,66,132,67,113,75,76,89,39,108,0]],
+"ൽ":[[27,198,12,172,3,149,0,129,1,112,7,97,16,85,27,77,41,71,55,68,71,68,86,71,101,77,115,86,126,98,135,114,140,132,143,149,143,163,141,174,136,184,130,191,123,196,106,200,89,196,82,191,76,185,72,177,70,167,70,155,74,143,83,125,94,109,107,96,121,86,136,78,152,73,168,70,184,69,199,71,213,75,225,81,236,90,244,101,250,115,252,130,251,148,244,172,234,189,220,198,207,200,194,194,183,181,178,159,178,129,180,113,187,83,201,44,222,0]],
+"ൾ":[[30,67,17,84,7,103,2,125,0,146,3,166,10,183,21,194,37,200,46,200,53,196,65,184,73,164,82,141,92,117,105,95,114,85,125,77,137,71,152,66,165,66,179,69,192,76,204,85,215,96,222,110,227,124,228,140,226,156,222,169,217,180,210,188,203,194,195,198,178,198,162,191,149,178,141,158,139,134,144,109,151,79,164,42,181,0]],
+"ൺ":[[12,114,28,117,43,127,54,141,60,156,60,175,55,189,45,196,33,197,20,192,9,180,2,161,0,134,6,110,20,87,38,69,49,62,60,59,71,59,81,63,91,72,99,85,106,104,111,129,114,161,115,200,115,169,118,142,123,119,131,99,139,83,148,71,159,63,169,59,179,60,188,65,197,75,203,90,208,110,211,134,211,164,208,200,211,165,217,135,225,111,236,92,248,78,261,68,275,62,289,60,302,62,315,67,326,75,334,86,341,99,344,115,344,133,340,153,330,176,319,192,306,198,294,198,283,191,274,178,269,161,268,139,274,101,286,65,302,31,320,0]],
+"കു":[[62,77,67,38,79,14,87,6,95,2,104,0,113,1,130,10,145,28,155,53,159,85,157,111,154,132,148,148,141,159,134,166,125,169,107,167,89,158,75,144,67,130,67,120,66,135,63,147,58,157,51,164,35,172,19,170,6,162,2,155,0,146,1,136,5,124,13,111,25,97,45,82,68,69,92,59,117,52,166,45,209,47,226,51,239,57,249,65,252,75,250,86,241,99,225,113,200,128,221,137,235,149,241,162,241,175,235,187,224,196,209,200,191,198]],
+"കൂ":[[66,60,68,45,71,33,76,22,83,14,90,7,98,3,106,1,115,0,131,5,139,9,145,16,151,24,155,34,158,46,158,59,157,78,155,95,150,108,145,118,138,125,130,129,122,131,114,131,98,125,83,112,74,93,71,83,70,72,67,93,62,108,55,119,46,125,36,127,27,125,18,121,10,115,4,108,0,99,0,90,3,81,11,73,23,67,42,62,66,60,172,56,190,57,204,59,215,62,220,67,220,73,212,81,197,89,173,99,201,106,220,115,231,124,235,133,234,141,226,148,214,153,197,155,36,158,24,162,17,169,14,177,18,186,27,193,42,198,63,200,246,196]],
+"മ്മ":[[42,147,15,115,2,87,0,63,8,43,25,28,49,17,78,11,111,8,144,9,170,14,190,21,204,30,213,42,216,55,215,69,209,84,185,115,149,144,102,169,49,185,2,192,81,192,219,197,246,196,252,193,254,188,242,151,238,116,241,84,251,56,266,33,287,16,314,4,345,0,404,3,424,7,438,13,447,20,452,28,453,37,450,47,438,66,420,86,386,115,330,154,259,197,398,200,437,196,449,191,456,184,459,176,459,165,454,139,449,105,450,87,454,67]],
+"ന്ദ":[[64,190,35,160,15,131,4,103,0,77,2,54,10,34,22,18,38,7,55,2,74,4,92,12,110,29,126,54,139,89,148,133,151,189,154,135,163,92,177,57,194,32,214,14,235,4,255,0,274,1,291,7,304,17,311,30,312,46,306,63,290,80,264,98,227,114,263,115,298,123,327,136,346,152,351,161,352,169,348,177,339,184,324,190,303,195,239,200]],
+"ക്ക":[[72,89,79,45,92,16,101,7,111,2,121,0,131,1,151,12,169,32,180,62,185,99,183,130,179,154,173,172,165,185,156,193,146,197,125,195,104,184,88,168,78,152,78,140,77,158,74,172,67,183,60,191,41,200,22,199,7,189,2,180,0,170,1,158,6,145,15,130,29,113,63,91,96,76,128,67,158,63,186,63,211,68,234,75,254,86,271,99,284,112,294,127,299,142,300,157,297,170,288,181,274,190,245,200,225,200,214,192,209,178,210,158,215,136,232,89,250,56,269,32,289,17,309,9,329,8,347,13,364,22,378,36,389,54,397,73,401,94,399,117,393,139,380,160,361,179,334,196]],
+"ന്ന":[[58,198,30,164,11,131,2,101,0,73,5,49,15,29,29,14,47,4,67,0,88,3,108,13,128,31,145,58,158,94,167,140,170,196,168,150,170,110,176,77,185,49,196,28,210,13,224,3,239,0,254,3,269,13,282,28,293,49,302,77,307,111,309,150,306,196,311,140,322,94,338,58,356,31,377,13,400,3,422,0,443,4,461,14,476,29,486,50,491,74,488,102,477,132,457,166,427,200]],
+"ല്ല":[[15,62,43,59,65,55,79,49,87,42,89,34,87,26,81,19,73,12,52,4,40,2,29,1,19,4,10,8,4,15,0,26,0,109,159,109,159,0],[143,123,157,130,167,140,172,152,173,165,169,177,161,187,148,194,131,197,117,193,107,184,99,173,83,148,74,137,64,129,50,127,35,129,22,137,10,148,3,161,1,174,2,181,5,186,9,191,16,195,25,198,37,200,51,196,60,189,65,181,66,172,62,163,53,154,39,147,21,143]],
+"ള്ള":[[5,75,11,69,19,66,28,65,36,66,45,71,52,78,57,87,60,100,58,115,52,125,42,130,31,129,19,123,9,111,2,93,0,68,2,56,5,44,11,35,18,27,35,14,56,7,78,5,99,8,116,14,128,24,133,35,131,46,125,56,116,64,94,80,119,84,135,90,144,98,145,108,140,118,130,128,116,137,97,144,41,159,27,165,16,171,9,178,7,185,9,192,19,197,35,200,60,200,196,194],[172,69,178,63,186,60,195,59,204,61,212,65,219,72,224,82,227,94,225,109,219,119,209,124,198,124,186,117,176,105,169,87,167,63,169,50,172,39,178,29,185,21,203,9,223,2,245,0,266,2,283,9,295,19,300,30,298,41,292,50,283,59,261,75,287,79,303,85,311,93,313,102,308,113,298,123,283,132,264,139,209,154,195,159,184,166,176,173,174,180,177,186,186,192,203,194,227,195,322,192]],
+"ത്ത":[[42,200,20,162,7,129,0,99,0,72,6,51,16,33,30,19,48,10,68,6,90,6,113,11,136,20,158,35,179,55,197,80,213,110,218,128,218,143,214,157,207,169,186,186,159,193,131,191,120,185,110,177,103,165,99,150,99,132,104,110,116,78,130,52,145,31,160,16,176,5,193,0,209,0,225,5,240,14,255,28,268,47,280,69,299,127,309,199,323,133,344,79,370,40,384,26,398,16,413,10,428,9,444,13,458,21,473,35,487,54,499,78,511,108,516,131,517,150,513,166,505,178,495,187,482,193,454,196,426,189,413,181,403,171,396,158,392,144,392,127,398,109,416,74,437,47,459,27,482,15,505,10,527,10,549,16,567,26,584,40,597,58,605,78,609,101,608,125,600,150,585,175,562,200]],
+"പ്പ":[[31,195,12,173,2,154,0,137,5,123,15,111,29,102,46,96,64,93,81,94,97,98,110,105,119,116,122,131,117,150,104,173,81,200,323,195,330,0],[70,61,92,40,111,27,128,20,142,18,154,21,166,26,185,43,205,62,227,75,240,77,255,75,273,67,293,54]],
+"ച്ച":[[38,134,20,108,8,85,2,65,0,48,2,33,7,22,16,14,26,9,37,8,50,10,62,16,74,26,85,40,94,58,101,80,105,107,109,74,115,47,124,28,135,14,148,6,161,2,174,4,187,8,209,27,217,41,221,56,223,72,220,88,213,105,200,122,170,145,125,166,69,184,0,198,107,200,209,199,263,194,282,189,296,181,306,173,312,162,316,136,312,106,304,73,298,37,298,0]],
+"റ്റ":[[19,100,7,76,2,55,3,37,10,23,21,13,35,5,52,1,68,0,85,2,100,8,112,16,120,28,123,42,121,59,110,80,92,103],[17,198,5,179,0,162,1,149,8,137,19,129,32,123,47,120,64,119,79,121,93,125,105,132,113,141,116,152,113,166,104,182,86,200]]};
+// letters written as two pieces in sequence
+const HWC={"ഈ":["ഇ","ൗ"],"ഊ":["ഉ","ൗ"],"ഓ":["ഒ","ാ"],"ഔ":["ഒ","ൗ"],"ൈ":["െ","െ"],"ൊ":["െ","*","ാ"],"ോ":["േ","*","ാ"],"ൌ":["െ","*","ൗ"]};
+const PRE=new Set(["െ","േ","ൈ"]);
+// break text into the pieces a hand writes, left to right; null if any piece has no data
+function hwPieces(text){
+  const out=[];
+  for(const ak of aksharas(text)){
+    if(HW[ak]&&ak!=="കൂ"){out.push(ak);continue} // (the joined കൂ sample differs from the printed form)
+    if(HWC[ak]){out.push(...HWC[ak]);continue}
+    const a=[...ak];let k=0;while(k<a.length&&!isSign(a[k])&&!isMod(a[k])&&!(a[k]===VIR&&k===a.length-1))k++;
+    const base=a.slice(0,k).join(""),rest=a.slice(k);
+    if(!base||!HW[base])return null;
+    const pre=[],post=[];let sign=rest.find(isSign);
+    if(sign&&HWC[sign]&&HWC[sign].includes("*")){const c=HWC[sign];pre.push(c[0]);post.push(c[2])}
+    else if(sign&&PRE.has(sign))pre.push(...(HWC[sign]||[sign]));
+    else if(sign){if(HW[base+sign]){out.push(...pre,base+sign);sign=null}else post.push(sign)}
+    for(const m of rest)if(isMod(m)||m===VIR)post.push(m);
+    if(sign===null){out.push(...post);continue}
+    out.push(...pre,base,...post);
+  }
+  return out.every(p=>HW[p])?out:null;
+}
+// the handwritten strokes for a letter or word, pieces laid out left to right (hand units)
+function handRaw(g){
+  const pcs=hwPieces(g);if(!pcs)return null;
+  const strokes=[];let cx=0,prev=null;
+  for(const p of pcs){
+    const S=HW[p];let w=0;for(const s of S)for(let i=0;i<s.length;i+=2)w=Math.max(w,s[i]);
+    const f=p==="്"?.32:p==="ം"?.6:1,y0=p==="്"?-70:(200-200*f)/2;
+    let x0=cx;
+    if(p==="്"&&prev)x0=prev.x+prev.w-w*f*.5; // the virama sits above the letter before it
+    else{x0=cx;cx+=w*f+(p==="ി"||p==="ീ"||p==="ാ"?10:24)}
+    for(const s of S){const q=[];for(let i=0;i<s.length;i+=2)q.push([x0+s[i]*f,y0+s[i+1]*f]);strokes.push(q)}
+    if(p!=="്")prev={x:x0,w:w*f};
+  }
+  return strokes;
+}
+/* The guide runs along the centre line of the standard printed letter. The handwriting data only decides
+   where each stroke starts, which way it goes and in what order the parts are drawn. */
+const GCACHE={};
+function guidePaths(g,W){
+  const key=g+"|"+Math.round(W);if(key in GCACHE)return GCACHE[key];
+  // in a word, guide each written syllable inside its own stretch of the printed word
+  const Lg=glyphLayout(g,W),c=mk(4).getContext("2d");c.font=GFf(FONTS[0],Lg.size);
+  const aks=aksharas(g),segs=[];let pre="";
+  for(const a of aks){
+    const x0=Lg.x+c.measureText(pre).width;pre+=a;const x1=Lg.x+c.measureText(pre).width;
+    const pcs=hwPieces(a);if(!pcs)return GCACHE[key]=null;
+    segs.push([a,aks.length>1?[x0,x1]:null]);
+  }
+  const out=[],covs=[];
+  for(const [p,clip] of segs){const raw=handRaw(p);if(!raw)return GCACHE[key]=null;const r=guideCore(g,W,raw,clip);if(!r)return GCACHE[key]=null;out.push(...r);covs.push(r.cov)}
+  out.cov=Math.min(...covs);return GCACHE[key]=out;
+}
+function guideCore(g,W,raw,clip){
+  const G=128,T=sampleFit(tmask(g,W,FONTS[0]),{x:0,y:0,w:W,h:W},G,0),sk=thin(T.m,G);
+  if(clip){const a=Math.floor(clip[0]*T.sx)-1,b=Math.ceil(clip[1]*T.sx)+1;for(let i=0;i<G*G;i++){const x=i%G;if(x<a||x>b)sk[i]=0}}
+  const SP=[];for(let i=0;i<G*G;i++)if(sk[i])SP.push(i);
+  if(SP.length<8)return null;
+  const X=i=>i%G,Y=i=>(i/G)|0,N8=[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]];
+  // nearest centre-line cell for every cell of the grid
+  const near=new Int32Array(G*G).fill(-1),q=SP.slice();for(const i of SP)near[i]=i;
+  for(let h=0;h<q.length;h++){const i=q[h];for(const [dx,dy] of N8){const x=X(i)+dx,y=Y(i)+dy;if(x<0||y<0||x>=G||y>=G)continue;const j=y*G+x;if(near[j]<0){near[j]=near[i];q.push(j)}}}
+  const cell=(x,y)=>Math.max(0,Math.min(G-1,Math.round(y)))*G+Math.max(0,Math.min(G-1,Math.round(x)));
+  // fit the handwriting onto the letter: start from the bounding boxes, then refine (scale and shift per axis)
+  const hp=[].concat(...raw);let hx0=1e9,hy0=1e9,hx1=-1e9,hy1=-1e9;for(const [x,y] of hp){hx0=Math.min(hx0,x);hy0=Math.min(hy0,y);hx1=Math.max(hx1,x);hy1=Math.max(hy1,y)}
+  let sx0=1e9,sy0=1e9,sx1=-1e9,sy1=-1e9;for(const i of SP){sx0=Math.min(sx0,X(i));sy0=Math.min(sy0,Y(i));sx1=Math.max(sx1,X(i));sy1=Math.max(sy1,Y(i))}
+  let ax=(sx1-sx0)/(hx1-hx0||1),bx=sx0-hx0*ax,ay=(sy1-sy0)/(hy1-hy0||1),by=sy0-hy0*ay;
+  const sub=hp.filter((_,i)=>i%Math.ceil(hp.length/250)===0),ssub=SP.filter((_,i)=>i%Math.ceil(SP.length/250)===0);
+  for(let it=0;it<12;it++){
+    let n=0,Sx=0,Sxx=0,Su=0,Sxu=0,Sy=0,Syy=0,Sv=0,Syv=0;
+    const add=(x,y,u,v)=>{n++;Sx+=x;Sxx+=x*x;Su+=u;Sxu+=x*u;Sy+=y;Syy+=y*y;Sv+=v;Syv+=y*v};
+    for(const [x,y] of sub){const s=near[cell(ax*x+bx,ay*y+by)];add(x,y,X(s),Y(s))}
+    for(const s of ssub){let bd=1e9,b=null;for(const [x,y] of sub){const d=(ax*x+bx-X(s))**2+(ay*y+by-Y(s))**2;if(d<bd){bd=d;b=[x,y]}}add(b[0],b[1],X(s),Y(s))}
+    const dx=n*Sxx-Sx*Sx,dy=n*Syy-Sy*Sy;if(!dx||!dy)break;
+    ax=(n*Sxu-Sx*Su)/dx;bx=(Su-ax*Sx)/n;ay=(n*Syv-Sy*Sv)/dy;by=(Sv-ay*Sy)/n;
+  }
+  // walk the centre line in the order the hand moves
+  const onSk=i=>i>=0&&sk[i];
+  const route=(a,b)=>{ // shortest way from a to b along the centre line
+    if(a===b)return [];const prev=new Map([[a,-1]]),qq=[a];
+    for(let h=0;h<qq.length&&qq.length<6000;h++){const i=qq[h];if(i===b)break;
+      for(const [dx,dy] of N8){const x=X(i)+dx,y=Y(i)+dy;if(x<0||y<0||x>=G||y>=G)continue;const j=y*G+x;if(onSk(j)&&!prev.has(j)){prev.set(j,i);qq.push(j)}}}
+    if(!prev.has(b))return null;const p=[];for(let i=b;i!==a;i=prev.get(i))p.push(i);return p.reverse()};
+  const out=[];
+  for(const s of raw){
+    let cur=null,path=[];
+    for(let k=1;k<s.length;k++){
+      const [x0,y0]=s[k-1],[x1,y1]=s[k],L=Math.hypot(ax*(x1-x0),ay*(y1-y0)),m=Math.max(1,Math.ceil(L/.7));
+      for(let t=0;t<=m;t++){const c=near[cell(ax*(x0+(x1-x0)*t/m)+bx,ay*(y0+(y1-y0)*t/m)+by)];
+        if(cur===null){cur=c;path=[c];continue}
+        if(c===cur)continue;
+        const r=Math.max(Math.abs(X(c)-X(cur)),Math.abs(Y(c)-Y(cur)))<=1?[c]:route(cur,c);
+        if(!r||r.length>Math.hypot(X(c)-X(cur),Y(c)-Y(cur))*6+40){if(path.length>3)out.push(path);path=[c]}
+        else path.push(...r);
+        cur=c;
+      }
+    }
+    if(path.length>3)out.push(path);
+  }
+  // drop little out-and-back wiggles where the hand strays off the letter
+  // (a real retrace runs to the end of a line in the letter and back, as in the legs of ന; keep those)
+  const deg=i=>{let n=0;for(const [dx,dy] of N8){const x=X(i)+dx,y=Y(i)+dy;if(x>=0&&y>=0&&x<G&&y<G&&sk[y*G+x])n++}return n};
+  const tip=new Set();for(const i of SP)if(deg(i)<=1)for(const [dx,dy] of [[0,0],...N8])for(const [ex,ey] of [[0,0],...N8])tip.add(i+(dy+ey)*G+dx+ex);
+  const clean=out.map(p=>{const st=[],pos=new Map();for(const c of p){const j=pos.get(c);
+    if(j!==undefined&&st.length-j<=16&&!st.slice(j+1).some(d=>tip.has(d))){for(const d of st.splice(j+1))pos.delete(d)}
+    else{pos.set(c,st.length);st.push(c)}}return st}).filter(p=>p.length>4);
+  // parts of the letter the hand path missed: carry on along them from a stroke's end (or lead into its start)
+  const covered=new Set(),mark=c=>{for(const [dx,dy] of [[0,0],...N8])covered.add(c+dy*G+dx)};
+  for(const p of clean)for(const c of p)mark(c);
+  const onPath=new Set();for(const p of clean)for(const c of p)onPath.add(c);
+  const walk=(from,dir)=>{ // follow the centre line away from a stroke end, keeping a smooth direction, never back over the path
+    const p=[];let cur=from,[vx,vy]=dir;const seen=new Set([from]);
+    for(let n=0;n<400;n++){let best=-1,bs=-9;
+      for(const [dx,dy] of N8){const x=X(cur)+dx,y=Y(cur)+dy;if(x<0||y<0||x>=G||y>=G)continue;const j=y*G+x;
+        if(!onSk(j)||onPath.has(j)||seen.has(j))continue;const s=(dx*vx+dy*vy)/Math.hypot(dx,dy);if(s>bs){bs=s;best=j}}
+      if(best<0||bs<-.3)break;const dx=X(best)-X(cur),dy=Y(best)-Y(cur),l=Math.hypot(dx,dy);vx=vx*.6+dx/l*.4;vy=vy*.6+dy/l*.4;
+      seen.add(best);p.push(best);cur=best;}
+    let k=p.length;while(k>0&&covered.has(p[k-1]))k--; // stop where it stops finding new ground
+    const q=p.slice(0,k);return q.filter(c=>!covered.has(c)).length>=4?q:[]};
+  const dirAt=(p,end)=>{const a=end?p[p.length-1]:p[0],b=end?p[Math.max(0,p.length-6)]:p[Math.min(p.length-1,5)];const dx=X(a)-X(b),dy=Y(a)-Y(b),l=Math.hypot(dx,dy)||1;return [dx/l,dy/l]};
+  for(const p of clean){
+    const tail=walk(p[p.length-1],dirAt(p,true));p.push(...tail);for(const c of tail){mark(c);onPath.add(c)}
+    const head=walk(p[0],dirAt(p,false));p.unshift(...head.reverse());for(const c of head){mark(c);onPath.add(c)}
+  }
+  // join a stroke onto the one before when it carries on from where that one stopped; drop pieces that add nothing new
+  const joined=[];for(const p of clean){const l=joined[joined.length-1];
+    if(l){const a=l[l.length-1],b=p[0];if(Math.max(Math.abs(X(a)-X(b)),Math.abs(Y(a)-Y(b)))<=3){l.push(...p);continue}}
+    joined.push(p)}
+  const fin=joined.filter((p,i)=>{const o=new Set();joined.forEach((q,j)=>{if(j!==i)for(const c of q)for(const [dx,dy] of [[0,0],...N8])o.add(c+dy*G+dx)});return p.filter(c=>!o.has(c)).length>=6});
+  clean.length=0;clean.push(...(fin.length?fin:joined));
+  const cov=covered;
+  const px=c=>[T.box.x+(X(c)+.5-T.ox)/T.sx,T.box.y+(Y(c)+.5-T.oy)/T.sy];
+  const res=clean.map(p=>{const a=p.map(px);return a.map((pt,i)=>{let sx=0,sy=0,n=0;for(let j=Math.max(0,i-3);j<=Math.min(a.length-1,i+3);j++){sx+=a[j][0];sy+=a[j][1];n++}return [sx/n,sy/n]}).filter((_,i,arr)=>i%2===0||i===arr.length-1)});
+  res.cov=SP.filter(i=>cov.has(i)).length/SP.length; // share of the letter the guide covers
+  return res.length?res:null;
+}
+function startDemo(){
+  if(!SHOW_GUIDE)return;
+  if(!ws||ws.level!==1)return;
+  const gp=guidePaths(ws.items[ws.i],ws.W);if(!gp)return;
+  if(RM.matches){ws.anim=0;drawPad();return}
+  let len=0;for(const p of gp)for(let k=1;k<p.length;k++)len+=Math.hypot(p[k][0]-p[k-1][0],p[k][1]-p[k-1][1]);
+  ws.animDur=Math.min(8000,Math.max(1800,len/(ws.W*.75)*1000));ws.anim=performance.now();
+  const me=ws;const step=()=>{if(ws!==me||!ws.anim)return;drawPad();if(performance.now()-ws.anim<ws.animDur)requestAnimationFrame(step);else{ws.anim=0;drawPad()}};
+  requestAnimationFrame(step);
+}
+function drawGuide(ctx,gp,prog,P,W){
+  let total=0;const lens=gp.map(p=>{let l=0;for(let k=1;k<p.length;k++)l+=Math.hypot(p[k][0]-p[k-1][0],p[k][1]-p[k-1][1]);total+=l;return l});
+  let left=total*prog,head=null;
+  ctx.strokeStyle=P.path;ctx.globalAlpha=prog<1?.95:.5;ctx.lineWidth=Math.max(3,W*.016);ctx.lineCap=ctx.lineJoin="round";
+  for(const p of gp){
+    if(left<=0)break;
+    ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);
+    for(let k=1;k<p.length;k++){const d=Math.hypot(p[k][0]-p[k-1][0],p[k][1]-p[k-1][1]);
+      if(left<d){const t=left/d,x=p[k-1][0]+(p[k][0]-p[k-1][0])*t,y=p[k-1][1]+(p[k][1]-p[k-1][1])*t;ctx.lineTo(x,y);head=[x,y];left=0;break}
+      ctx.lineTo(p[k][0],p[k][1]);left-=d}
+    ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+  // numbered start dot and a direction arrow for each stroke that has begun
+  let shown=total*prog+0.01;
+  gp.forEach((p,i)=>{
+    if(shown<=0)return;shown-=lens[i];
+    const r=Math.max(9,W*.028),[x,y]=p[0];let b=p[p.length-1];
+    for(const q of p)if(Math.hypot(q[0]-x,q[1]-y)>r*2.2){b=q;break}
+    const a=Math.atan2(b[1]-y,b[0]-x),ax=x+Math.cos(a)*r*2.1,ay=y+Math.sin(a)*r*2.1;
+    ctx.fillStyle=P.path;ctx.beginPath();ctx.moveTo(ax+Math.cos(a)*r*.9,ay+Math.sin(a)*r*.9);
+    ctx.lineTo(ax+Math.cos(a+2.5)*r*.8,ay+Math.sin(a+2.5)*r*.8);ctx.lineTo(ax+Math.cos(a-2.5)*r*.8,ay+Math.sin(a-2.5)*r*.8);ctx.fill();
+    ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+    ctx.fillStyle=P.dotTxt;ctx.font=`700 ${Math.round(r*1.2)}px Inter,sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(i+1),x,y+1);
+  });
+  ctx.textAlign="left";ctx.textBaseline="alphabetic";
+  if(head){ctx.fillStyle=P.path;ctx.beginPath();ctx.arc(head[0],head[1],Math.max(6,W*.02),0,7);ctx.fill()}
+}
+function drawPad(){
+  if(!ws||!ws.ctx)return;
+  const {ctx,W}=ws,P=pal(),g=ws.items[ws.i],R=ws.result;
+  ctx.clearRect(0,0,W,W);
+  ctx.strokeStyle=P.guide;ctx.lineWidth=1;ctx.setLineDash([4,6]);
+  ctx.beginPath();ctx.moveTo(0,W/2);ctx.lineTo(W,W/2);ctx.moveTo(W/2,0);ctx.lineTo(W/2,W);ctx.stroke();ctx.setLineDash([]);
+  ctx.textBaseline="alphabetic";ctx.textAlign="left";
+  const fontGhost=(f,color,dashed)=>{const Lg=glyphLayout(g,W,f);ctx.font=GFf(f,Lg.size);ctx.fillStyle=color;ctx.fillText(g,Lg.x,Lg.y);
+    if(dashed){ctx.setLineDash([3,5]);ctx.strokeStyle=P.trace;ctx.lineWidth=1.5;ctx.strokeText(g,Lg.x,Lg.y);ctx.setLineDash([])}};
+  if(R){fontGhost(R.t.f||FONTS[0],P.ok)}
+  else if(ws.level===1||ws.hintOn){
+    fontGhost(FONTS[0],P.ghost,ws.level!==1);
+  }
+  if(SHOW_GUIDE&&ws.level===1&&!R&&ws.fontReady){
+    const gp=guidePaths(g,W);
+    if(gp)drawGuide(ctx,gp,ws.anim?Math.min(1,(performance.now()-ws.anim)/ws.animDur):1,P,W);
+  }
+  if(R&&R.miss){const T=R.T;ctx.fillStyle=P.bad;
+    for(const i of R.miss){const cx=i%R.N,cy=(i/R.N)|0;ctx.fillRect(T.box.x+(cx-T.ox)/T.sx,T.box.y+(cy-T.oy)/T.sy,1/T.sx+.5,1/T.sy+.5)}}
+  const sts=R&&R.mapped?R.mapped:ws.strokes.map(s=>s.map(p=>[p[0]*W,p[1]*W]));
+  strokePaths(ctx,sts,penW(W),P.ink);
+}
+// binary mask of a canvas region fitted into N×N, keeping its proportions
+function sampleFit(src,box,N,margin){
+  const s=(N-2*margin)/Math.max(box.w,box.h);
+  return sampleRect(src,box,N,(N-box.w*s)/2,(N-box.h*s)/2,box.w*s,box.h*s);
+}
+// binary mask of a region stretched onto exactly the rectangle another mask uses (allows squashed or stretched writing)
+function sampleInto(src,box,T){return sampleRect(src,box,T.m.length**.5,T.ox,T.oy,T.box.w*T.sx,T.box.h*T.sy)}
+function sampleRect(src,box,N,ox,oy,dw,dh){
+  const o=mk(N),c=o.getContext("2d");
+  c.drawImage(src,box.x,box.y,box.w,box.h,ox,oy,dw,dh);
+  const d=c.getImageData(0,0,N,N).data,m=new Uint8Array(N*N);
+  for(let i=0;i<N*N;i++)m[i]=d[i*4+3]>60?1:0;
+  return {m,sx:dw/box.w,sy:dh/box.h,ox,oy,box};
+}
+function inkBox(cv){
+  const W=cv.width,d=cv.getContext("2d").getImageData(0,0,W,W).data;
+  let x0=W,y0=W,x1=-1,y1=-1;
+  for(let y=0;y<W;y++)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>60){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  return x1<0?null:{x:x0,y:y0,w:x1-x0+1,h:y1-y0+1};
+}
+function dilate(m,N,r){
+  const o=new Uint8Array(N*N),off=[];
+  for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++)if(dx*dx+dy*dy<=r*r+1)off.push([dx,dy]);
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(m[y*N+x])for(const [dx,dy] of off){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<N&&Y<N)o[Y*N+X]=1}
+  return o;
+}
+// Zhang–Suen thinning: reduces a shape to a one-cell-wide centre line
+function thin(src,N){
+  const m=Uint8Array.from(src),P=(x,y)=>(x<0||y<0||x>=N||y>=N)?0:m[y*N+x];
+  let ch=true;
+  while(ch){ch=false;
+    for(let pass=0;pass<2;pass++){const del=[];
+      for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+        if(!m[y*N+x])continue;
+        const p2=P(x,y-1),p3=P(x+1,y-1),p4=P(x+1,y),p5=P(x+1,y+1),p6=P(x,y+1),p7=P(x-1,y+1),p8=P(x-1,y),p9=P(x-1,y-1);
+        const B=p2+p3+p4+p5+p6+p7+p8+p9;if(B<2||B>6)continue;
+        const s=[p2,p3,p4,p5,p6,p7,p8,p9,p2];let A=0;for(let i=0;i<8;i++)if(!s[i]&&s[i+1])A++;
+        if(A!==1)continue;
+        if(pass===0?(p2*p4*p6||p4*p6*p8):(p2*p4*p8||p2*p6*p8))continue;
+        del.push(y*N+x)}
+      if(del.length){ch=true;for(const i of del)m[i]=0}}}
+  return m;
+}
+// match two centre lines: the letter's must be followed, and the drawing must stay on it
+function compare(TS,U,N){
+  const US=thin(U.m,N),UD=dilate(US,N,2),TD=dilate(TS,N,2);
+  let tn=0,th=0,un=0,uh=0;const miss=[];
+  for(let i=0;i<N*N;i++){if(TS[i]){tn++;if(UD[i])th++;else miss.push(i)}if(US[i]){un++;if(TD[i])uh++}}
+  const c=tn?th/tn:0,p=un?uh/un:0;let f=c+p?2*c*p/(c+p):0;
+  const ratio=tn?un/tn:9;if(ratio>1.4)f*=1.4/ratio; // far more ink than the letter has
+  return {score:Math.round(f*100),c,p,miss};
+}
+function evaluate(){
+  const W=Math.round(ws.W),g=ws.items[ws.i],N=64,lw=penW(W),free=ws.level>1;
+  const off=free?W*.25:0,CW=free?Math.round(W*1.5):W;  // a larger canvas so slanted versions don't get clipped
+  const px=ws.strokes.map(s=>s.map(p=>[p[0]*W+off,p[1]*W+off]));
+  const raster=pts=>{const c=mk(CW);strokePaths(c.getContext("2d"),pts,lw,"#000");return c};
+  const uc0=raster(px),ub0=inkBox(uc0);
+  if(!ub0||(ub0.w<W*.08&&ub0.h<W*.08))return {empty:true,msg:"Draw the whole letter first, then press Check."};
+  let best=null;
+  const consider=(t,T,TS,U,pts)=>{const r=compare(TS,U,N);if(!best||r.score>best.score)best=Object.assign(r,{t,T,U,pts})};
+  if(!free){
+    // trace: compare with the standard printed letter
+    const full={x:0,y:0,w:W,h:W},t={f:FONTS[0]},T=sampleFit(tmask(g,W,FONTS[0]),full,N,0);
+    consider(t,T,thin(T.m,N),sampleFit(uc0,full,N,0),px);
+  }else{
+    // reference shapes: the same letter in several typefaces, including a handwriting-style one
+    const refs=FONTS.map(f=>({t:{f},c:tmask(g,W,f)}));
+    const targets=refs.map(({t,c})=>{const tb=inkBox(c);if(!tb)return null;const T=sampleFit(c,tb,N,3);return {f:t,T,TS:thin(T.m,N)}}).filter(Boolean);
+    const cy=ub0.y+ub0.h/2;
+    for(const sh of [-.22,0,.22]){                           // allow forward and backward slant
+      const pts=sh?px.map(s=>s.map(([x,y])=>[x+sh*(y-cy),y])):px;
+      const uc=sh?raster(pts):uc0,ub=sh?inkBox(uc):ub0;if(!ub)continue;
+      for(const t of targets){
+        consider(t.f,t.T,t.TS,sampleFit(uc,ub,N,3),pts);      // same proportions
+        consider(t.f,t.T,t.TS,sampleInto(uc,ub,t.T),pts);     // stretched or squashed to the letter's proportions
+      }
+    }
+  }
+  const {T,U}=best;
+  // show the learner's drawing over the matching letter, scaled to sit on it
+  best.mapped=free?best.pts.map(s=>s.map(([x,y])=>{const nx=(x-U.box.x)*U.sx+U.ox,ny=(y-U.box.y)*U.sy+U.oy;return [T.box.x+(nx-T.ox)/T.sx,T.box.y+(ny-T.oy)/T.sy]})):null;
+  const pass=LV[ws.level-1].pass;
+  best.msg=best.score>=pass?(best.score>=90?"Beautifully written.":"That’s the right shape.")
+    :best.score<45?"That doesn’t match this letter yet. Study the green letter, then have another go."
+    :best.c<best.p?"Almost! Some parts of the letter are missing (shown in red)."
+    :"Almost! Some lines wander off the letter’s path.";
+  best.N=N;
+  return best;
+}
+
+/* ---------------- dictionary view ---------------- */
+function dictView(){
+  return `<main class="wrap"><div class="ahead"><h1>Dictionary</h1><p>${DICT.length} everyday words. Search in English or Malayalam, then tap a word to see how it’s built, letter by letter.</p></div>
+<div class="sbox"><label for="dq" class="vh">Search the dictionary</label><input id="dq" class="txt" type="search" inputmode="search" placeholder="water, വെള്ളം or vellam" value="${esc(view.dq||"")}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<p class="tip">To type in Malayalam, add the Malayalam keyboard on your phone (in its keyboard settings). Romanized spellings such as “vellam” or “velam” work too.</p>
+<div id="dres">${dictResults()}</div><div style="height:20px"></div></main>`;
+}
+function wordCard(e,unknown){
+  const isML=t=>!!t&&/[ഀ-ൿ]/.test(t),all=aksharas(e.ml),idx=all.map((t,i)=>isML(t)?i:-1).filter(i=>i>=0);
+  const aks=idx.map(i=>all[i]),info=idx.map(i=>akInfo(all[i],!isML(all[i+1]),i>0&&isML(all[i-1]))); // "last" = end of a word
+  const tr=unknown?spoken(info).join(""):e.tr;
+  const sp=canSpeak();
+  return `<article class="dcard" aria-label="${esc(e.ml)}">
+<div class="dhead"><div><div class="dml ml">${esc(e.ml)}</div><div class="dtr">${esc(tr)}</div><div class="den">${unknown?"Not in this dictionary yet, but here is how it is built.":esc(e.en)}</div>${e.cat?`<span class="badge">${esc(e.cat)}</span>`:""}</div>
+${sp?`<button class="sm" data-speak="${esc(e.ml)}">${SPK} Hear word</button>`:""}</div>
+<h3>Letter by letter</h3>
+<div class="aks">${info.map((x,i)=>`${i?'<span class="plus" aria-hidden="true">+</span>':""}<${sp?"button":"div"} class="ak"${sp?` data-speak="${esc(aks[i])}" aria-label="Hear ${esc(aks[i])}"`:""}><span class="ml">${esc(aks[i])}</span><small>${esc(x.rom)}</small></${sp?"button":"div"}>`).join("")}</div>
+<p class="sound">Say it: ${spoken(info).map(s=>`<span>${esc(s)}</span>`).join(" · ")} → <b>${esc(tr)}</b></p>
+<ol class="parts">${info.map((x,i)=>`<li><div class="ph"><span class="ml">${esc(aks[i])}</span> <b>${esc(x.rom)}</b></div><ul>${x.parts.map(p=>`<li>${p.g?`<span class="ml pg">${esc(p.g)}</span>`:""}<span>${esc(p.d)}</span></li>`).join("")}</ul></li>`).join("")}</ol>
+<p class="tip">The letter chips show each written unit. “Say it” shows the spoken syllables: a doubled or joined letter is split between two syllables (പച്ച is pach·cha). A dot under a letter (ṭ ḍ ṇ ḷ ṣ) marks a curled-tongue sound; everyday spellings such as “kutti” leave the dots out. ് at the end of a word is a short, half ‘u’.</p>
+</article>`;
+}
+function dictResults(){
+  const q=(view.dq||"").trim();
+  let top="";
+  if(view.dsel!=null&&DICT[view.dsel])top=`<button class="sm back" data-dclose="1">‹ Back to ${q?"results":"words"}</button>`+wordCard(DICT[view.dsel]);
+  const row=e=>`<button class="drow" data-dw="${DICT.indexOf(e)}"><span class="ml">${esc(e.ml)}</span><span><b>${esc(e.en)}</b><small>${esc(e.tr)}</small></span></button>`;
+  if(q){
+    const r=dsearch(q),ml=/[ഀ-ൿ]/.test(q);
+    let body=r.length?`<p class="tip">${r.length} match${r.length>1?"es":""} for “${esc(q)}”</p><div class="dlist">${r.map(row).join("")}</div>`:`<p class="tip">No words match “${esc(q)}”.</p>`;
+    if(ml&&!DICT.some(e=>e.ml===q)&&view.dsel==null)body=wordCard({ml:q},true)+body;
+    return top+body;
+  }
+  const cat=view.dcat||CATS[0];
+  return top+`<div class="chips" role="group" aria-label="Topics">${CATS.map(c=>`<button class="chip2${c===cat?" on":""}" data-dcat="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("")}</div>
+<div class="dlist">${DICT.filter(e=>e.cat===cat).map(row).join("")}</div>`;
+}
+
+function revView(){
+  const keys=Object.keys(S.miss).filter(k=>byKey[k]).sort((a,b)=>S.miss[b]-S.miss[a]);
+  const body=keys.length?`<p class="tip">You have ${keys.length} item${keys.length>1?"s":""} that tripped you up. Practise them until they stick: a right answer lowers the count.</p>
+<button class="go" id="rev-go">Practise ${Math.min(keys.length,10)} items</button>
+<div class="rlist">${keys.slice(0,40).map(k=>{const x=byKey[k];return `<div class="ritem"><span class="ml">${esc(x.ml)}</span><span>${esc(x.tr)} · ${esc(x.en)}</span></div>`}).join("")}</div>`
+  :`<div class="empty"><div class="ml">ശരി!</div><p>Nothing to review yet. Items you get wrong in lessons collect here.</p></div>`;
+  const done=Object.keys(S.done).length;
+  const mix=done?`<button class="go alt" id="mix-go">Mixed practice from finished lessons</button>`:"";
+  return `<main class="wrap"><div class="ahead"><h1>Review</h1><p>${esc(who.name)} · ${done} lessons finished · ${S.xp} XP</p></div>${body}${mix}
+<button class="reset" id="reset">Reset ${esc(who.name)}’s progress</button><div id="reset-c"></div></main>`;
+}
+
+/* ---------------- lesson runner ---------------- */
+function startLesson(i){
+  const l=L[i];
+  view={name:"lesson",lesson:i,phase:l.intro?"intro":"learn",card:0,quiz:makeQuiz(l.items,l.items),q:0,wrong:0,answered:null,total:l.items.length};
+  render();
+}
+function startPractice(keys,label){
+  const items=keys.map(k=>byKey[k]).filter(Boolean);
+  if(!items.length)return;
+  view={name:"lesson",lesson:-1,label,phase:"quiz",quiz:makeQuiz(items,items.length>3?items:ALL),q:0,wrong:0,answered:null,total:items.length};
+  render();
+}
+function lessonView(){
+  const v=view,l=v.lesson>=0?L[v.lesson]:null;
+  const n=l?l.items.length:0;
+  let prog=0;
+  if(v.phase==="learn")prog=(v.card)/(n*2)*100;
+  else if(v.phase==="quiz")prog=(l?50:0)+(v.q/(v.quiz.length))*(l?50:100);
+  else if(v.phase==="done")prog=100;
+  const top=`<div class="top"><button class="x" id="quit" aria-label="Leave lesson">×</button><div class="bar" role="progressbar" aria-valuenow="${Math.round(prog)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${prog}%"></i></div></div>`;
+  let s="";
+  if(v.phase==="intro"){
+    s=`<div class="intro"><h2>${esc(l.n)}</h2><p>${esc(l.intro)}</p><p class="tip">${n} new ${l.k==="letter"?"letters":"words"}, then a short quiz.</p></div><button class="go" id="next">Let’s go</button>`;
+  }else if(v.phase==="learn"){
+    const it=l.items[v.card];
+    s=`<p class="kicker">New ${l.k==="letter"?"letter":"word"} ${v.card+1} of ${n}</p>
+<div class="flash">${famOf(it.ml)?`<span class="badge">${esc(famOf(it.ml))}</span>`:""}<div class="big ml${isLong(it.ml)?" w":""}">${esc(it.ml)}</div><div class="tr">${esc(it.tr)}</div><div class="en">${esc(it.en)}</div>${it.note?`<p class="note">${esc(it.note)}</p>`:""}
+${canSpeak()?`<button class="say" id="say" aria-label="Hear it">${SPK} Hear it</button>`:""}</div>
+<button class="go" id="next">${v.card+1<n?"Next":"Start the quiz"}</button>${v.card>0?`<button class="go alt" id="prev">Back</button>`:""}`;
+  }else if(v.phase==="quiz"){
+    const q=v.quiz[v.q],it=q.it,a=v.answered;
+    let prompt="",ask="";
+    if(q.type==="ml2tr"){ask="How does this letter sound?";prompt=`<div class="q ml${isLong(it.ml)?" w":""}">${esc(it.ml)}</div>`}
+    else if(q.type==="tr2ml"){ask=`Which letter is “${esc(it.tr)}”?`;prompt=`<div class="q en">${esc(it.tr)}</div><p class="tip" style="text-align:center">${esc(it.en)}</p>`}
+    else if(q.type==="ml2en"){ask="What does this mean?";prompt=`<div class="q ml${isLong(it.ml)?" w":""}">${esc(it.ml)}</div><p class="tip" style="text-align:center">${esc(it.tr)}</p>`}
+    else if(q.type==="en2ml"){ask="How do you say this in Malayalam?";prompt=`<div class="q en">${esc(it.en)}</div>`}
+    else {ask="Listen and choose what you hear";prompt=`<button class="listen" id="say" aria-label="Play the sound again">${SPK}</button>`}
+    const mlOpt=q.field==="ml";
+    const long=q.opts.some(o=>String(o[q.field]).length>16);
+    const opts=q.opts.map((o,j)=>{let c="opt"+(mlOpt?" ml":"");if(a){if(o.key===it.key)c+=" ok";else if(j===a.pick)c+=" bad"}
+      return `<button class="${c}" data-opt="${j}" id="opt-${j}" ${a?"disabled":""}>${esc(o[q.field])}</button>`}).join("");
+    let fb="";
+    if(a){fb=a.ok?`<div class="fb ok">Correct! <span class="ml">${esc(it.ml)}</span> · ${esc(it.tr)} · ${esc(it.en)}</div>`
+      :`<div class="fb bad">The answer is <span class="ml">${esc(it.ml)}</span> · ${esc(it.tr)} · ${esc(it.en)}. You’ll see it again.</div>`;
+      fb+=`<button class="go" id="next">Continue</button>`}
+    s=`<p class="kicker">${ask}</p>${prompt}<div class="opts${long||mlOpt&&q.opts.some(o=>o.ml.length>10)?" one":""}">${opts}</div>${fb}`;
+  }else{
+    const first=v.firstTry;
+    const stars=first>=v.total?3:first>=v.total*.7?2:1;
+    s=`<div class="done-c"><div class="ml big2">${stars===3?"അടിപൊളി!":stars===2?"നന്നായി!":"കൊള്ളാം!"}</div>
+<h2>${l?"Lesson complete":"Practice complete"}</h2><p class="tip">${stars===3?"adipoli: fantastic!":stars===2?"nannaayi: well done!":"kollaam: not bad!"}</p>
+<div class="nums"><div><b>+${v.gain}</b>XP</div><div><b>${first}/${v.total}</b>right first time</div>${l?`<div><b>${"★".repeat(stars)}</b>stars</div>`:""}</div>
+${l&&L[v.lesson+1]?`<button class="go" id="nextlesson">Next lesson: ${esc(L[v.lesson+1].n)}</button>`:""}
+<button class="go alt" id="quit2">Back to ${l?"lessons":"review"}</button></div>`;
+  }
+  return `<main class="wrap">${top}<div class="stage">${s}</div></main>`;
+}
+function answer(j){
+  const v=view,q=v.quiz[v.q];if(v.answered)return;
+  const ok=q.opts[j].key===q.it.key;
+  v.answered={pick:j,ok};
+  const k=q.it.key;
+  if(!q.retry)v.firstTry=(v.firstTry||0)+(ok?1:0);
+  if(ok){if(S.miss[k]){S.miss[k]--;if(S.miss[k]<=0)delete S.miss[k]}}
+  else{S.miss[k]=(S.miss[k]||0)+1;v.wrong++;
+    const again={it:q.it,type:q.type,field:q.field,opts:shuffle(q.opts),retry:true};v.quiz.push(again)}
+  persist();render();
+  if(ok&&q.type!=="listen")speak(q.it.ml);
+}
+function finish(){
+  const v=view;const first=v.firstTry||0;
+  const stars=first>=v.total?3:first>=v.total*.7?2:1;
+  v.gain=v.total*2+(stars===3?5:0);
+  S.xp+=v.gain;
+  if(v.lesson>=0)S.done[L[v.lesson].id]=Math.max(S.done[L[v.lesson].id]||0,stars);
+  touchStreak();
+  persist();v.phase="done";render();
+}
+
+/* ---------------- render & events ---------------- */
+function render(){
+  const tabs=document.getElementById("tabs");
+  if(!who&&!busy())view={name:"who"};
+  if(view.name==="who"){
+    // keep anything being typed when a live update redraws the list
+    const keep=[...app.querySelectorAll("input.txt")].map(i=>[i.id,i.value,document.activeElement===i]);
+    tabs.hidden=true;app.style.paddingBottom="40px";app.innerHTML=whoView();
+    for(const [id,val,f] of keep){const i=document.getElementById(id);if(i){i.value=val;if(f)i.focus()}}
+    return}
+  if(view.name==="lesson"){tabs.hidden=true;app.innerHTML=lessonView();app.style.paddingBottom="40px"}
+  else if(view.name==="wsess"){tabs.hidden=true;app.innerHTML=wsessView();app.style.paddingBottom="40px";if(ws.phase==="draw")padSetup();return}
+  else{tabs.hidden=false;app.style.paddingBottom="";
+    const hadQ=document.activeElement&&document.activeElement.id==="dq";
+    app.innerHTML=view.name==="abc"?abcView():view.name==="rev"?revView():view.name==="write"?writeView():view.name==="dict"?dictView():learnView();
+    if(hadQ&&view.name==="dict"){const i=document.getElementById("dq");i.focus();i.setSelectionRange(i.value.length,i.value.length)}
+    for(const b of tabs.querySelectorAll("button"))b.toggleAttribute("aria-current",b.dataset.tab===view.name),b.dataset.tab===view.name&&b.setAttribute("aria-current","page")}
+  if(view.name==="lesson"&&view.phase==="quiz"&&!view.answered&&view.quiz[view.q].type==="listen")setTimeout(()=>speak(view.quiz[view.q].it.ml),250);
+}
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const v=view;
+  if(b.id==="home-hide"){try{localStorage.setItem("ml-home-card","hidden")}catch(e){}const h=b.closest(".home");if(h)h.remove();return}
+  if(b.dataset.lesson){startLesson(+b.dataset.lesson);window.scrollTo(0,0);return}
+  if(b.dataset.say&&v.name==="abc"){
+    for(const c of app.querySelectorAll(".cell.sel"))c.classList.remove("sel");b.classList.add("sel");
+    document.getElementById("d-ml").textContent=b.dataset.say;document.getElementById("d-tr").textContent=b.dataset.tr;
+    const it=ALL.find(x=>x.ml===b.dataset.say&&x.k==="letter");document.getElementById("d-hint").textContent=[famOf(b.dataset.say),it?it.en:""].filter(Boolean).join(" · ");
+    speak(b.dataset.say);return}
+  if(b.dataset.opt!==undefined){answer(+b.dataset.opt);return}
+  if(b.dataset.wg){startWrite(b.dataset.wg,+b.dataset.lv);return}
+  if(b.dataset.speak){speak(b.dataset.speak);return}
+  if(b.dataset.dw!==undefined||b.dataset.dclose||b.dataset.dcat){
+    if(b.dataset.dw!==undefined)view.dsel=+b.dataset.dw;
+    if(b.dataset.dclose)view.dsel=null;
+    if(b.dataset.dcat){view.dcat=b.dataset.dcat;view.dsel=null}
+    document.getElementById("dres").innerHTML=dictResults();
+    if(b.dataset.dw!==undefined){document.getElementById("dres").scrollIntoView({block:"start"});speak(DICT[view.dsel].ml)}
+    return}
+  if(b.id.startsWith("w-")&&ws){
+    const after=()=>{render();window.scrollTo(0,0)};
+    switch(b.id){
+      case "w-quit":case "w-back":ws=null;view={name:"write"};render();window.scrollTo(0,0);return;
+      case "w-start":ws.phase="draw";after();return;
+      case "w-undo":ws.strokes.pop();ws.msg="";drawPad();return;
+      case "w-clear":ws.strokes=[];ws.msg="";drawPad();return;
+      case "w-say":speak(ws.items[ws.i]);return;
+      case "w-demo":ws.strokes=[];ws.msg="";startDemo();return;
+      case "w-hint":ws.hintOn=true;drawPad();clearTimeout(ws.ht);ws.ht=setTimeout(()=>{if(ws){ws.hintOn=false;drawPad()}},1800);return;
+      case "w-check":{const R=evaluate();
+        if(R.empty){ws.msg=R.msg;render();return}
+        ws.msg="";ws.result=R;ws.best[ws.i]=Math.max(ws.best[ws.i],R.score);render();
+        if(R.score>=LV[ws.level-1].pass)speak(ws.items[ws.i]);return}
+      case "w-again":ws.strokes=[];ws.result=null;render();return;
+      case "w-next":ws.i++;ws.strokes=[];ws.result=null;ws.msg="";
+        if(ws.i>=ws.items.length)finishWrite();
+        after();if(ws.phase==="draw"&&ws.level>1)speak(ws.items[ws.i]);return;
+      case "w-nextlv":startWrite(ws.g.id,ws.level+1);return;
+      case "w-redo":startWrite(ws.g.id,ws.level);return;
+    }
+  }
+  const act=b.dataset.act,pid=b.dataset.id;
+  if(act){
+    if(act==="pick")pick(pid);
+    else if(act==="edit"){editId=pid;delId=null;render();const i=document.getElementById("rn-"+pid);if(i)i.focus()}
+    else if(act==="cancel"){editId=delId=null;render()}
+    else if(act==="del"){delId=pid;render()}
+    else if(act==="del-y")deleteProfile(pid);
+    else if(act==="ren"){const i=document.getElementById("rn-"+pid),n=i?i.value.trim():"";if(n)renameProfile(pid,n)}
+    else if(act==="local"){goLocal()}
+    else if(act==="import"){const o=oldData();if(o){LS.set("mlLearn.imported",true);const i=document.getElementById("pname");createProfile((i&&i.value.trim())||"Me",o)}}
+    return}
+  switch(b.id){
+    case "switch":clearTimeout(pt);flush();who=null;S=blank();view={name:"who"};render();window.scrollTo(0,0);break;
+    case "quit":case "quit2":view={name:v.lesson>=0?"learn":"rev"};persist();render();window.scrollTo(0,0);break;
+    case "say":{const it=v.phase==="learn"?L[v.lesson].items[v.card]:v.quiz[v.q].it;speak(it.ml);break}
+    case "prev":v.card--;render();break;
+    case "next":
+      if(v.phase==="intro"){v.phase="learn";v.card=0}
+      else if(v.phase==="learn"){if(v.card+1<L[v.lesson].items.length)v.card++;else v.phase="quiz"}
+      else if(v.phase==="quiz"){v.answered=null;v.q++;if(v.q>=v.quiz.length){finish();return}}
+      render();if(v.phase==="learn")speak(L[v.lesson].items[v.card].ml);window.scrollTo(0,0);break;
+    case "nextlesson":startLesson(v.lesson+1);window.scrollTo(0,0);break;
+    case "rev-go":{const keys=Object.keys(S.miss).filter(k=>byKey[k]).sort((a,c)=>S.miss[c]-S.miss[a]).slice(0,10);startPractice(keys,"review");break}
+    case "mix-go":{const keys=shuffle(L.filter(l=>S.done[l.id]).flatMap(l=>l.items.map(x=>x.key))).slice(0,10);startPractice(keys,"mix");break}
+    case "reset":document.getElementById("reset-c").innerHTML=`<div class="confirm"><span>Erase all lessons, XP and review items?</span><button class="d" id="reset-y">Erase</button><button id="reset-n">Keep</button></div>`;break;
+    case "reset-y":S=blank();persist();render();break;
+    case "reset-n":document.getElementById("reset-c").innerHTML="";break;
+  }
+});
+document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;view={name:b.dataset.tab};render();window.scrollTo(0,0)});
+document.addEventListener("keydown",e=>{
+  if(view.name!=="lesson")return;
+  if(view.phase==="quiz"&&!view.answered&&/^[1-4]$/.test(e.key)){const j=+e.key-1;if(view.quiz[view.q].opts[j])answer(j)}
+  else if(e.key==="Enter"){const n=document.getElementById("next");if(n&&document.activeElement!==n){e.preventDefault();n.click()}}
+});
+let dqt=0;
+app.addEventListener("input",e=>{
+  if(e.target.id!=="dq")return;
+  view.dq=e.target.value;view.dsel=null;
+  clearTimeout(dqt);dqt=setTimeout(()=>{const r=document.getElementById("dres");if(r)r.innerHTML=dictResults()},120);
+});
+app.addEventListener("submit",e=>{
+  e.preventDefault();
+  const i=document.getElementById("pname"),n=i?i.value.trim():"";
+  const msg=document.getElementById("addmsg");
+  if(!n){if(msg)msg.textContent="Type a name first.";return}
+  if(profiles.some(p=>(p.name||"").toLowerCase()===n.toLowerCase())){if(msg)msg.textContent="There is already a learner with that name.";return}
+  createProfile(n);
+});
+let rz=0;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{const cv=document.getElementById("pad");if(view.name==="wsess"&&ws&&ws.phase==="draw"&&cv&&Math.abs(cv.getBoundingClientRect().width-ws.W)>2){ws.result=null;render()}},200)});
+render();
+connect();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
