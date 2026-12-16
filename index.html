@@ -231,6 +231,8 @@ label{font-weight:600;font-size:15px}
 .wcard{padding:14px 2px;border-bottom:1px solid var(--line)}
 .ls>.wcard:first-child{border-top:1px solid var(--line)}
 .dcard{padding:0}
+.dpin{position:sticky;top:0;z-index:3;background:var(--bg);padding:4px 0 10px;border-bottom:1px solid var(--line)}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 4px}.prow .sm{min-height:40px;margin:0;display:inline-flex;gap:6px;align-items:center}.prow svg{width:18px;height:18px}.dpin .dhead{flex-wrap:nowrap;align-items:center}.dpin .dml{font-size:34px;line-height:1.1}.dpin .dtr{font-size:17px}.dpin .den{font-size:15px;margin:0}.dpin .badge{display:none}.dpin .dhead .sm{flex:none}
 .dlist{grid-template-columns:minmax(0,1fr);gap:0}
 .drow{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 2px;min-height:58px}
 .ritem{background:none;border-radius:0;border-bottom:1px solid var(--line);padding:10px 2px}
@@ -1532,14 +1534,14 @@ function dictView(){
 <p class="tip">You can also type how it sounds, like vellam.</p>
 <div id="dres">${dictResults()}</div><div style="height:20px"></div></main>`;
 }
-function wordCard(e,unknown){
+function wordCard(e,unknown,back){
   const isML=t=>!!t&&/[ഀ-ൿ]/.test(t),all=aksharas(e.ml),idx=all.map((t,i)=>isML(t)?i:-1).filter(i=>i>=0);
   const aks=idx.map(i=>all[i]),info=idx.map(i=>akInfo(all[i],!isML(all[i+1]),i>0&&isML(all[i-1]))); // "last" = end of a word
   const tr=unknown?spoken(info).join(""):e.tr;
   const sp=canSpeak();
   return `<article class="dcard" aria-label="${esc(e.ml)}">
-<div class="dhead"><div><div class="dml ml">${esc(e.ml)}</div><div class="dtr">${esc(tr)}</div><div class="den">${unknown?"Not in this dictionary yet, but here is how it is built.":esc(e.en)}</div>${e.cat?`<span class="badge">${esc(e.cat)}</span>`:""}</div>
-${sp?`<button class="sm" data-speak="${esc(e.ml)}">${SPK} Hear word</button>`:""}</div>
+${back?`<div class="dpin"><div class="prow">${back}${sp?`<button class="sm hear" data-speak="${esc(e.ml)}">${SPK} Hear word</button>`:""}</div>`:""}<div class="dhead"><div><div class="dml ml">${esc(e.ml)}</div><div class="dtr">${esc(tr)}</div><div class="den">${unknown?"Not in this dictionary yet, but here is how it is built.":esc(e.en)}</div>${e.cat?`<span class="badge">${esc(e.cat)}</span>`:""}</div>
+${sp&&!back?`<button class="sm" data-speak="${esc(e.ml)}">${SPK} Hear word</button>`:""}</div>${back?"</div>":""}
 <h3>Letter by letter</h3>
 <div class="aks">${info.map((x,i)=>`${i?'<span class="plus" aria-hidden="true">+</span>':""}<${sp?"button":"div"} class="ak"${sp?` data-speak="${esc(aks[i])}" aria-label="Hear ${esc(aks[i])}"`:""}><span class="ml">${esc(aks[i])}</span><small>${esc(x.rom)}</small></${sp?"button":"div"}>`).join("")}</div>
 <p class="sound">Say it: ${spoken(info).map(s=>`<span>${esc(s)}</span>`).join(" · ")} → <b>${esc(tr)}</b></p>
@@ -1550,7 +1552,7 @@ ${sp?`<button class="sm" data-speak="${esc(e.ml)}">${SPK} Hear word</button>`:""
 function dictResults(){
   const q=(view.dq||"").trim();
   let top="";
-  if(view.dsel!=null&&DICT[view.dsel])top=`<button class="sm back" data-dclose="1">‹ Back to ${q?"results":"words"}</button>`+wordCard(DICT[view.dsel]);
+  if(view.dsel!=null&&DICT[view.dsel])top=wordCard(DICT[view.dsel],false,`<button class="sm back" data-dclose="1">‹ Back to ${q?"results":"all words"}</button>`);
   const row=e=>`<button class="drow" data-dw="${DICT.indexOf(e)}"><span class="ml">${esc(e.ml)}</span><span><b>${esc(e.en)}</b><small>${esc(e.tr)}</small></span></button>`;
   if(q){
     const r=dsearch(q),ml=/[ഀ-ൿ]/.test(q);
