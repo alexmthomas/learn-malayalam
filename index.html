@@ -207,6 +207,49 @@ h2.sec{font-size:22px;margin:22px 0 4px;color:var(--leaf)}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 label{font-weight:600;font-size:15px}
 .chip{background:var(--gold);color:#2b1c00;border-radius:99px;padding:0 14px;min-height:36px;font-weight:700;font-size:14px}
+/* plain layout: lists and rules instead of boxed cards */
+.ls,.rlist{gap:0}
+.lesson{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 2px;min-height:72px}
+.ls>.lesson:first-child{border-top:1px solid var(--line)}
+.lesson .g{width:48px;height:48px;font-size:23px;background:none;color:var(--leaf);border:2px solid currentColor}
+.lesson.done .g{background:none;color:var(--gold2)}
+.lesson.next .g{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.lesson.lock{opacity:.45}.lesson.lock .g{background:none;color:var(--mute)}
+.lesson{grid-template-columns:48px minmax(0,1fr) auto}
+.lesson .st{color:var(--mute);font-weight:500}
+.lesson.next .st{color:var(--gold2);font-weight:700}
+.lesson.next{border-color:var(--line)}
+.unit{font-size:20px;margin-top:30px}
+.banner{background:none;border-radius:0;border-left:3px solid var(--gold);padding:2px 0 2px 12px;color:var(--mute)}
+.banner b{color:var(--ink)}
+.intro,.empty,.how div,.wcard,.dcard,.done-c .nums div{background:none;border:0;border-radius:0}
+.intro{padding:4px 0}
+.empty{padding:20px 0;text-align:start}
+.how{display:block;margin-top:10px}
+.how div{padding:10px 0;border-bottom:1px solid var(--line)}
+.how div:last-child{border-bottom:0}
+.wcard{padding:14px 2px;border-bottom:1px solid var(--line)}
+.ls>.wcard:first-child{border-top:1px solid var(--line)}
+.dcard{padding:0}
+.dlist{grid-template-columns:minmax(0,1fr);gap:0}
+.drow{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 2px;min-height:58px}
+.ritem{background:none;border-radius:0;border-bottom:1px solid var(--line);padding:10px 2px}
+.pcard{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:6px 0}
+.pcard.edit{padding:14px 0}
+.cell{background:none;border:0;border-radius:10px}
+.cell.sel{background:color-mix(in srgb,var(--gold) 22%,transparent)}
+.ak{border-width:1px}
+.opt{border-width:1px;border-bottom-width:1px;border-radius:12px;background:none}
+.go{border-bottom:0;border-radius:12px}
+.go.alt{background:none;border:1px solid var(--line)}
+.sm,.lv,.chip2{border-width:1px}
+.flash{border-radius:16px}
+.detail>div{border-radius:12px}
+.pad{border-radius:16px;box-shadow:none}
+.done-c .nums div{padding:4px 14px}
+.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px -16px;padding:0 16px}.chips::-webkit-scrollbar{display:none}.chip2{flex:none}
+.drow .ml{flex:0 0 38%;max-width:none}
+.fb{background:none!important;padding:4px 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -244,7 +287,7 @@ const U = [
    ["കാ","kaa","ക + ാ (sign for aa)"],["കി","ki","ക + ി (sign for i)"],["കീ","kee","ക + ീ (sign for ee)"],["കു","ku","ക + ു (sign for u)"],["കൂ","koo","ക + ൂ (sign for oo)"],["കെ","ke","െ goes before the letter"],["കേ","kē","േ goes before the letter"],["കൈ","kai","ൈ goes before the letter"],["കൊ","ko","െ + ക + ാ wraps around it"],["കോ","kō","േ + ക + ാ wraps around it"],["ക്","k","് removes the vowel","At the end of a word it sounds like a short, half ‘u’."]]},
   {id:"s2",n:"Chillu & double letters",k:"letter",g:"ൻ",intro:"Chillu letters are pure consonants with no vowel, used mostly at the end of words. Double consonants are written stacked or joined, and you hold them a little longer.",it:[
    ["ൻ","n","final n, as in അവൻ (avan, he)"],["ർ","r","final r, as in അവർ (avar, they)"],["ൽ","l","final l, as in പാൽ (paal, milk)"],["ൾ","ḷ","final retroflex l, as in അവൾ (aval, she)"],["ൺ","ṇ","final retroflex n, as in കൂൺ (koon, mushroom)"],["മ്മ","mma","double m, as in അമ്മ"],["ല്ല","lla","double l, as in നല്ല"],["ട്ട","ṭṭa","double retroflex t, as in പട്ടി"],["ക്ക","kka","double k, as in ചക്ക"]]}]},
- {t:"First words",d:"Real words you will hear every day in Kerala.",ls:[
+ {t:"First words",d:"Words used every day in Kerala.",ls:[
   {id:"w1",n:"Hello & thanks",k:"word",g:"ന",intro:"നമസ്കാരം is a respectful greeting for any time of day. Among friends people often just ask ‘sukhamaano?’ (are you well?).",it:[
    ["നമസ്കാരം","namaskaaram","hello (respectful)"],["സുഖമാണോ?","sukhamaano?","how are you?"],["സുഖമാണ്","sukhamaanu","I’m fine"],["നന്ദി","nandi","thank you"],["ശരി","shari","okay / right"],["ക്ഷമിക്കണം","kshamikkanam","sorry / excuse me"],["വീണ്ടും കാണാം","veendum kaanaam","see you again"]]},
   {id:"w2",n:"Yes, no & people",k:"word",g:"ഞ",intro:"Malayalam has two ‘no’ words. അല്ല (alla) means ‘it is not’; ഇല്ല (illa) means ‘there isn’t’ or ‘I don’t’. ‘You’ also comes in a casual form (നീ) and a polite one (നിങ്ങൾ).",it:[
@@ -669,9 +712,9 @@ const WG=[
 ];
 // The level 1 tracing animation is switched off for now; set to true to bring it back.
 const SHOW_GUIDE=false;
-const LV=[{n:"Trace",d:"Trace over the faint letter with your finger. A close match counts as correct.",pass:80},
- {n:"With hints",d:"A blank pad and the sound. Write the letter your way; tap Hint to flash it for a moment if you get stuck.",pass:75},
- {n:"From memory",d:"A blank pad and only the sound. No hints.",pass:75}];
+const LV=[{n:"Trace",d:"Trace over the faint letter.",pass:80},
+ {n:"With hints",d:"Write it on a blank pad. Hint shows the letter for a moment.",pass:75},
+ {n:"From memory",d:"Write it from the sound alone.",pass:75}];
 
 /* ---------------- state & storage ---------------- */
 // Learners live in the artifact database at data/users/<account id>/<learner id>
@@ -892,13 +935,13 @@ function hero(onWho){
 ${inner}</div>
 </header>`;
 }
-const saveLine=()=>mode==="cloud"?"Progress is saved online to your Google account, so it follows you to any phone or computer where you sign in."
-  :mode==="connecting"?"Connecting to your saved progress…":fbOn()?"Progress is saved on this device only. Sign in with Google to save it online and use it on any device.":"Progress is saved in this browser on this device only.";
+const saveLine=()=>mode==="cloud"?"Saved to your Google account."
+  :mode==="connecting"?"Connecting to your saved progress…":"Saved on this device only.";
 const noteBox=()=>note?`<div class="banner">${esc(note)}</div>`:"";
 function acct(){
   if(!fbOn()||mode==="connecting")return "";
   if(mode==="cloud")return "";
-  return `<div class="banner"><b>Save progress online</b><p style="margin:6px 0 10px">Sign in with Google and your progress is saved online under your name, so you can carry on from any phone or computer. No need to add a learner.</p><button class="sm" data-act="gin">Sign in with Google</button><p class="tip" id="gmsg" aria-live="polite" style="margin:8px 0 0"></p></div>`;
+  return `<div class="banner"><b>Save progress online</b><p style="margin:4px 0 10px">Sign in to keep your progress on any device.</p><button class="sm" data-act="gin">Sign in with Google</button><p class="tip" id="gmsg" aria-live="polite" style="margin:8px 0 0"></p></div>`;
 }
 // signed in: the learner list becomes the person's own account page
 function accountView(){
@@ -907,7 +950,7 @@ function accountView(){
   return hero(true)+`<main class="wrap"><h2 class="unit">Your account<small>${esc(saveLine())}</small></h2>${noteBox()}
 <div class="pcard edit"><label for="myname">Your name</label><div class="row"><input id="myname" class="txt" maxlength="30" autocomplete="name" value="${esc(who.name)}"><button class="sm" data-act="myname">Save</button></div><p class="tip" id="namemsg" aria-live="polite" style="margin:6px 0 0">${esc(nameMsg)}</p></div>
 <p class="tip">${n}/${L.length} lessons · ${d.xp||0} XP</p>
-${loc.map(l=>{const ld=l.p||{};return `<div class="banner"><p style="margin:0 0 8px">This device has progress saved before you signed in: <b>${esc(l.name)}</b> (${Object.keys(ld.done||{}).length} lessons, ${ld.xp||0} XP).</p><div class="row"><button class="sm" data-act="gmerge" data-id="${esc(l.id)}">Add it to my progress</button><button class="sm" data-act="gdrop" data-id="${esc(l.id)}">Not mine</button></div></div>`}).join("")}
+${loc.map(l=>{const ld=l.p||{};return `<div class="banner"><p style="margin:0 0 8px">Saved on this device before you signed in: <b>${esc(l.name)}</b> (${Object.keys(ld.done||{}).length} lessons, ${ld.xp||0} XP).</p><div class="row"><button class="sm" data-act="gmerge" data-id="${esc(l.id)}">Add it to my progress</button><button class="sm" data-act="gdrop" data-id="${esc(l.id)}">Not mine</button></div></div>`}).join("")}
 <div class="acct"><span>Signed in as <b>${esc(fbUser&&(fbUser.email||fbUser.displayName)||"you")}</b></span><button class="sm" data-act="gout">Sign out</button></div>
 <button class="go" data-act="golearn" style="margin-top:18px">Back to lessons</button></main>`;
 }
@@ -921,8 +964,8 @@ function whoView(){
   const conn=mode==="connecting";
   const old=oldData();
   return hero(true)+`<main class="wrap"><h2 class="unit">Who’s learning?<small>${esc(saveLine())}</small></h2>${noteBox()}${acct()}
-${conn?`<div class="empty"><p>Loading learners…</p>${slow?`<p class="tip">This is taking a while.</p><button class="go alt" data-act="local">Continue on this device only</button>`:""}</div>`:`
-<div class="ls">${list||`<p class="tip">No learners yet. Add the first one below.</p>`}</div>
+${conn?`<div class="empty"><p>Loading learners…</p>${slow?`<p class="tip">Still loading.</p><button class="go alt" data-act="local">Continue on this device only</button>`:""}</div>`:`
+<div class="ls">${list||`<p class="tip">No learners yet.</p>`}</div>
 <form id="addf" class="pcard edit" style="margin-top:14px"><label for="pname">Add a learner</label><div class="row"><input id="pname" class="txt" maxlength="30" autocomplete="off" placeholder="Name"><button class="sm add" type="submit">Add</button></div><p class="tip" id="addmsg"></p></form>
 ${old?`<button class="go alt" data-act="import">Bring in progress from before (${old.xp} XP, ${Object.keys(old.done).length} lessons)</button>`:""}`}
 </main>`;
@@ -935,7 +978,7 @@ function learnView(){
     if(open&&!done&&!nextSet){cls+=" next";nextSet=true}
     const st=done?("★".repeat(done)+"☆".repeat(3-done)):open?"Start":"Locked";
     return `<button class="${cls}" data-lesson="${i}" ${open?"":"disabled aria-disabled=true"} id="l-${l.id}"><span class="g">${esc(l.g)}</span><span><b>${esc(l.n)}</b><span class="s">${l.items.length} ${l.k==="letter"?"letters":"words & phrases"}</span></span><span class="st">${st}</span></button>`}).join("")}</div>`).join("");
-  const sp=canSpeak()?"":`<div class="banner">Audio needs a Malayalam text-to-speech voice, and none was found on this device. On Android, install the Malayalam voice under Settings › Text-to-speech (Speech Services by Google). Until then, follow the sound hints under each letter.</div>`;
+  const sp=canSpeak()?"":`<div class="banner">No Malayalam voice on this device, so there’s no sound. On Android, add one under Settings › Text-to-speech.</div>`;
   return hero()+`<main class="wrap">${noteBox()}${sp}${homeCard()}${units}<p class="tip" style="margin:28px 0 8px">${esc(saveLine())}</p></main>`;
 }
 // "Save to home screen" card on the Learn page, until it is dismissed or the app was opened from the home screen
@@ -947,7 +990,7 @@ function homeCard(){
   const steps=ios?`<ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (the square with an arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>`
     :and?`<ol><li>Open this page in <b>Chrome</b>.</li><li>Tap the <b>⋮</b> menu at the top right.</li><li>Tap <b>Add to Home screen</b> (or <b>Install app</b>), then <b>Add</b>.</li></ol>`
     :`<p><b>iPhone:</b> in Safari, tap Share, then Add to Home Screen.<br><b>Android:</b> in Chrome, tap the ⋮ menu, then Add to Home screen.</p>`;
-  return `<div class="banner home"><b>Keep it on your home screen</b>${steps}<p class="s">It then opens with one tap, like an app. Progress stays saved to each learner.</p><button class="sm" id="home-hide">Got it</button></div>`;
+  return `<div class="banner home"><b>Add it to your home screen</b>${steps}<button class="sm" id="home-hide">Hide</button></div>`;
 }
 function abcView(){
   const cell=m=>`<button class="cell" data-say="${esc(m)}" data-tr="${esc(ROM[m]||"")}"><span><span class="ml">${esc(m)}</span><small>${esc(ROM[m]||"")}</small></span></button>`;
@@ -956,7 +999,7 @@ function abcView(){
     ["Vowels come in pairs","Each short vowel has a long partner, like ഇ i and ഈ ee. Full vowel letters start words; inside words, vowels become signs on consonants."],
     ["Consonants form a grid","25 consonants sit in five rows, ordered from the throat to the lips. Each row runs plain, breathy, voiced, voiced breathy, nasal."],
     ["Then come the extras","Glide sounds, hissing sounds, three special Malayalam sounds, vowel-less chillu letters, and joined letters for clusters such as മ്മ."]];
-  return `<main class="wrap"><div class="ahead"><h1>How the script works</h1><p>Tap any letter to see where it belongs${canSpeak()?" and to hear it":""}.</p></div>
+  return `<main class="wrap"><div class="ahead"><h1>How the script works</h1><p>Tap a letter${canSpeak()?" to hear it":" for details"}.</p></div>
 <div class="how">${how.map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join("")}</div>
 <div class="detail" id="detail"><div><span class="ml" id="d-ml">അ</span><p><b id="d-tr">a</b><br><span id="d-hint">Vowel · short (long form ആ)</span></p></div></div>
 <h2 class="sec">Vowels · സ്വരങ്ങൾ</h2><p class="tip">Five short/long pairs. The long letter is often the short one with an extra loop, hook or sign.</p>
@@ -982,9 +1025,9 @@ function writeView(){
     const lvls=LV.map((l,i)=>{const n=i+1,open=r.lv>=n-1,done=r.lv>=n;
       return `<button class="lv${done?" done":""}" data-wg="${g.id}" data-lv="${n}" id="wl-${g.id}-${n}" ${open?"":"disabled"} aria-label="${l.n}${done?", passed":open?"":", locked"}">${done?"★ ":""}${l.n}</button>`}).join("");
     return `<div class="wcard"><div class="wtop"><span class="wg ml">${esc(g.c.slice(0,g.id==="ww"?2:5).join(" "))}</span><b>${esc(g.t)}</b></div><div class="lvls">${lvls}</div></div>`}).join("");
-  return `<main class="wrap"><div class="ahead"><h1>Writing</h1><p>Each family of letters has three levels. Pass one to open the next.</p></div>
+  return `<main class="wrap"><div class="ahead"><h1>Writing</h1><p>Three levels for each set of letters. Pass one to open the next.</p></div>
 <div class="how">${LV.map((l,i)=>`<div><b>Level ${i+1}: ${l.n}</b><p>${l.d}</p></div>`).join("")}</div>
-<p class="tip">Everyone’s handwriting is different. In levels 2 and 3 your letter is resized to fit, allowed to slant, stretch or squash, and compared with several Malayalam typefaces, including a handwritten one. It counts as correct if it matches the structure of any of them: the right loops, curves and tails in the right places.</p>
+
 <div class="ls" style="margin-top:14px">${cards}</div>${SHOW_GUIDE?`<p class="tip" style="margin-top:16px">Handwriting guides use real pen strokes from the <a href="https://gitlab.com/smc/handwriting" target="_blank" rel="noopener">SMC handwriting project</a> (MIT licence, © 2019 Santhosh Thottingal).</p>`:""}<div style="height:20px"></div></main>`;
 }
 function wsessView(){
@@ -1015,7 +1058,7 @@ ${guideNote}<div class="tools">${tools}</div>`;
   }else{
     const r=ws.sum;
     s=`<div class="done-c"><div class="ml big2">${r.pass?"അടിപൊളി!":"കൊള്ളാം!"}</div><h2>${r.pass?`Level ${ws.level} passed`:"Keep practising"}</h2>
-<p class="tip">${r.pass?(ws.level<3?`Level ${ws.level+1}: ${LV[ws.level].n} is now open.`:"You can write this family from memory."):`Get ${r.need} of ${r.n} correct to clear this level. Try again; it gets easier.`}</p>
+<p class="tip">${r.pass?(ws.level<3?`Level ${ws.level+1}: ${LV[ws.level].n} is now open.`:"All three levels passed."):`Get ${r.need} of ${r.n} right to pass this level.`}</p>
 <div class="nums"><div><b>${r.passed} of ${r.n}</b>correct</div><div><b>+${r.gain}</b>XP</div></div>
 ${r.pass&&ws.level<3?`<button class="go" id="w-nextlv">Go to level ${ws.level+1}: ${LV[ws.level].n}</button>`:`<button class="go" id="w-redo">Practise again</button>`}
 <button class="go alt" id="w-back">Back to writing</button></div>`;
@@ -1443,19 +1486,19 @@ function evaluate(){
   // show the learner's drawing over the matching letter, scaled to sit on it
   best.mapped=free?best.pts.map(s=>s.map(([x,y])=>{const nx=(x-U.box.x)*U.sx+U.ox,ny=(y-U.box.y)*U.sy+U.oy;return [T.box.x+(nx-T.ox)/T.sx,T.box.y+(ny-T.oy)/T.sy]})):null;
   const pass=LV[ws.level-1].pass;
-  best.msg=best.score>=pass?(best.score>=90?"Beautifully written.":"That’s the right shape.")
-    :best.score<45?"That doesn’t match this letter yet. Study the green letter, then have another go."
-    :best.c<best.p?"Almost! Some parts of the letter are missing (shown in red)."
-    :"Almost! Some lines wander off the letter’s path.";
+  best.msg=best.score>=pass?(best.score>=90?"Well written.":"That’s the right shape.")
+    :best.score<45?"Not quite. Compare it with the green letter and try again."
+    :best.c<best.p?"Close. Some parts are missing (shown in red)."
+    :"Close. Some lines are off the letter.";
   best.N=N;
   return best;
 }
 
 /* ---------------- dictionary view ---------------- */
 function dictView(){
-  return `<main class="wrap"><div class="ahead"><h1>Dictionary</h1><p>${DICT.length} everyday words. Search in English or Malayalam, then tap a word to see how it’s built, letter by letter.</p></div>
+  return `<main class="wrap"><div class="ahead"><h1>Dictionary</h1><p>${DICT.length} everyday words, in English or Malayalam.</p></div>
 <div class="sbox"><label for="dq" class="vh">Search the dictionary</label><input id="dq" class="txt" type="search" inputmode="search" placeholder="water, വെള്ളം or vellam" value="${esc(view.dq||"")}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
-<p class="tip">To type in Malayalam, add the Malayalam keyboard on your phone (in its keyboard settings). Romanized spellings such as “vellam” or “velam” work too.</p>
+<p class="tip">You can also type how it sounds, like vellam.</p>
 <div id="dres">${dictResults()}</div><div style="height:20px"></div></main>`;
 }
 function wordCard(e,unknown){
@@ -1470,7 +1513,7 @@ ${sp?`<button class="sm" data-speak="${esc(e.ml)}">${SPK} Hear word</button>`:""
 <div class="aks">${info.map((x,i)=>`${i?'<span class="plus" aria-hidden="true">+</span>':""}<${sp?"button":"div"} class="ak"${sp?` data-speak="${esc(aks[i])}" aria-label="Hear ${esc(aks[i])}"`:""}><span class="ml">${esc(aks[i])}</span><small>${esc(x.rom)}</small></${sp?"button":"div"}>`).join("")}</div>
 <p class="sound">Say it: ${spoken(info).map(s=>`<span>${esc(s)}</span>`).join(" · ")} → <b>${esc(tr)}</b></p>
 <ol class="parts">${info.map((x,i)=>`<li><div class="ph"><span class="ml">${esc(aks[i])}</span> <b>${esc(x.rom)}</b></div><ul>${x.parts.map(p=>`<li>${p.g?`<span class="ml pg">${esc(p.g)}</span>`:""}<span>${esc(p.d)}</span></li>`).join("")}</ul></li>`).join("")}</ol>
-<p class="tip">The letter chips show each written unit. “Say it” shows the spoken syllables: a doubled or joined letter is split between two syllables (പച്ച is pach·cha). A dot under a letter (ṭ ḍ ṇ ḷ ṣ) marks a curled-tongue sound; everyday spellings such as “kutti” leave the dots out. ് at the end of a word is a short, half ‘u’.</p>
+<p class="tip">A dot under a letter (ṭ ḍ ṇ ḷ ṣ) means the tongue curls back. ് at the end of a word is a short ‘u’.</p>
 </article>`;
 }
 function dictResults(){
@@ -1491,7 +1534,7 @@ function dictResults(){
 
 function revView(){
   const keys=Object.keys(S.miss).filter(k=>byKey[k]).sort((a,b)=>S.miss[b]-S.miss[a]);
-  const body=keys.length?`<p class="tip">You have ${keys.length} item${keys.length>1?"s":""} that tripped you up. Practise them until they stick: a right answer lowers the count.</p>
+  const body=keys.length?`<p class="tip">${keys.length} to practise. Each right answer brings the count down.</p>
 <button class="go" id="rev-go">Practise ${Math.min(keys.length,10)} items</button>
 <div class="rlist">${keys.slice(0,40).map(k=>{const x=byKey[k];return `<div class="ritem"><span class="ml">${esc(x.ml)}</span><span>${esc(x.tr)} · ${esc(x.en)}</span></div>`}).join("")}</div>`
   :`<div class="empty"><div class="ml">ശരി!</div><p>Nothing to review yet. Items you get wrong in lessons collect here.</p></div>`;
@@ -1523,7 +1566,7 @@ function lessonView(){
   const top=`<div class="top"><button class="x" id="quit" aria-label="Leave lesson">×</button><div class="bar" role="progressbar" aria-valuenow="${Math.round(prog)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${prog}%"></i></div></div>`;
   let s="";
   if(v.phase==="intro"){
-    s=`<div class="intro"><h2>${esc(l.n)}</h2><p>${esc(l.intro)}</p><p class="tip">${n} new ${l.k==="letter"?"letters":"words"}, then a short quiz.</p></div><button class="go" id="next">Let’s go</button>`;
+    s=`<div class="intro"><h2>${esc(l.n)}</h2><p>${esc(l.intro)}</p><p class="tip">${n} new ${l.k==="letter"?"letters":"words"}, then a short quiz.</p></div><button class="go" id="next">Start</button>`;
   }else if(v.phase==="learn"){
     const it=l.items[v.card];
     s=`<p class="kicker">New ${l.k==="letter"?"letter":"word"} ${v.card+1} of ${n}</p>
