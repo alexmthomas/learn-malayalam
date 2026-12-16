@@ -124,6 +124,7 @@ nav.tabs button[aria-current=page] .ml{color:var(--gold2)}
 h2.sec{font-size:22px;margin:22px 0 4px;color:var(--leaf)}
 .tip{font-size:15px;color:var(--mute);margin:4px 0 0}
 .banner.home ol{margin:8px 0;padding-left:22px}.banner.home li{margin:3px 0}.banner.home p{margin:8px 0}.banner.home .s{font-size:14px;opacity:.8}
+.acct{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;font-size:15px}
 .banner{background:color-mix(in srgb,var(--gold) 18%,var(--bg));border-radius:14px;padding:12px 14px;font-size:15px;margin-top:14px}
 .empty{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;text-align:center}
 .empty .ml{font-size:48px;color:var(--gold2);font-weight:700}
@@ -218,6 +219,7 @@ label{font-weight:600;font-size:15px}
   <button id="t-abc" data-tab="abc"><span class="ml">അ</span>Alphabet</button>
   <button id="t-rev" data-tab="rev"><span class="ml">↻</span>Review</button>
 </nav>
+<script src="firebase-config.js"></script>
 <script>
 {
 /* ---------------- course content ---------------- */
@@ -682,7 +684,7 @@ let S=blank(),who=null,profiles=[],mode="connecting",store=null,note="",slow=fal
 let saving=false,dirty=false,pt=0,editId=null,delId=null,autoPicked=false;
 const oldData=()=>{const o=LS.get(OLD);return o&&!LS.get("mlLearn.imported")&&(o.xp>0||Object.keys(o.done||{}).length)?Object.assign(blank(),o):null};
 const newId=()=>"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const colPath=()=>"data/users/"+store.uid;
+const colPath=()=>"users/"+store.uid+"/learners";
 const saveLocalAll=()=>LS.set(LOCALP,profiles);
 function goLocal(msg){
   mode="local";note=msg||"";
@@ -696,7 +698,7 @@ function goLocal(msg){
 }
 function writeFailed(c){
   goLocal(c==="quota_exceeded"?"The website's storage is full, so progress is being kept on this device for now."
-    :"Progress couldn't be saved to the website with your access to this page, so it's being kept on this device for now. Ask the page's owner for edit access to save it online.");
+    :"Progress couldn't be saved online just now, so it's being kept on this device for now.");
 }
 async function cloudWrite(fn){try{await fn();return true}catch(e){writeFailed(e&&e.code);return false}}
 function persist(){
@@ -738,17 +740,33 @@ async function deleteProfile(id){
   editId=delId=null;render();
   if(mode==="cloud")await cloudWrite(()=>store.db.collection(colPath()).doc(id).delete());else saveLocalAll();
 }
+// ---- Online saving through Firebase (Google sign-in + Firestore). Without firebase-config.js, progress stays on the device. ----
+const FBV="10.14.1";
+let fb=null,fbUser=null,unsub=null;
+const fbOn=()=>!!(window.FB_CONFIG&&window.FB_CONFIG.apiKey);
+const loadJs=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+async function fbLoad(){
+  if(fb)return fb;
+  for(const m of ["app","auth","firestore"])await loadJs(`https://www.gstatic.com/firebasejs/${FBV}/firebase-${m}-compat.js`);
+  const app=firebase.initializeApp(window.FB_CONFIG);
+  const db=app.firestore();
+  try{await db.enablePersistence({synchronizeTabs:true})}catch(e){}
+  return fb={app,auth:app.auth(),db};
+}
 async function connect(){
-  const c=window.claude;
-  if(!c||!c.use){goLocal();return}
+  if(!fbOn()){goLocal();return}
+  try{await fbLoad()}catch(e){goLocal("Couldn't reach the online save service, so progress is being kept on this device for now.");return}
+  fb.auth.onAuthStateChanged(u=>{fbUser=u;if(u){follow(u.uid);return}
+    const was=mode;if(unsub){unsub();unsub=null}store=null;
+    if(was!=="local"){profiles=[];if(was==="cloud"){who=null;S=blank();view={name:"who"}}}
+    goLocal()});
+}
+function follow(uid){
+  if(unsub)unsub();
+  mode="connecting";note="";slow=false;store={db:fb.db,uid};profiles=[];
+  if(!busy())render();
   const t=setTimeout(()=>{slow=true;if(mode==="connecting")render()},10000);
-  let db=null,user=null;
-  try{[db,user]=await Promise.all([c.use("db"),c.use("user")])}catch(e){}
-  let uid=null;try{uid=user?await user.id():null}catch(e){}
-  if(mode!=="connecting"){clearTimeout(t);return}
-  if(!db||!uid){clearTimeout(t);goLocal("Sign in to claude.ai to save progress on the website. Until then it's saved on this device only.");return}
-  store={db,uid};
-  db.collection(colPath()).onSnapshot(snap=>{
+  unsub=fb.db.collection(colPath()).onSnapshot({includeMetadataChanges:true},snap=>{
     if(mode==="local")return;
     const m=snap.metadata;
     if(!m.fromCache){clearTimeout(t);slow=false}
@@ -765,6 +783,20 @@ async function connect(){
     }
     if(!busy())render();
   },()=>{clearTimeout(t);goLocal("Couldn't reach your saved progress, so it's being kept on this device for now.")});
+}
+async function signIn(){
+  const msg=document.getElementById("gmsg");if(msg)msg.textContent="Opening Google sign-in…";
+  try{await fbLoad();const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
+    try{await fb.auth.signInWithPopup(p)}
+    catch(e){if(e&&(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment"))await fb.auth.signInWithRedirect(p);else throw e}}
+  catch(e){const c=e&&e.code||"";if(msg)msg.textContent=c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request"?"Sign-in was cancelled.":c==="auth/unauthorized-domain"?"This web address isn't allowed to sign in yet (the app's owner needs to add it in Firebase).":"Couldn't sign in. Check your connection and try again."}
+}
+async function signOut(){clearTimeout(pt);await flush();try{await fb.auth.signOut()}catch(e){}}
+// learners kept on this device that are not in the signed-in account yet
+const deviceOnly=()=>mode==="cloud"?(LS.get(LOCALP)||[]).filter(l=>!profiles.some(p=>p.id===l.id)):[];
+async function copyDevice(){
+  for(const l of deviceOnly()){const ok=await cloudWrite(()=>store.db.collection(colPath()).doc(l.id).set({name:l.name,created:l.created||Date.now(),p:l.p||blank()}));if(!ok)return}
+  LS.set(LOCALP,[]);render();
 }
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
@@ -839,9 +871,18 @@ function hero(onWho){
 ${inner}</div>
 </header>`;
 }
-const saveLine=()=>mode==="cloud"?"Progress is saved to the website under your claude.ai account, so it follows you to any phone or computer where you're signed in."
-  :mode==="connecting"?"Connecting to your saved progress…":"Progress is saved in this browser on this device only.";
+const saveLine=()=>mode==="cloud"?"Progress is saved online to your Google account, so it follows you to any phone or computer where you sign in."
+  :mode==="connecting"?"Connecting to your saved progress…":fbOn()?"Progress is saved on this device only. Sign in with Google to save it online and use it on any device.":"Progress is saved in this browser on this device only.";
 const noteBox=()=>note?`<div class="banner">${esc(note)}</div>`:"";
+function acct(){
+  if(!fbOn()||mode==="connecting")return "";
+  if(mode==="cloud"&&fbUser){
+    const loc=deviceOnly();
+    return `<div class="acct"><span>Signed in as <b>${esc(fbUser.email||fbUser.displayName||"you")}</b></span><button class="sm" data-act="gout">Sign out</button></div>`
+      +(loc.length?`<div class="banner"><p style="margin:0 0 8px">This device also has ${loc.length===1?"a learner":loc.length+" learners"} saved only here: <b>${esc(loc.map(l=>l.name).join(", "))}</b>.</p><button class="sm" data-act="gcopy">Move to my account</button></div>`:"");
+  }
+  return `<div class="banner"><b>Save progress online</b><p style="margin:6px 0 10px">Sign in with Google to keep every learner's progress online and carry on from any phone or computer.</p><button class="sm" data-act="gin">Sign in with Google</button><p class="tip" id="gmsg" aria-live="polite" style="margin:8px 0 0"></p></div>`;
+}
 function whoView(){
   const list=profiles.slice().sort((a,b)=>(a.created||0)-(b.created||0)).map(p=>{
     const d=p.p||{},n=Object.keys(d.done||{}).length,id=esc(p.id);
@@ -850,7 +891,7 @@ function whoView(){
     return `<div class="pcard"><button class="pick" data-act="pick" data-id="${id}"><span class="av">${esc((p.name||"?").trim().charAt(0).toUpperCase()||"?")}</span><span><b>${esc(p.name)}</b><span class="s">${n}/${L.length} lessons · ${d.xp||0} XP</span></span></button><button class="sm" data-act="edit" data-id="${id}" aria-label="Edit ${esc(p.name)}">Edit</button></div>`}).join("");
   const conn=mode==="connecting";
   const old=oldData();
-  return hero(true)+`<main class="wrap"><h2 class="unit">Who’s learning?<small>${esc(saveLine())}</small></h2>${noteBox()}
+  return hero(true)+`<main class="wrap"><h2 class="unit">Who’s learning?<small>${esc(saveLine())}</small></h2>${noteBox()}${acct()}
 ${conn?`<div class="empty"><p>Loading learners…</p>${slow?`<p class="tip">This is taking a while.</p><button class="go alt" data-act="local">Continue on this device only</button>`:""}</div>`:`
 <div class="ls">${list||`<p class="tip">No learners yet. Add the first one below.</p>`}</div>
 <form id="addf" class="pcard edit" style="margin-top:14px"><label for="pname">Add a learner</label><div class="row"><input id="pname" class="txt" maxlength="30" autocomplete="off" placeholder="Name"><button class="sm add" type="submit">Add</button></div><p class="tip" id="addmsg"></p></form>
@@ -1580,6 +1621,9 @@ app.addEventListener("click",e=>{
     else if(act==="del-y")deleteProfile(pid);
     else if(act==="ren"){const i=document.getElementById("rn-"+pid),n=i?i.value.trim():"";if(n)renameProfile(pid,n)}
     else if(act==="local"){goLocal()}
+    else if(act==="gin")signIn();
+    else if(act==="gout")signOut();
+    else if(act==="gcopy")copyDevice();
     else if(act==="import"){const o=oldData();if(o){LS.set("mlLearn.imported",true);const i=document.getElementById("pname");createProfile((i&&i.value.trim())||"Me",o)}}
     return}
   switch(b.id){
