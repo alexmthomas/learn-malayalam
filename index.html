@@ -14,7 +14,7 @@
 <title>Learn Malayalam</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@500;700;800&family=Noto+Sans+Malayalam:wght@400;500;600&family=Manjari:wght@400;700&family=Chilanka&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@500;700;800&family=Noto+Sans+Malayalam:wght@400;500;600&family=Manjari:wght@400;700&family=Chilanka&family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#07201a);--ink:light-dark(#10231d,#eef5f1);--mute:light-dark(#53665f,#a9bdb5);
@@ -25,10 +25,10 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Google Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-h1,h2,h3{font-family:"Baloo Chettan 2",Inter,sans-serif;line-height:1.05;margin:0}
+h1,h2,h3{font-family:"Google Sans","Baloo Chettan 2",sans-serif;line-height:1.05;margin:0}
 .ml{font-family:var(--ml)}
 #app{min-height:100%;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -45,7 +45,7 @@ h1,h2,h3{font-family:"Baloo Chettan 2",Inter,sans-serif;line-height:1.05;margin:
 
 /* path */
 .unit{margin:26px 0 8px;font-size:22px;color:var(--leaf)}
-.unit small{display:block;font:14px Inter,sans-serif;color:var(--mute);margin-top:4px}
+.unit small{display:block;font:14px "Google Sans",sans-serif;color:var(--mute);margin-top:4px}
 .ls{display:grid;gap:10px}
 .lesson{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;min-height:76px;width:100%}
 .lesson .g{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 26px/1 var(--ml);background:var(--leaf);color:#fff;padding-top:4px}
@@ -84,7 +84,7 @@ nav.tabs button[aria-current=page] .ml{color:var(--gold2)}
 .intro p{margin:8px 0}
 .q{font:700 clamp(54px,18vw,96px)/1.2 var(--ml);text-align:center;margin:8px 0 4px}
 .q.w{font-size:clamp(32px,9vw,52px)}
-.q.en{font-family:"Baloo Chettan 2",Inter,sans-serif;font-size:clamp(28px,7vw,40px)}
+.q.en{font-family:"Google Sans","Baloo Chettan 2",sans-serif;font-size:clamp(28px,7vw,40px)}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
 .opts.one{grid-template-columns:minmax(0,1fr)}
 .opt{background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;min-height:64px;padding:10px 12px;font-size:18px;font-weight:600}
@@ -139,7 +139,7 @@ h2.sec{font-size:22px;margin:22px 0 4px;color:var(--leaf)}
 /* context & writing */
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}
 .how div{background:var(--card);border-radius:16px;padding:12px 14px}
-.how b{display:block;color:var(--leaf);font:700 19px/1.2 "Baloo Chettan 2",Inter,sans-serif}
+.how b{display:block;color:var(--leaf);font:700 19px/1.2 "Google Sans","Baloo Chettan 2",sans-serif}
 .how p{margin:4px 0 0;font-size:15px}
 .cg{border-collapse:separate;border-spacing:5px;width:100%;min-width:340px;margin-top:6px}
 .cg th{font-size:13px;color:var(--mute);font-weight:600;text-align:center;padding:2px;line-height:1.2}
@@ -163,7 +163,7 @@ h2.sec{font-size:22px;margin:22px 0 4px;color:var(--leaf)}
 .tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px auto 0;max-width:400px}
 .tools .go{margin-top:0;flex:1 1 100%}
 .tools .fb{flex:1 1 100%;margin-top:0}
-.score{font:800 26px/1 "Baloo Chettan 2",Inter,sans-serif;margin-right:6px}
+.score{font:800 26px/1 "Google Sans","Baloo Chettan 2",sans-serif;margin-right:6px}
 /* dictionary */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .sbox{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0 4px;margin-top:6px}
@@ -197,12 +197,12 @@ h2.sec{font-size:22px;margin:22px 0 4px;color:var(--leaf)}
 .pcard{display:flex;gap:8px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px}
 .pcard.edit{display:block;padding:14px 16px}
 .pick{flex:1;display:flex;gap:14px;align-items:center;text-align:start;min-height:64px;padding:4px 6px;border-radius:12px}
-.av{width:52px;height:52px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;font:700 24px/1 "Baloo Chettan 2",Inter,sans-serif;flex:none}
+.av{width:52px;height:52px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;font:700 24px/1 "Google Sans","Baloo Chettan 2",sans-serif;flex:none}
 .pick b{display:block;font-size:18px;overflow-wrap:anywhere}.pick .s{color:var(--mute);font-size:14px}
 .sm{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);font-weight:600;background:var(--bg)}
 .sm.d{border-color:var(--bad);color:var(--bad)}
 .sm.add{background:var(--gold);border-color:#b07a10;color:#2b1c00}
-.txt{font:16px Inter,sans-serif;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;flex:1 1 180px}
+.txt{font:16px "Google Sans",sans-serif;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;flex:1 1 180px}
 .txt:focus{outline:3px solid var(--gold);outline-offset:1px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 label{font-weight:600;font-size:15px}
@@ -1376,7 +1376,7 @@ function drawGuide(ctx,gp,prog,P,W){
     ctx.fillStyle=P.path;ctx.beginPath();ctx.moveTo(ax+Math.cos(a)*r*.9,ay+Math.sin(a)*r*.9);
     ctx.lineTo(ax+Math.cos(a+2.5)*r*.8,ay+Math.sin(a+2.5)*r*.8);ctx.lineTo(ax+Math.cos(a-2.5)*r*.8,ay+Math.sin(a-2.5)*r*.8);ctx.fill();
     ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
-    ctx.fillStyle=P.dotTxt;ctx.font=`700 ${Math.round(r*1.2)}px Inter,sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(i+1),x,y+1);
+    ctx.fillStyle=P.dotTxt;ctx.font=`700 ${Math.round(r*1.2)}px "Google Sans",sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(i+1),x,y+1);
   });
   ctx.textAlign="left";ctx.textBaseline="alphabetic";
   if(head){ctx.fillStyle=P.path;ctx.beginPath();ctx.arc(head[0],head[1],Math.max(6,W*.02),0,7);ctx.fill()}
