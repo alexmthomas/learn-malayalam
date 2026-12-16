@@ -775,11 +775,15 @@ function follow(uid){
     profiles=snap.docs.filter(d=>d.exists).map(d=>Object.assign({id:d.id},clone(d.data())));
     if(who){
       const p=profiles.find(x=>x.id===who.id);
-      if(!p&&!m.fromCache&&!m.hasPendingWrites){who=null;S=blank();if(!busy())view={name:"who"}}
+      if(!p&&!m.fromCache&&!m.hasPendingWrites)who=null;
       else if(p&&!dirty&&!saving&&!busy()){who.name=p.name;S=Object.assign(blank(),clone(p.p||{}))}
-    }else if(!autoPicked){
-      const last=LS.get(LAST);
-      if(last&&profiles.some(x=>x.id===last)){autoPicked=true;pick(last);return}
+    }
+    // signed in, the Google account is the learner: use its record, or make one named after the account
+    if(!who){
+      const me=mine();
+      if(me){const first=!autoPicked;autoPicked=true;pick(me.id);if(first&&deviceOnly().length){view={name:"who"};render()}return}
+      if(!m.fromCache&&!making){making=true;const rec={name:defaultName(),created:Date.now(),p:blank()};
+        cloudWrite(()=>store.db.collection(colPath()).doc("me").set(rec)).then(()=>{making=false})}
     }
     if(!busy())render();
   },()=>{clearTimeout(t);goLocal("Couldn't reach your saved progress, so it's being kept on this device for now.")});
@@ -793,11 +797,28 @@ async function signIn(){
 }
 async function signOut(){clearTimeout(pt);await flush();try{await fb.auth.signOut()}catch(e){}}
 // learners kept on this device that are not in the signed-in account yet
-const deviceOnly=()=>mode==="cloud"?(LS.get(LOCALP)||[]).filter(l=>!profiles.some(p=>p.id===l.id)):[];
-async function copyDevice(){
-  for(const l of deviceOnly()){const ok=await cloudWrite(()=>store.db.collection(colPath()).doc(l.id).set({name:l.name,created:l.created||Date.now(),p:l.p||blank()}));if(!ok)return}
-  LS.set(LOCALP,[]);render();
+// the signed-in person's own learner record (the oldest, if an account ever holds more than one)
+let making=false,nameMsg="";
+const mine=()=>profiles.slice().sort((a,b)=>(a.created||0)-(b.created||0))[0]||null;
+const defaultName=()=>{const u=fbUser||{};const n=(u.displayName||"").trim().split(/\s+/)[0]||(u.email||"").split("@")[0]||"Me";return n.slice(0,30)};
+// learners saved only on this device, which can be added to the signed-in account's progress
+const deviceOnly=()=>mode==="cloud"?(LS.get(LOCALP)||[]).filter(l=>!profiles.some(p=>p.id===l.id)&&l.p&&(l.p.xp>0||Object.keys(l.p.done||{}).length)):[];
+function mergeProgress(a,b){
+  const o=Object.assign(blank(),clone(a));b=Object.assign(blank(),b);
+  for(const [k,v] of Object.entries(b.done))o.done[k]=Math.max(o.done[k]||0,v);
+  o.xp=(o.xp||0)+(b.xp||0);
+  for(const [k,v] of Object.entries(b.miss))o.miss[k]=(o.miss[k]||0)+(+v||0);
+  for(const [k,v] of Object.entries(b.write))if(!(k in o.write))o.write[k]=v;
+  if((b.last||"")>(o.last||"")){o.last=b.last;o.streak=b.streak}
+  return o;
 }
+async function mergeDevice(id){
+  const loc=LS.get(LOCALP)||[],l=loc.find(x=>x.id===id),me=mine();if(!l||!me||!who)return;
+  S=mergeProgress(S,l.p||{});const p=profiles.find(x=>x.id===who.id);if(p)p.p=clone(S);
+  dirty=true;await flush();
+  LS.set(LOCALP,loc.filter(x=>x.id!==id));render();
+}
+function dropDevice(id){LS.set(LOCALP,(LS.get(LOCALP)||[]).filter(x=>x.id!==id));render()}
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 const streakNow=()=>(S.last===today()||S.last===yesterday())?S.streak:0;
@@ -847,8 +868,8 @@ function makeQuiz(items,pool){
 /* ---------------- screens ---------------- */
 function hero(onWho){
   const done=Object.keys(S.done).length;
-  const inner=onWho?`<div class="stats"><span>${profiles.length} learner${profiles.length===1?"":"s"}</span></div>`
-    :`<div class="stats"><button class="chip" id="switch" aria-label="Switch learner">${esc(who.name)} · switch</button><span>${done}/${L.length} lessons</span><span>${S.xp} XP</span><span>${streakNow()} day streak</span></div>`;
+  const inner=onWho?(mode==="cloud"?"":`<div class="stats"><span>${profiles.length} learner${profiles.length===1?"":"s"}</span></div>`)
+    :`<div class="stats"><button class="chip" id="switch" aria-label="${mode==="cloud"?"Your account":"Switch learner"}">${esc(who.name)} · ${mode==="cloud"?"account":"switch"}</button><span>${done}/${L.length} lessons</span><span>${S.xp} XP</span><span>${streakNow()} day streak</span></div>`;
   return `<header class="hero">
 <svg viewBox="0 0 800 280" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Kerala backwaters at sunset with coconut palms and a houseboat">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b4a3b"/><stop offset="1" stop-color="#2f7d5c"/></linearGradient>
@@ -876,14 +897,22 @@ const saveLine=()=>mode==="cloud"?"Progress is saved online to your Google accou
 const noteBox=()=>note?`<div class="banner">${esc(note)}</div>`:"";
 function acct(){
   if(!fbOn()||mode==="connecting")return "";
-  if(mode==="cloud"&&fbUser){
-    const loc=deviceOnly();
-    return `<div class="acct"><span>Signed in as <b>${esc(fbUser.email||fbUser.displayName||"you")}</b></span><button class="sm" data-act="gout">Sign out</button></div>`
-      +(loc.length?`<div class="banner"><p style="margin:0 0 8px">This device also has ${loc.length===1?"a learner":loc.length+" learners"} saved only here: <b>${esc(loc.map(l=>l.name).join(", "))}</b>.</p><button class="sm" data-act="gcopy">Move to my account</button></div>`:"");
-  }
-  return `<div class="banner"><b>Save progress online</b><p style="margin:6px 0 10px">Sign in with Google to keep every learner's progress online and carry on from any phone or computer.</p><button class="sm" data-act="gin">Sign in with Google</button><p class="tip" id="gmsg" aria-live="polite" style="margin:8px 0 0"></p></div>`;
+  if(mode==="cloud")return "";
+  return `<div class="banner"><b>Save progress online</b><p style="margin:6px 0 10px">Sign in with Google and your progress is saved online under your name, so you can carry on from any phone or computer. No need to add a learner.</p><button class="sm" data-act="gin">Sign in with Google</button><p class="tip" id="gmsg" aria-live="polite" style="margin:8px 0 0"></p></div>`;
+}
+// signed in: the learner list becomes the person's own account page
+function accountView(){
+  if(!who)return hero(true)+`<main class="wrap"><div class="empty"><p>Loading your progress…</p></div></main>`;
+  const d=S,n=Object.keys(d.done||{}).length,loc=deviceOnly();
+  return hero(true)+`<main class="wrap"><h2 class="unit">Your account<small>${esc(saveLine())}</small></h2>${noteBox()}
+<div class="pcard edit"><label for="myname">Your name</label><div class="row"><input id="myname" class="txt" maxlength="30" autocomplete="name" value="${esc(who.name)}"><button class="sm" data-act="myname">Save</button></div><p class="tip" id="namemsg" aria-live="polite" style="margin:6px 0 0">${esc(nameMsg)}</p></div>
+<p class="tip">${n}/${L.length} lessons · ${d.xp||0} XP</p>
+${loc.map(l=>{const ld=l.p||{};return `<div class="banner"><p style="margin:0 0 8px">This device has progress saved before you signed in: <b>${esc(l.name)}</b> (${Object.keys(ld.done||{}).length} lessons, ${ld.xp||0} XP).</p><div class="row"><button class="sm" data-act="gmerge" data-id="${esc(l.id)}">Add it to my progress</button><button class="sm" data-act="gdrop" data-id="${esc(l.id)}">Not mine</button></div></div>`}).join("")}
+<div class="acct"><span>Signed in as <b>${esc(fbUser&&(fbUser.email||fbUser.displayName)||"you")}</b></span><button class="sm" data-act="gout">Sign out</button></div>
+<button class="go" data-act="golearn" style="margin-top:18px">Back to lessons</button></main>`;
 }
 function whoView(){
+  if(mode==="cloud")return accountView();
   const list=profiles.slice().sort((a,b)=>(a.created||0)-(b.created||0)).map(p=>{
     const d=p.p||{},n=Object.keys(d.done||{}).length,id=esc(p.id);
     if(editId===p.id)return `<div class="pcard edit"><label for="rn-${id}">Name</label><div class="row"><input id="rn-${id}" class="txt" maxlength="30" value="${esc(p.name)}"></div>
@@ -1623,11 +1652,14 @@ app.addEventListener("click",e=>{
     else if(act==="local"){goLocal()}
     else if(act==="gin")signIn();
     else if(act==="gout")signOut();
-    else if(act==="gcopy")copyDevice();
+    else if(act==="gmerge")mergeDevice(pid);
+    else if(act==="gdrop")dropDevice(pid);
+    else if(act==="golearn"){nameMsg="";view={name:"learn"};render();window.scrollTo(0,0)}
+    else if(act==="myname"){const i=document.getElementById("myname"),n=i?i.value.trim():"";if(n&&who){nameMsg="Saved.";renameProfile(who.id,n)}}
     else if(act==="import"){const o=oldData();if(o){LS.set("mlLearn.imported",true);const i=document.getElementById("pname");createProfile((i&&i.value.trim())||"Me",o)}}
     return}
   switch(b.id){
-    case "switch":clearTimeout(pt);flush();who=null;S=blank();view={name:"who"};render();window.scrollTo(0,0);break;
+    case "switch":nameMsg="";clearTimeout(pt);flush();if(mode!=="cloud"){who=null;S=blank()}view={name:"who"};render();window.scrollTo(0,0);break;
     case "quit":case "quit2":view={name:v.lesson>=0?"learn":"rev"};persist();render();window.scrollTo(0,0);break;
     case "say":{const it=v.phase==="learn"?L[v.lesson].items[v.card]:v.quiz[v.q].it;speak(it.ml);break}
     case "prev":v.card--;render();break;
