@@ -132,6 +132,22 @@ h2.sec{font-size:22px;margin:22px 0 4px;color:var(--leaf)}
 .ritem{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:10px 14px}
 .ritem .ml{font-size:24px;font-weight:700}
 .ritem span{color:var(--mute);font-size:15px;text-align:end}
+/* spaced repetition: today's review, boxes, word building */
+.due{margin-top:16px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.due b{display:block;font-size:18px}.due span{color:var(--mute);font-size:15px}
+.due .go{margin-top:12px}.due.ok b{color:var(--ok)}
+.boxes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px;align-items:end;text-align:center}
+.boxes div{font-size:13px;color:var(--mute)}.boxes i{display:block;background:var(--leaf);border-radius:6px 6px 0 0;min-height:3px;margin-bottom:4px}
+.boxes b{display:block;font-size:18px;color:var(--ink)}
+h2.sec2{font-size:18px;margin:26px 0 0}
+.built{min-height:64px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;margin:8px 0 14px}
+.built:empty::before{content:"Tap the pieces in order";color:var(--mute);font-size:15px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{font-family:var(--ml);font-size:26px;font-weight:700;min-height:52px;min-width:52px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.tile:disabled{opacity:.25}
+.built .tile{background:none;border-color:var(--leaf)}
+nav.tabs button{position:relative}
+nav.tabs .cnt{position:absolute;top:6px;left:calc(50% + 8px);background:var(--gold);color:#2b1c00;font:700 12px/18px sans-serif;font-style:normal;min-width:18px;padding:0 5px;border-radius:9px}
 .reset{margin-top:28px;color:var(--mute);text-decoration:underline;min-height:44px;font-size:15px}
 .confirm{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .confirm button{min-height:44px;padding:0 16px;border-radius:12px;background:var(--card);border:2px solid var(--line);font-weight:600}
@@ -866,6 +882,8 @@ function mergeProgress(a,b){
   o.xp=(o.xp||0)+(b.xp||0);
   for(const [k,v] of Object.entries(b.miss))o.miss[k]=(o.miss[k]||0)+(+v||0);
   for(const [k,v] of Object.entries(b.write))if(!(k in o.write))o.write[k]=v;
+  // review schedule: keep the less advanced box for an item both have
+  if(b.srs){o.srs=o.srs||{};for(const [k,v] of Object.entries(b.srs))if(!o.srs[k]||v.b<o.srs[k].b)o.srs[k]=v}
   if((b.last||"")>(o.last||"")){o.last=b.last;o.streak=b.streak}
   return o;
 }
@@ -881,6 +899,56 @@ const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.getFul
 const streakNow=()=>(S.last===today()||S.last===yesterday())?S.streak:0;
 function touchStreak(){const t=today();if(S.last!==t){S.streak=S.last===yesterday()?S.streak+1:1;S.last=t}}
 function busy(){return view.name==="lesson"||view.name==="wsess"}
+
+/* ---------------- spaced repetition ---------------- */
+// Every learned item sits in a box (1–5) with a due day. A right answer in review moves it up a box and further out;
+// a wrong one sends it back to box 1, due tomorrow. S.srs = {key:{b:box,d:due day}}, S.rday = reviews done today.
+const GAP=[0,1,3,7,16,35],SESSION=20,DAILY=50;
+const dayNum=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const gapFor=b=>b<GAP.length?GAP[b]:Math.min(180,Math.round(35*Math.pow(1.6,b-5)));
+// learners from before spaced repetition: missed items are due now, the rest of their finished lessons over the next few days
+function ensureSrs(){
+  if(S.srs)return;
+  const s={},t=dayNum();let n=0;
+  for(const k of Object.keys(S.miss||{}))if(byKey[k])s[k]={b:1,d:t};
+  for(const l of L)if(S.done[l.id])for(const it of l.items)if(!s[it.key])s[it.key]={b:2,d:t+1+(n++%4)};
+  S.srs=s;
+}
+const doneToday=()=>S.rday&&S.rday.d===dayNum()?S.rday.n:0;
+function dueKeys(){
+  const t=dayNum(),s=S.srs||{};
+  return Object.keys(s).filter(k=>byKey[k]&&s[k].d<=t).sort((a,b)=>s[a].d-s[b].d||s[a].b-s[b].b);
+}
+const dueNow=()=>dueKeys().slice(0,Math.max(0,DAILY-doneToday()));
+function nextDue(){
+  const t=dayNum(),s=S.srs||{};let d=Infinity,n=0;
+  for(const k in s){if(!byKey[k]||s[k].d<=t)continue;if(s[k].d<d){d=s[k].d;n=1}else if(s[k].d===d)n++}
+  return d===Infinity?null:{in:d-t,n};
+}
+function srsLearn(items,missed){
+  const t=dayNum();S.srs=S.srs||{};
+  for(const it of items)if(!S.srs[it.key])S.srs[it.key]={b:1,d:missed.has(it.key)?t:t+1};
+}
+function srsAnswer(k,ok){
+  const t=dayNum(),cur=S.srs[k]||{b:1,d:t},b=ok?cur.b+1:1;
+  S.srs[k]={b,d:t+(ok?gapFor(b):1)};
+  S.rday={d:t,n:doneToday()+1};
+}
+const inDays=n=>n===1?"tomorrow":"in "+n+" days";
+const nItems=n=>n+(n===1?" item":" items");
+// question type by box: recognise (1–2), recall (3–4), produce (5)
+function buildParts(it){
+  if(it.k!=="word")return null;
+  const t=it.ml.trim();
+  if(/\s/.test(t)){const w=t.split(/\s+/);return w.length>=2&&w.length<=6?{parts:w,sep:" "}:null}
+  const a=aksharas(t);return a.length>=2&&a.length<=7?{parts:a,sep:""}:null;
+}
+function typeFor(it,b){
+  const letter=it.k==="letter",short=it.ml.length<14;
+  if(b<=2)return letter?(Math.random()<.7?"ml2tr":"listen"):(short&&Math.random()<.35?"listen":"ml2en");
+  if(b<=4)return letter?"tr2ml":"en2ml";
+  return letter?"listen":buildParts(it)?"build":"en2ml";
+}
 
 /* ---------------- speech ---------------- */
 // Recorded clips (Google Chirp 3 HD voices): CLIPS[i] plays from audio/<f|m>/NNN.mp3. The device's own voice is only a fallback.
@@ -914,20 +982,28 @@ let view={name:"who"};
 function options(item,field,pool){
   // never offer a distractor that shares the same letter, sound or meaning (e.g. ന and ണ are both "na")
   const ok=x=>x.key!==item.key&&x.ml!==item.ml&&x.tr!==item.tr&&x.en!==item.en;
-  const same=shuffle(pool.filter(ok));
+  const same=shuffle(pool.filter(x=>x.k===item.k&&ok(x)));
   const more=shuffle(ALL.filter(x=>x.k===item.k&&ok(x)));
   const out=[item];
   for(const x of same.concat(more)){if(out.length>=4)break;if(!out.some(o=>o[field]===x[field]))out.push(x)}
   return shuffle(out);
 }
-function makeQuiz(items,pool){
+// boxOf, when given, picks each question type from the item's spaced-repetition box
+function makeQuiz(items,pool,boxOf){
   const qs=[];
   for(const it of items){
+    if(boxOf){qs.push({it,type:typeFor(it,boxOf(it.key))});continue}
     const types=it.k==="letter"?["ml2tr","tr2ml"]:["ml2en","en2ml"];
     if(canSpeak()&&it.ml.length<14)types.push("listen");
     qs.push({it,type:types[Math.floor(Math.random()*types.length)]});
   }
   return shuffle(qs).map(q=>{
+    if(q.type==="build"){
+      // the word's pieces (or the phrase's words), plus two decoy syllables for single words
+      const {parts,sep}=buildParts(q.it);let extra=[];
+      if(!sep){const have=new Set(parts);extra=shuffle(ALL.filter(x=>x.k==="word"&&x.key!==q.it.key).flatMap(x=>aksharas(x.ml.replace(/\s+/g,"")))).filter(a=>!have.has(a)&&!/[?.!,]/.test(a)).slice(0,2)}
+      return Object.assign(q,{sep,tiles:shuffle(parts.concat(extra))});
+    }
     const f=q.type==="ml2tr"?"tr":q.type==="ml2en"?"en":"ml";
     return Object.assign(q,{field:f,opts:options(q.it,f,pool)});
   });
@@ -1006,7 +1082,18 @@ function learnView(){
     const st=done?("★".repeat(done)+"☆".repeat(3-done)):open?"Start":"Locked";
     return `<button class="${cls}" data-lesson="${i}" ${open?"":"disabled aria-disabled=true"} id="l-${l.id}"><span class="g">${esc(l.g)}</span><span><b>${esc(l.n)}</b><span class="s">${l.items.length} ${l.k==="letter"?"letters":"words & phrases"}</span></span><span class="st">${st}</span></button>`}).join("")}</div>`).join("");
   const sp=canSpeak()?"":`<div class="banner">No Malayalam voice on this device, so there’s no sound. On Android, add one under Settings › Text-to-speech.</div>`;
-  return hero()+`<main class="wrap">${noteBox()}${sp}${homeCard()}${units}<p class="tip" style="margin:28px 0 8px">${esc(saveLine())}</p></main>`;
+  return hero()+`<main class="wrap">${noteBox()}${sp}${dueCard(true)}${homeCard()}${units}<p class="tip" style="margin:28px 0 8px">${esc(saveLine())}</p></main>`;
+}
+// today's review: how many items are due, or when the next ones are
+const mins=n=>Math.max(1,Math.round(n*10/60));
+function dueCard(home){
+  if(!Object.keys(S.srs||{}).length)return "";
+  const all=dueKeys().length,now=dueNow().length;
+  if(now)return `<div class="due"><b>Today’s review</b><span>${now} due · about ${mins(Math.min(now,SESSION))} min</span>
+<button class="go" id="srs-go">Start review</button>${home?`<p class="tip">Do your reviews before a new lesson: they keep what you’ve learned.</p>`:""}</div>`;
+  const nx=nextDue();
+  const msg=all?`That’s today’s ${DAILY}. ${nItems(all)} wait until tomorrow.`:nx?`Next review ${inDays(nx.in)}: ${nItems(nx.n)}.`:"";
+  return `<div class="due ok"><b>All caught up ✓</b><span>${msg}</span></div>`;
 }
 // "Save to home screen" card on the Learn page, until it is dismissed or the app was opened from the home screen
 function homeHidden(){try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)return true;return localStorage.getItem("ml-home-card")==="hidden"}catch(e){return false}}
@@ -1566,28 +1653,45 @@ function dictResults(){
 }
 
 function revView(){
+  const srs=S.srs||{},learned=Object.keys(srs).filter(k=>byKey[k]);
+  let body;
+  if(learned.length){
+    const c=[0,0,0,0,0];for(const k of learned)c[Math.min(srs[k].b,5)-1]++;
+    const top=Math.max(...c,1),names=["new","learning","familiar","solid","known"];
+    body=`${dueCard(false)}<h2 class="sec2">Your ${learned.length} words and letters</h2>
+<p class="tip">Right answers move an item up a box, and each box waits longer before the next review: 1, 3, 7, 16, then 35+ days. A miss sends it back to box 1.</p>
+<div class="boxes" role="list">${c.map((n,i)=>`<div role="listitem"><i style="height:${Math.round(4+70*n/top)}px"></i><b>${n}</b>Box ${i+1}<br>${names[i]}</div>`).join("")}</div>`;
+  }else body=`<div class="empty"><div class="ml">ശരി!</div><p>Nothing to review yet. Words and letters from the lessons you finish come back here on a schedule.</p></div>`;
   const keys=Object.keys(S.miss).filter(k=>byKey[k]).sort((a,b)=>S.miss[b]-S.miss[a]);
-  const body=keys.length?`<p class="tip">${keys.length} to practise. Each right answer brings the count down.</p>
-<button class="go" id="rev-go">Practise ${Math.min(keys.length,10)} items</button>
-<div class="rlist">${keys.slice(0,40).map(k=>{const x=byKey[k];return `<div class="ritem"><span class="ml">${esc(x.ml)}</span><span>${esc(x.tr)} · ${esc(x.en)}</span></div>`}).join("")}</div>`
-  :`<div class="empty"><div class="ml">ശരി!</div><p>Nothing to review yet. Items you get wrong in lessons collect here.</p></div>`;
+  const trouble=keys.length?`<h2 class="sec2">Trouble spots</h2><p class="tip">The items you’ve missed most. Extra practice here doesn’t change their boxes.</p>
+<button class="go alt" id="rev-go">Practise ${Math.min(keys.length,10)} trouble spot${keys.length===1?"":"s"}</button>
+<div class="rlist">${keys.slice(0,40).map(k=>{const x=byKey[k];return `<div class="ritem"><span class="ml">${esc(x.ml)}</span><span>${esc(x.tr)} · ${esc(x.en)}</span></div>`}).join("")}</div>`:"";
   const done=Object.keys(S.done).length;
   const mix=done?`<button class="go alt" id="mix-go">Mixed practice from finished lessons</button>`:"";
-  return `<main class="wrap"><div class="ahead"><h1>Review</h1><p>${esc(who.name)} · ${done} lessons finished · ${S.xp} XP</p></div>${body}${mix}
+  return `<main class="wrap"><div class="ahead"><h1>Review</h1><p>${esc(who.name)} · ${done} lessons finished · ${S.xp} XP</p></div>${body}${mix}${trouble}
 <button class="reset" id="reset">Reset ${esc(who.name)}’s progress</button><div id="reset-c"></div></main>`;
 }
 
 /* ---------------- lesson runner ---------------- */
 function startLesson(i){
   const l=L[i];
-  view={name:"lesson",lesson:i,phase:l.intro?"intro":"learn",card:0,quiz:makeQuiz(l.items,l.items),q:0,wrong:0,answered:null,total:l.items.length};
+  view={name:"lesson",lesson:i,phase:l.intro?"intro":"learn",card:0,quiz:makeQuiz(l.items,l.items),q:0,wrong:0,answered:null,total:l.items.length,missed:new Set(),built:[]};
   render();
 }
 function startPractice(keys,label){
   const items=keys.map(k=>byKey[k]).filter(Boolean);
   if(!items.length)return;
-  view={name:"lesson",lesson:-1,label,phase:"quiz",quiz:makeQuiz(items,items.length>3?items:ALL),q:0,wrong:0,answered:null,total:items.length};
+  view={name:"lesson",lesson:-1,label,phase:"quiz",quiz:makeQuiz(items,items.length>3?items:ALL),q:0,wrong:0,answered:null,total:items.length,built:[]};
   render();
+}
+// today's spaced-repetition review: at most SESSION items, most overdue first, then shuffled together
+function startReview(){
+  ensureSrs();
+  const items=dueNow().slice(0,SESSION).map(k=>byKey[k]);
+  if(!items.length)return;
+  view={name:"lesson",lesson:-1,label:"review",srs:true,from:view.name==="lesson"?view.from||"learn":view.name==="rev"?"rev":"learn",phase:"quiz",
+    quiz:makeQuiz(items,items.length>3?items:ALL,k=>S.srs[k].b),q:0,wrong:0,answered:null,total:items.length,built:[],up:0,back:0};
+  render();window.scrollTo(0,0);
 }
 function lessonView(){
   const v=view,l=v.lesson>=0?L[v.lesson]:null;
@@ -1613,16 +1717,32 @@ ${canSpeak()?`<button class="say" id="say" aria-label="Hear it">${SPK} Hear it</
     else if(q.type==="tr2ml"){ask=`Which letter is “${esc(it.tr)}”?`;prompt=`<div class="q en">${esc(it.tr)}</div><p class="tip" style="text-align:center">${esc(it.en)}</p>`}
     else if(q.type==="ml2en"){ask="What does this mean?";prompt=`<div class="q ml${isLong(it.ml)?" w":""}">${esc(it.ml)}</div><p class="tip" style="text-align:center">${esc(it.tr)}</p>`}
     else if(q.type==="en2ml"){ask="How do you say this in Malayalam?";prompt=`<div class="q en">${esc(it.en)}</div>`}
+    else if(q.type==="build"){ask=q.sep?"Put the words in order":"Build the word";prompt=`<div class="q en">${esc(it.en)}</div>`}
     else {ask="Listen and choose what you hear";prompt=`<button class="listen" id="say" aria-label="Play the sound again">${SPK}</button>`}
-    const mlOpt=q.field==="ml";
-    const long=q.opts.some(o=>String(o[q.field]).length>16);
-    const opts=q.opts.map((o,j)=>{let c="opt"+(mlOpt?" ml":"");if(a){if(o.key===it.key)c+=" ok";else if(j===a.pick)c+=" bad"}
-      return `<button class="${c}" data-opt="${j}" id="opt-${j}" ${a?"disabled":""}>${esc(o[q.field])}</button>`}).join("");
     let fb="";
     if(a){fb=a.ok?`<div class="fb ok">Correct! <span class="ml">${esc(it.ml)}</span> · ${esc(it.tr)} · ${esc(it.en)}</div>`
       :`<div class="fb bad">The answer is <span class="ml">${esc(it.ml)}</span> · ${esc(it.tr)} · ${esc(it.en)}. You’ll see it again.</div>`;
       fb+=`<button class="go" id="next">Continue</button>`}
+    if(q.type==="build"){
+      const used=new Set(v.built);
+      const built=v.built.map((t,p)=>`<button class="tile" data-built="${p}" ${a?"disabled":""} aria-label="Remove ${esc(q.tiles[t])}">${esc(q.tiles[t])}</button>`).join("");
+      const tiles=q.tiles.map((t,j)=>`<button class="tile" data-tile="${j}" ${a||used.has(j)?"disabled":""}>${esc(t)}</button>`).join("");
+      s=`<p class="kicker">${ask}</p>${prompt}<div class="built" aria-live="polite">${built}</div><div class="tiles">${tiles}</div>${a?fb:`<button class="go" id="check" ${v.built.length?"":"disabled"}>Check</button>`}`;
+      return `<main class="wrap">${top}<div class="stage">${s}</div></main>`;
+    }
+    const mlOpt=q.field==="ml";
+    const long=q.opts.some(o=>String(o[q.field]).length>16);
+    const opts=q.opts.map((o,j)=>{let c="opt"+(mlOpt?" ml":"");if(a){if(o.key===it.key)c+=" ok";else if(j===a.pick)c+=" bad"}
+      return `<button class="${c}" data-opt="${j}" id="opt-${j}" ${a?"disabled":""}>${esc(o[q.field])}</button>`}).join("");
     s=`<p class="kicker">${ask}</p>${prompt}<div class="opts${long||mlOpt&&q.opts.some(o=>o.ml.length>10)?" one":""}">${opts}</div>${fb}`;
+  }else if(v.srs){
+    const left=dueNow().length,nx=nextDue();
+    const after=left?`${nItems(left)} still due today.`:nx?`All caught up. Next review ${inDays(nx.in)}: ${nItems(nx.n)}.`:"All caught up.";
+    s=`<div class="done-c"><div class="ml big2">${v.back?"നന്നായി!":"അടിപൊളി!"}</div>
+<h2>Review complete</h2><p class="tip">${after}</p>
+<div class="nums"><div><b>${v.total}</b>reviewed</div><div><b>${v.up}</b>moved up</div><div><b>${v.back}</b>back to box 1</div><div><b>+${v.gain}</b>XP</div></div>
+${left?`<button class="go" id="srs-go">Review ${Math.min(left,SESSION)} more</button>`:""}
+<button class="go alt" id="quit2">Back to ${v.from==="rev"?"review":"lessons"}</button></div>`;
   }else{
     const first=v.firstTry;
     const stars=first>=v.total?3:first>=v.total*.7?2:1;
@@ -1636,13 +1756,21 @@ ${l&&L[v.lesson+1]?`<button class="go" id="nextlesson">Next lesson: ${esc(L[v.le
 }
 function answer(j){
   const v=view,q=v.quiz[v.q];if(v.answered)return;
-  const ok=q.opts[j].key===q.it.key;
+  settle(q.opts[j].key===q.it.key,j);
+}
+function checkBuild(){
+  const v=view,q=v.quiz[v.q];if(v.answered||!v.built.length)return;
+  settle(v.built.map(i=>q.tiles[i]).join(q.sep)===q.it.ml.trim(),-1);
+}
+function settle(ok,j){
+  const v=view,q=v.quiz[v.q];
   v.answered={pick:j,ok};
   const k=q.it.key;
-  if(!q.retry)v.firstTry=(v.firstTry||0)+(ok?1:0);
+  if(!q.retry){v.firstTry=(v.firstTry||0)+(ok?1:0);
+    if(v.srs){srsAnswer(k,ok);if(ok)v.up++;else v.back++}}
   if(ok){if(S.miss[k]){S.miss[k]--;if(S.miss[k]<=0)delete S.miss[k]}}
-  else{S.miss[k]=(S.miss[k]||0)+1;v.wrong++;
-    const again={it:q.it,type:q.type,field:q.field,opts:shuffle(q.opts),retry:true};v.quiz.push(again)}
+  else{S.miss[k]=(S.miss[k]||0)+1;v.wrong++;if(v.missed)v.missed.add(k);
+    const again=Object.assign({},q,{opts:q.opts&&shuffle(q.opts),tiles:q.tiles&&shuffle(q.tiles),retry:true});v.quiz.push(again)}
   persist();render();
   if(ok&&q.type!=="listen")speak(q.it.ml);
 }
@@ -1651,7 +1779,7 @@ function finish(){
   const stars=first>=v.total?3:first>=v.total*.7?2:1;
   v.gain=v.total*2+(stars===3?5:0);
   S.xp+=v.gain;
-  if(v.lesson>=0)S.done[L[v.lesson].id]=Math.max(S.done[L[v.lesson].id]||0,stars);
+  if(v.lesson>=0){S.done[L[v.lesson].id]=Math.max(S.done[L[v.lesson].id]||0,stars);srsLearn(L[v.lesson].items,v.missed||new Set())}
   touchStreak();
   persist();v.phase="done";render();
 }
@@ -1660,6 +1788,8 @@ function finish(){
 function render(){
   const tabs=document.getElementById("tabs");
   if(!who&&!busy())view={name:"who"};
+  if(who){ensureSrs();const n=dueNow().length,r=document.getElementById("t-rev");
+    r.innerHTML=`<span class="ml">↻</span>Review${n?`<i class="cnt" aria-label="${n} due">${n}</i>`:""}`}
   if(view.name==="who"){
     // keep anything being typed when a live update redraws the list
     const keep=[...app.querySelectorAll("input.txt")].map(i=>[i.id,i.value,document.activeElement===i]);
@@ -1686,6 +1816,8 @@ app.addEventListener("click",e=>{
     const it=ALL.find(x=>x.ml===b.dataset.say&&x.k==="letter");document.getElementById("d-hint").textContent=[famOf(b.dataset.say),it?it.en:""].filter(Boolean).join(" · ");
     speak(b.dataset.say);return}
   if(b.dataset.opt!==undefined){answer(+b.dataset.opt);return}
+  if(b.dataset.tile!==undefined&&v.name==="lesson"&&!v.answered){v.built.push(+b.dataset.tile);render();return}
+  if(b.dataset.built!==undefined&&v.name==="lesson"&&!v.answered){v.built.splice(+b.dataset.built,1);render();return}
   if(b.dataset.wg){startWrite(b.dataset.wg,+b.dataset.lv);return}
   if(b.dataset.speak){speak(b.dataset.speak);return}
   if(b.dataset.dw!==undefined||b.dataset.dclose||b.dataset.dcat){
@@ -1737,13 +1869,15 @@ app.addEventListener("click",e=>{
     return}
   switch(b.id){
     case "switch":nameMsg="";clearTimeout(pt);flush();if(mode!=="cloud"){who=null;S=blank()}view={name:"who"};render();window.scrollTo(0,0);break;
-    case "quit":case "quit2":view={name:v.lesson>=0?"learn":"rev"};persist();render();window.scrollTo(0,0);break;
+    case "srs-go":startReview();break;
+    case "check":checkBuild();break;
+    case "quit":case "quit2":view={name:v.lesson>=0?"learn":v.from||"rev"};persist();render();window.scrollTo(0,0);break;
     case "say":{const it=v.phase==="learn"?L[v.lesson].items[v.card]:v.quiz[v.q].it;speak(it.ml);break}
     case "prev":v.card--;render();break;
     case "next":
       if(v.phase==="intro"){v.phase="learn";v.card=0}
       else if(v.phase==="learn"){if(v.card+1<L[v.lesson].items.length)v.card++;else v.phase="quiz"}
-      else if(v.phase==="quiz"){v.answered=null;v.q++;if(v.q>=v.quiz.length){finish();return}}
+      else if(v.phase==="quiz"){v.answered=null;v.built=[];v.q++;if(v.q>=v.quiz.length){finish();return}}
       render();if(v.phase==="learn")speak(L[v.lesson].items[v.card].ml);window.scrollTo(0,0);break;
     case "nextlesson":startLesson(v.lesson+1);window.scrollTo(0,0);break;
     case "rev-go":{const keys=Object.keys(S.miss).filter(k=>byKey[k]).sort((a,c)=>S.miss[c]-S.miss[a]).slice(0,10);startPractice(keys,"review");break}
