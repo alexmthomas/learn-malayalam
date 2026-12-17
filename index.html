@@ -38,9 +38,7 @@ h1,h2,h3{font-family:"Google Sans","Noto Sans Malayalam",sans-serif;line-height:
 .hero{min-height:clamp(270px,42vw,330px)}
 .hero svg{position:absolute;inset:0;width:100%;height:100%}
 /* hero scene: the houseboat drifts left to right, the sun's reflection shimmers, the palms sway */
-.hero .hb{transform:translateX(420px);animation:hb 70s linear infinite}
-@keyframes hb{from{transform:translateX(-200px)}to{transform:translateX(820px)}}
-@media(max-width:700px){@keyframes hb{from{transform:translateX(340px)}to{transform:translateX(820px)}}.hero .hb{animation-duration:36s}}
+.hero .hb{transform:translateX(420px)} /* where it rests when motion is off; sailBoat() moves it */
 .hero .bob{animation:bob 3.2s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(1.6px)}}
 .hero .glint rect{transform-box:fill-box;transform-origin:center;animation:glint 2.6s ease-in-out infinite alternate}
 .hero .glint rect:nth-child(2n){animation-duration:3.4s;animation-delay:-1.2s}.hero .glint rect:nth-child(3n){animation-duration:2.1s;animation-delay:-.7s}
@@ -275,13 +273,15 @@ nav.tabs .cnt{position:absolute;top:6px;left:calc(50% + 8px);background:var(--go
 .ulock .ut{font:700 19px/1.2 "Google Sans","Noto Sans Malayalam",sans-serif;color:var(--mute)}.ulock .un{font-size:14px;color:var(--mute);white-space:nowrap}
 .ulock .un::after{content:" ›";font-size:18px}.ulock[open] .un::after{content:" ⌄"}
 .sctl.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sctl.two .sm{justify-content:center;padding-inline:8px}
-.steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:520px){.steps.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}.steps.four::before{left:12.5%;right:12.5%}
 .more{margin-top:8px}.more summary{cursor:pointer;color:var(--leaf);font-weight:700;min-height:44px;display:flex;align-items:center}.more .how{margin-top:0}
 .chips.jumps{margin-top:4px}h2.sec{scroll-margin-top:12px}
-.steps{list-style:none;counter-reset:st;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 0;padding:0}
-.steps li{counter-increment:st;display:grid;align-content:start;justify-items:center;text-align:center;gap:1px;padding:10px 4px;background:var(--card);border-radius:14px}
-.steps li::before{content:counter(st);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--leaf);color:#fff;font:700 13px/1 "Google Sans",sans-serif;margin-bottom:4px}
-.steps b{font-size:15px;line-height:1.2;color:var(--ink)}.steps small{font-size:13px;color:var(--mute);line-height:1.25}
+/* a numbered path, not boxes: nothing here is tappable, so nothing looks like a button */
+.steps{list-style:none;counter-reset:st;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4px;margin:14px 0 0;padding:0;position:relative}
+.steps::before{content:"";position:absolute;top:11px;left:16.67%;right:16.67%;border-top:2px dotted var(--line)}
+.steps li{counter-increment:st;display:grid;align-content:start;justify-items:center;text-align:center;gap:1px;position:relative}
+.steps li::before{content:counter(st);display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--leaf);color:var(--leaf);font:700 12px/1 "Google Sans",sans-serif;margin-bottom:4px}
+.steps b{font-size:14px;line-height:1.2;color:var(--ink)}.steps small{font-size:12.5px;color:var(--mute);line-height:1.25}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}
 .how div{background:var(--card);border-radius:16px;padding:12px 14px}
 .how b{display:block;color:var(--leaf);font:700 19px/1.2 "Google Sans","Noto Sans Malayalam",sans-serif}
@@ -1459,7 +1459,7 @@ function hero(onWho){
 <path d="M0 196 C120 180 220 188 330 182 S560 176 800 188 V280 H0Z" fill="#14543f"/>
 <rect y="206" width="800" height="74" fill="url(#wat)"/>
 <g fill="#e3a72b" opacity=".55" class="glint"><rect x="600" y="218" width="80" height="3" rx="1.5"/><rect x="615" y="230" width="50" height="3" rx="1.5"/><rect x="628" y="242" width="24" height="3" rx="1.5"/><rect x="586" y="224" width="18" height="2" rx="1"/><rect x="668" y="236" width="20" height="2" rx="1"/><rect x="636" y="252" width="10" height="2" rx="1"/></g>
-<g class="hb" style="animation-delay:-${(Date.now()/1000%70).toFixed(1)}s"><g transform="translate(0 194)"><g class="bob">
+<g class="hb"><g transform="translate(0 194)"><g class="bob">
 <path d="M-6 30 C30 36 150 36 186 30" stroke="#06281f" stroke-width="8" opacity=".35" fill="none"/>
 <path d="M30 4 C32 -24 148 -24 150 4Z" fill="#c98a2b"/><path d="M68 -16 C70 -33 110 -33 112 -16Z" fill="#b0731f"/>
 <g stroke="#8a5718" stroke-width="1.6" fill="none"><path d="M30 4 C32 -24 148 -24 150 4"/><path d="M68 -16 C70 -33 110 -33 112 -16"/><path d="M50 4 V-14M70 4 V-19M90 4 V-20M110 4 V-19M130 4 V-14"/></g>
@@ -1568,7 +1568,7 @@ function abcView(){
     ["Consonants form a grid","25 consonants sit in five rows, ordered from the throat to the lips. Each row runs plain, breathy, voiced, voiced breathy, nasal."],
     ["Then come the extras","Glide sounds, hissing sounds, three special Malayalam sounds, vowel-less chillu letters, and joined letters for clusters such as മ്മ."]];
   return `<main class="wrap"><div class="ahead"><h1>How the script works</h1><p>Tap a letter${canSpeak()?" to hear it":" for details"}.</p></div>
-<ol class="steps four">${[["Syllables","ക is ka, not k"],["Vowel pairs","short and long"],["Consonants","a 5 × 5 grid"],["Extras","chillu, joins"]].map(([t,d])=>`<li><b>${t}</b><small>${d}</small></li>`).join("")}</ol>
+<ol class="steps four">${[["Syllables","ക is ka"],["Vowels","short, long"],["Consonants","a 5 × 5 grid"],["Extras","chillu, joins"]].map(([t,d])=>`<li><b>${t}</b><small>${d}</small></li>`).join("")}</ol>
 <details class="more"><summary>More about how it works</summary><div class="how">${how.map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join("")}</div></details>
 <div class="chips jumps" role="navigation" aria-label="Jump to a section">${[["Vowels","Vowels ·"],["Consonants","Consonants"],["Vowel signs","Vowel signs"],["Chillu","Chillu"],["Joined","Joined"],["Numbers","Malayalam numerals"]].map(([t,h])=>`<button class="chip2" data-jump="${h}">${t}</button>`).join("")}</div>
 <div class="detail" id="detail"><div><div><span class="ml" id="d-ml">അ</span><p><b id="d-tr">a</b><br><span id="d-hint">Vowel · short (long form ആ)</span></p></div><p class="dtip" id="d-tip">${esc(HINT["അ"])}</p></div></div>
@@ -2363,8 +2363,22 @@ function syncBack(){try{if(canGoUp()&&!(history.state&&history.state.up))history
 window.addEventListener("popstate",()=>{
   if(!canGoUp()){history.back();return} // nothing to go up to: carry on leaving the app
   const b=upBtn();if(b)b.click();else{view={name:"learn"};render();window.scrollTo(0,0)}});
+// The houseboat sails from just out of view on the left to just out of view on the right of the part of the
+// scene that is showing (the scene is cropped from the left on narrow screens), at the same speed on any
+// screen, then starts again out of sight. Its position comes from the clock, so redrawing the page doesn't
+// make it jump back.
+const BOAT={from:-10,to:190,speed:14}; // the boat's left and right edges in scene units; units per second
+function sailBoat(){
+  const g=app.querySelector(".hero .hb"),svg=g&&g.ownerSVGElement;if(!svg)return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const w=svg.clientWidth,h=svg.clientHeight;if(!w||!h)return;
+  const shown=w/Math.max(w/800,h/280),x0=800-shown; // the scene's visible part runs from x0 to 800
+  const a=x0-BOAT.to-4,b=800-BOAT.from+4,dur=(b-a)/BOAT.speed*1000;
+  for(const x of g.getAnimations())x.cancel();
+  g.animate([{transform:`translateX(${a}px)`},{transform:`translateX(${b}px)`}],{duration:dur,iterations:Infinity,delay:-(Date.now()%dur)});
+}
 function render(){
-  queueMicrotask(syncBack);
+  queueMicrotask(syncBack);queueMicrotask(sailBoat);
   const tabs=document.getElementById("tabs");
   if(who&&TABS.includes(view.name))LS.set(TABK,view.name==="speak"?{name:"speak",topic:view.topic||null,sid:view.sid||null}:{name:view.name});
   if(!who&&!busy())view={name:"who"};
@@ -2514,7 +2528,7 @@ app.addEventListener("submit",e=>{
   if(profiles.some(p=>(p.name||"").toLowerCase()===n.toLowerCase())){if(msg)msg.textContent="There is already a learner with that name.";return}
   createProfile(n);
 });
-let rz=0;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{fitText();const cv=document.getElementById("pad");if(view.name==="wsess"&&ws&&ws.phase==="draw"&&cv&&Math.abs(cv.getBoundingClientRect().width-ws.W)>2){ws.result=null;render()}},200)});
+let rz=0;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{fitText();sailBoat();const cv=document.getElementById("pad");if(view.name==="wsess"&&ws&&ws.phase==="draw"&&cv&&Math.abs(cv.getBoundingClientRect().width-ws.W)>2){ws.result=null;render()}},200)});
 render();
 connect();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
