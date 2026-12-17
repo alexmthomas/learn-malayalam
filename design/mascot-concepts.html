@@ -16,7 +16,7 @@ h1{margin:0 0 4px;font-size:30px;color:var(--leaf)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:10px}
 .card h2{margin:0;font-size:19px}.card p{margin:0;color:var(--mute);font-size:14px}
-.stage{position:relative;background:linear-gradient(#e9f2ec,#dfeae3);border-radius:16px;display:grid;place-items:center;aspect-ratio:1/1;overflow:hidden}
+.stage{position:relative;background:radial-gradient(circle at 50% 40%,#2f7d5c 0,#14543f 55%,#0b4a3b 100%);border-radius:16px;display:grid;place-items:center;aspect-ratio:1/1;overflow:hidden}
 .stage svg{width:82%;height:auto;overflow:visible}
 .say{position:absolute;top:10px;right:10px;background:#fff;border-radius:14px 14px 4px 14px;padding:6px 10px;font:700 15px "Noto Sans Malayalam",sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.12);opacity:0;transform:translateY(6px);transition:.25s}
 .stage.talk .say,.stage.happy .say,.stage.sad .say{opacity:1;transform:none}
@@ -65,8 +65,8 @@ h1{margin:0 0 4px;font-size:30px;color:var(--leaf)}
 </head>
 <body>
 <main>
-<h1>Elephant mascot: four styles (Asian elephant)</h1>
-<p class="lead">All four are drawn as Asian elephants: a head that rises into two domes, small rounded ears set low on the sides with the top rim folded forward, a trunk tip with a single “finger,” and the pink freckles many Asian elephants have on their ears, face and trunk. Only the festival elephant is a tusker; many Asian elephants have no tusks. Each one blinks, flaps its ears and swings its trunk while idle. Use the buttons to see the moods the app would use: cheering a right answer, comforting a wrong one, and talking in the Speak tab. All four share one rig, so any of them can play any mood.</p>
+<h1>Elephant mascot: four styles, on the app’s green</h1>
+<p class="lead">All four are drawn as Asian elephants: a head with two gentle domes on top, small rounded ears set low on the sides with the top rim folded forward, a trunk tip with a single “finger,” and the pink freckles many Asian elephants have on their ears, face and trunk. Only the festival elephant is a tusker; many Asian elephants have no tusks. Each one blinks, flaps its ears and swings its trunk while idle. Use the buttons to see the moods the app would use: cheering a right answer, comforting a wrong one, and talking in the Speak tab. All four share one rig, so any of them can play any mood.</p>
 <div class="grid" id="grid"></div>
 <div class="note">
 <h3>How it could guide you in the app</h3>
@@ -88,8 +88,8 @@ const looks=[
    <path d="M100 50 L107 58 L106 86 L100 97 L94 86 L93 58 Z" fill="#f2c45a" stroke="#a8650c" stroke-width="1.5"/>
    ${[[100,60],[100,70],[100,80],[100,89]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.2" fill="#fff4d6" stroke="#a8650c" stroke-width="1"/>`).join("")}
    <circle cx="100" cy="112" r="4" fill="#e3a72b" stroke="#a8650c" stroke-width="1.5"/></g>`},
- {id:"leaf",name:"3 · App-green, geometric",d:"Flat shapes in the app’s own green and gold. Matches the current look most closely.",
-  skin:"#2f7d5c",shade:"#14543f",ear:"#3f9670",inner:"#4fa77f",freck:"#e3a72b",cheek:"#5fb08a",line:"#0b2e23",extra:""},
+ {id:"leaf",name:"3 · App gold",d:"In the app’s gold, so it stands out on the green screens like the app’s other gold accents. (A green elephant would disappear into the green.)",
+  skin:"#e7bf5f",shade:"#b5822a",ear:"#dcae4c",inner:"#f0d48e",freck:"#fff1c9",cheek:"#f09a6e",line:"#3a2706",extra:""},
  {id:"slate",name:"4 · Baby with a slate",d:"A little elephant holding a writing slate with the first letter, അ. Says “learning” at a glance.",
   skin:"#b7aca3",shade:"#9e938b",ear:"#c2b8b0",inner:"#d3cac3",freck:"#f0b7a8",cheek:"#f2a7a0",line:"#4a3f38",
   extra:"",slate:true},
@@ -113,9 +113,9 @@ function elephant(L){
    <path d="M144 68 C158 63 172 69 176 80" fill="none" stroke="${L.shade}" stroke-width="4" stroke-linecap="round"/>
    <g class="frk"><circle cx="170" cy="112" r="2" fill="${L.freck}"/><circle cx="164" cy="120" r="1.6" fill="${L.freck}"/><circle cx="173" cy="103" r="1.4" fill="${L.freck}"/><circle cx="159" cy="124" r="1.3" fill="${L.freck}"/></g></g>
   <!-- the head rises into two domes with a dip between them -->
-  <path d="M50 100 C47 72 58 46 77 39 C88 35 95 40 100 47 C105 40 112 35 123 39 C142 46 153 72 150 100 C148 128 127 142 100 142 C73 142 52 128 50 100 Z" fill="${L.skin}"/>
-  <path d="M89 44 Q100 56 111 44" fill="none" stroke="${L.shade}" stroke-width="3" opacity=".4" stroke-linecap="round"/>
-  <path d="M66 52 Q72 44 80 42 M134 52 Q128 44 120 42" fill="none" stroke="#fff" stroke-width="3" opacity=".25" stroke-linecap="round"/>
+  <path d="M50 100 C47 72 58 46 78 40 C89 37 95 39 100 42.5 C105 39 111 37 122 40 C142 46 153 72 150 100 C148 128 127 142 100 142 C73 142 52 128 50 100 Z" fill="${L.skin}"/>
+  <path d="M93 42 Q100 47 107 42" fill="none" stroke="${L.shade}" stroke-width="2.5" opacity=".25" stroke-linecap="round"/>
+  <path d="M66 53 Q72 46 80 43.5 M134 53 Q128 46 120 43.5" fill="none" stroke="#fff" stroke-width="3" opacity=".25" stroke-linecap="round"/>
   ${L.extra}
   <circle cx="62" cy="106" r="7" fill="${L.cheek}" opacity=".7"/><circle cx="138" cy="106" r="7" fill="${L.cheek}" opacity=".7"/>
   ${eye(80)}${eye(120)}
