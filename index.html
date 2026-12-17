@@ -874,7 +874,7 @@ function goLocal(msg){
   const loc=LS.get(LOCALP)||[];
   for(const p of profiles){const i=loc.findIndex(x=>x.id===p.id);if(i>=0)loc[i]=clone(p);else loc.push(clone(p))}
   profiles=loc;
-  if(who){const p=profiles.find(x=>x.id===who.id);if(p)p.p=clone(S);else profiles.push({id:who.id,name:who.name,created:who.created,p:clone(S)})}
+  if(who&&!who.guest){const p=profiles.find(x=>x.id===who.id);if(p)p.p=clone(S);else profiles.push({id:who.id,name:who.name,created:who.created,p:clone(S)})}
   saveLocalAll();
   if(!who){const last=LS.get(LAST);if(last&&profiles.some(x=>x.id===last)&&!autoPicked){autoPicked=true;pick(last);return}}
   if(!busy())render();
@@ -885,13 +885,13 @@ function writeFailed(c){
 }
 async function cloudWrite(fn){try{await fn();return true}catch(e){writeFailed(e&&e.code);return false}}
 function persist(){
-  if(!who)return;
+  if(!who||who.guest)return;
   const p=profiles.find(x=>x.id===who.id);if(p)p.p=clone(S);
   if(mode!=="cloud"){saveLocalAll();return}
   dirty=true;clearTimeout(pt);pt=setTimeout(flush,700);
 }
 async function flush(){
-  if(saving||!dirty||mode!=="cloud"||!who)return;
+  if(saving||!dirty||mode!=="cloud"||!who||who.guest)return;
   saving=true;dirty=false;
   const body={name:who.name,created:who.created||Date.now(),p:clone(S)};
   try{await store.db.collection(colPath()).doc(who.id).set(body)}
@@ -899,6 +899,11 @@ async function flush(){
     if(c==="unavailable"){dirty=true;setTimeout(flush,1200+Math.random()*1500);return}
     writeFailed(c);return}
   saving=false;if(dirty)flush();
+}
+// guest: use the app without signing in or adding a learner; progress lives in memory only and is lost on reload
+function guest(){
+  who={id:"guest",name:"Guest",created:Date.now(),guest:true};S=blank();
+  editId=delId=null;view={name:"learn"};render();window.scrollTo(0,0);
 }
 function pick(id){
   const p=profiles.find(x=>x.id===id);if(!p)return;
@@ -956,6 +961,7 @@ function follow(uid){
     else if(snap.empty&&mode==="connecting")return; // an empty cached copy proves nothing
     mode="cloud";
     profiles=snap.docs.filter(d=>d.exists).map(d=>Object.assign({id:d.id},clone(d.data())));
+    if(who&&who.guest)who=null;
     if(who){
       const p=profiles.find(x=>x.id===who.id);
       if(!p&&!m.fromCache&&!m.hasPendingWrites)who=null;
@@ -1132,7 +1138,7 @@ function makeQuiz(items,pool,boxOf){
 function hero(onWho){
   const done=Object.keys(S.done).length;
   const inner=onWho?(mode==="cloud"?"":`<div class="stats"><span>${profiles.length} learner${profiles.length===1?"":"s"}</span></div>`)
-    :`<div class="stats"><button class="chip" id="switch" aria-label="${mode==="cloud"?"Your account":"Switch learner"}">${esc(who.name)} · ${mode==="cloud"?"account":"switch"}</button><span>${done}/${L.length} lessons</span><span>${S.xp} XP</span><span>${streakNow()} day streak</span></div>`;
+    :`<div class="stats"><button class="chip" id="switch" aria-label="${who.guest?"Sign in or choose a learner":mode==="cloud"?"Your account":"Switch learner"}">${esc(who.name)} · ${who.guest?"sign in":mode==="cloud"?"account":"switch"}</button><span>${done}/${L.length} lessons</span><span>${S.xp} XP</span><span>${streakNow()} day streak</span></div>`;
   return `<header class="hero">
 <svg viewBox="0 0 800 280" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Kerala backwaters at sunset with coconut palms and a houseboat">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b4a3b"/><stop offset="1" stop-color="#2f7d5c"/></linearGradient>
@@ -1155,7 +1161,7 @@ function hero(onWho){
 ${inner}</div>
 </header>`;
 }
-const saveLine=()=>mode==="cloud"?"Saved to your Google account."
+const saveLine=()=>who&&who.guest&&view.name!=="who"?"Guest: progress isn't being saved.":mode==="cloud"?"Saved to your Google account."
   :mode==="connecting"?"Connecting to your saved progress…":"Saved on this device only.";
 const noteBox=()=>note?`<div class="banner">${esc(note)}</div>`:"";
 function acct(){
@@ -1188,6 +1194,7 @@ function whoView(){
 ${conn?`<div class="empty"><p>Loading learners…</p>${slow?`<p class="tip">Still loading.</p><button class="go alt" data-act="local">Continue on this device only</button>`:""}</div>`:`
 <div class="ls">${list||`<p class="tip">No learners yet.</p>`}</div>
 <form id="addf" class="pcard edit" style="margin-top:14px"><label for="pname">Add a learner</label><div class="row"><input id="pname" class="txt" maxlength="30" autocomplete="off" placeholder="Name"><button class="sm add" type="submit">Add</button></div><p class="tip" id="addmsg"></p></form>
+<div class="banner" style="margin-top:14px"><b>Just trying it out?</b><p style="margin:4px 0 10px">You can use the app without signing in or adding a learner, but your progress won't be saved. It will be lost when you close or reload the page.</p><button class="sm" data-act="guest">Continue without saving</button></div>
 ${old?`<button class="go alt" data-act="import">Bring in progress from before (${old.xp} XP, ${Object.keys(old.done).length} lessons)</button>`:""}`}
 ${voicePick()}
 </main>`;
@@ -1201,7 +1208,8 @@ function learnView(){
     const st=done?("★".repeat(done)+"☆".repeat(3-done)):open?"Start":"Locked";
     return `<button class="${cls}" data-lesson="${i}" ${open?"":"disabled aria-disabled=true"} id="l-${l.id}"><span class="g">${esc(l.g)}</span><span><b>${esc(l.n)}</b><span class="s">${l.items.length} ${l.k==="letter"?"letters":"words & phrases"}</span></span><span class="st">${st}</span></button>`}).join("")}</div>`).join("");
   const sp=canSpeak()?"":`<div class="banner">No Malayalam voice on this device, so there’s no sound. On Android, add one under Settings › Text-to-speech.</div>`;
-  return hero()+`<main class="wrap">${noteBox()}${sp}${dueCard(true)}${homeCard()}${units}<p class="tip" style="margin:28px 0 8px">${esc(saveLine())}</p></main>`;
+  const gb=who.guest?`<div class="banner"><b>You're using the app as a guest</b><p style="margin:4px 0 10px">Your progress isn't being saved. It will be lost when you close or reload this page.</p><button class="sm" data-act="leaveguest">Sign in or add a learner</button></div>`:"";
+  return hero()+`<main class="wrap">${noteBox()}${gb}${sp}${dueCard(true)}${homeCard()}${units}<p class="tip" style="margin:28px 0 8px">${esc(saveLine())}</p></main>`;
 }
 // today's review: how many items are due, or when the next ones are
 const mins=n=>Math.max(1,Math.round(n*10/60));
@@ -2081,6 +2089,8 @@ app.addEventListener("click",e=>{
     else if(act==="del-y")deleteProfile(pid);
     else if(act==="ren"){const i=document.getElementById("rn-"+pid),n=i?i.value.trim():"";if(n)renameProfile(pid,n)}
     else if(act==="local"){goLocal()}
+    else if(act==="guest")guest();
+    else if(act==="leaveguest"){who=null;S=blank();view={name:"who"};render();window.scrollTo(0,0)}
     else if(act==="gin")signIn();
     else if(act==="gout")signOut();
     else if(act==="gmerge")mergeDevice(pid);
@@ -2090,7 +2100,7 @@ app.addEventListener("click",e=>{
     else if(act==="import"){const o=oldData();if(o){LS.set("mlLearn.imported",true);const i=document.getElementById("pname");createProfile((i&&i.value.trim())||"Me",o)}}
     return}
   switch(b.id){
-    case "switch":nameMsg="";clearTimeout(pt);flush();if(mode!=="cloud"){who=null;S=blank()}view={name:"who"};render();window.scrollTo(0,0);break;
+    case "switch":nameMsg="";clearTimeout(pt);flush();if(mode!=="cloud"||who&&who.guest){who=null;S=blank()}view={name:"who"};render();window.scrollTo(0,0);break;
     case "srs-go":startReview();break;
     case "check":checkBuild();break;
     case "quit":case "quit2":view={name:v.lesson>=0?"learn":v.from||"rev"};persist();render();window.scrollTo(0,0);break;
