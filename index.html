@@ -234,6 +234,7 @@ nav.tabs .cnt{position:absolute;top:6px;left:calc(50% + 8px);background:var(--go
 .parts .ph .ml{font-size:24px;font-weight:700}
 .parts ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:4px}
 .parts ul li{display:flex;gap:8px;align-items:baseline;font-size:15px}
+.akmore{margin-top:10px}.akmore summary{cursor:pointer;color:var(--leaf);font-weight:600;min-height:44px;display:flex;align-items:center}
 .pg{font-size:20px;min-width:34px;color:var(--leaf);font-weight:700}
 /* learners */
 .pcard{display:flex;gap:8px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px}
@@ -862,6 +863,16 @@ const LV=[{n:"Trace",d:"Trace over the faint letter.",pass:80},
 const blank=()=>({done:{},xp:0,streak:0,last:"",miss:{},write:{}});
 const clone=o=>JSON.parse(JSON.stringify(o));
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const TABK="mlLearn.tab",TABS=["learn","speak","write","dict","abc","rev"];
+// the tab (and, on Speak, the topic and sentence) that was open, so a reload comes back to it
+function lastTab(){
+  const t=LS.get(TABK);if(!t||!TABS.includes(t.name))return {name:"learn"};
+  if(t.name!=="speak")return {name:t.name};
+  const v={name:"speak"};
+  if(t.topic&&typeof SPT!=="undefined"&&SPT.some(x=>x.id===t.topic))v.topic=t.topic;
+  if(v.topic&&t.sid&&spById[t.sid]&&spById[t.sid].topic===v.topic){v.sid=t.sid;v.sw=null}
+  return v;
+}
 const LOCALP="mlLearn.profiles.v1",LAST="mlLearn.lastProfile",OLD="mlLearn.v1";
 let S=blank(),who=null,profiles=[],mode="connecting",store=null,note="",slow=false;
 let saving=false,dirty=false,pt=0,editId=null,delId=null,autoPicked=false;
@@ -903,12 +914,12 @@ async function flush(){
 // guest: use the app without signing in or adding a learner; progress lives in memory only and is lost on reload
 function guest(){
   who={id:"guest",name:"Guest",created:Date.now(),guest:true};S=blank();
-  editId=delId=null;view={name:"learn"};render();window.scrollTo(0,0);
+  editId=delId=null;view=lastTab();render();window.scrollTo(0,0);
 }
 function pick(id){
   const p=profiles.find(x=>x.id===id);if(!p)return;
   who={id:p.id,name:p.name,created:p.created};S=Object.assign(blank(),clone(p.p||{}));
-  LS.set(LAST,id);editId=delId=null;view={name:"learn"};render();window.scrollTo(0,0);
+  LS.set(LAST,id);editId=delId=null;view=lastTab();render();window.scrollTo(0,0);
 }
 async function createProfile(name,p){
   const rec={id:newId(),name,created:Date.now(),p:p||blank()};
@@ -1292,7 +1303,7 @@ function sentenceView(){
   let panel="";
   if(v.sw!=null&&sp.words[v.sw]){const w=sp.words[v.sw].w,e=SW[w]||[w,"","",""];
     panel=`<div class="wpanel" aria-live="polite"><div class="wph"><span class="ml">${esc(w)}</span><button class="sm hear" data-speak="${esc(w)}">${SPK} Hear it</button></div>
-<div class="wtr">${esc(e[0])}</div><div class="wen">${esc(e[1])}</div>${e[2]?`<h3>How it’s built</h3><p>${esc(e[2])}</p>`:""}${e[3]?`<h3>How to say it</h3><p>${esc(e[3])}</p>`:""}</div>`}
+<div class="wtr">${esc(e[0])}</div><div class="wen">${esc(e[1])}</div>${e[2]?`<h3>How it’s built</h3><p>${esc(e[2])}</p>`:""}${e[3]?`<h3>How to say it</h3><p>${esc(e[3])}</p>`:""}${letterBox(w)}</div>`}
   let res="";
   if(v.listening)res=`<div class="res"><b>Listening…</b> Say the sentence now. Tap Stop when you’re done.</div>`;
   else if(v.res&&v.res.err)res=`<div class="res bad">${esc(v.res.err)}</div>`;
@@ -1306,6 +1317,12 @@ function sentenceView(){
 ${res}${panel||`<p class="tip">Tap a word to hear it and see how it works.</p>`}
 <div class="spnav">${i>0?`<button class="go alt" id="sp-prev">‹ Previous</button>`:"<span></span>"}${i+1<list.length?`<button class="go" id="sp-next">Next ›</button>`:`<button class="go" id="sp-list2">Done</button>`}</div>
 <div style="height:20px"></div></main>`;
+}
+// in the word panel: the word taken apart into its letters, tap one to hear it; how each is made opens below
+function letterBox(w){
+  const {aks,info}=akParts(w);if(!aks.length)return "";
+  return `<h3>Letter by letter</h3><p class="tip" style="margin:0 0 8px">See how the letters come together to make the word.</p>${akChips(aks,info,canSpeak())}
+<details class="akmore"><summary>How each letter is made</summary>${akList(aks,info)}</details>`;
 }
 function openSentence(id){stopListen();view={name:"speak",topic:spById[id].topic,sid:id,sw:null,res:null};render();window.scrollTo(0,0);speak(spById[id].ml)}
 function stopListen(){if(srec){try{srec.abort()}catch(e){}srec=null}if(view.listening)view.listening=false}
@@ -1835,18 +1852,24 @@ function dictView(){
 <p class="tip">You can also type how it sounds, like vellam.</p>
 <div id="dres">${dictResults()}</div><div style="height:20px"></div></main>`;
 }
+// a word split into its aksharas (letters as written), each with how it is pronounced and the pieces it is made of
+function akParts(ml){
+  const isML=t=>!!t&&/[ഀ-ൿ]/.test(t),all=aksharas(ml),idx=all.map((t,i)=>isML(t)?i:-1).filter(i=>i>=0);
+  return {aks:idx.map(i=>all[i]),info:idx.map(i=>akInfo(all[i],!isML(all[i+1]),i>0&&isML(all[i-1])))}; // "last" = end of a word
+}
+const akChips=(aks,info,sp)=>`<div class="aks">${info.map((x,i)=>`${i?'<span class="plus" aria-hidden="true">+</span>':""}<${sp?"button":"div"} class="ak"${sp?` data-speak="${esc(aks[i])}" aria-label="Hear ${esc(aks[i])}"`:""}><span class="ml">${esc(aks[i])}</span><small>${esc(x.rom)}</small></${sp?"button":"div"}>`).join("")}</div>`;
+const akList=(aks,info)=>`<ol class="parts">${info.map((x,i)=>`<li><div class="ph"><span class="ml">${esc(aks[i])}</span> <b>${esc(x.rom)}</b></div><ul>${x.parts.map(p=>`<li>${p.g?`<span class="ml pg">${esc(p.g)}</span>`:""}<span>${esc(p.d)}</span></li>`).join("")}</ul></li>`).join("")}</ol>`;
 function wordCard(e,unknown,back){
-  const isML=t=>!!t&&/[ഀ-ൿ]/.test(t),all=aksharas(e.ml),idx=all.map((t,i)=>isML(t)?i:-1).filter(i=>i>=0);
-  const aks=idx.map(i=>all[i]),info=idx.map(i=>akInfo(all[i],!isML(all[i+1]),i>0&&isML(all[i-1]))); // "last" = end of a word
+  const {aks,info}=akParts(e.ml);
   const tr=unknown?spoken(info).join(""):e.tr;
   const sp=canSpeak();
   return `<article class="dcard" aria-label="${esc(e.ml)}">
 ${back?`<div class="dpin"><div class="prow">${back}${sp?`<button class="sm hear" data-speak="${esc(e.ml)}">${SPK} Hear word</button>`:""}</div>`:""}<div class="dhead"><div><div class="dml ml">${esc(e.ml)}</div><div class="dtr">${esc(tr)}</div><div class="den">${unknown?"Not in this dictionary yet, but here is how it is built.":esc(e.en)}</div>${e.cat?`<span class="badge">${esc(e.cat)}</span>`:""}</div>
 ${sp&&!back?`<button class="sm" data-speak="${esc(e.ml)}">${SPK} Hear word</button>`:""}</div>${back?"</div>":""}
 <h3>Letter by letter</h3>
-<div class="aks">${info.map((x,i)=>`${i?'<span class="plus" aria-hidden="true">+</span>':""}<${sp?"button":"div"} class="ak"${sp?` data-speak="${esc(aks[i])}" aria-label="Hear ${esc(aks[i])}"`:""}><span class="ml">${esc(aks[i])}</span><small>${esc(x.rom)}</small></${sp?"button":"div"}>`).join("")}</div>
+${akChips(aks,info,sp)}
 <p class="sound">Say it: ${spoken(info).map(s=>`<span>${esc(s)}</span>`).join(" · ")} → <b>${esc(tr)}</b></p>
-<ol class="parts">${info.map((x,i)=>`<li><div class="ph"><span class="ml">${esc(aks[i])}</span> <b>${esc(x.rom)}</b></div><ul>${x.parts.map(p=>`<li>${p.g?`<span class="ml pg">${esc(p.g)}</span>`:""}<span>${esc(p.d)}</span></li>`).join("")}</ul></li>`).join("")}</ol>
+${akList(aks,info)}
 <p class="tip">A dot under a letter (ṭ ḍ ṇ ḷ ṣ) means the tongue curls back. ് at the end of a word is a short ‘u’.</p>
 </article>`;
 }
@@ -2004,6 +2027,7 @@ function finish(){
 /* ---------------- render & events ---------------- */
 function render(){
   const tabs=document.getElementById("tabs");
+  if(who&&TABS.includes(view.name))LS.set(TABK,view.name==="speak"?{name:"speak",topic:view.topic||null,sid:view.sid||null}:{name:view.name});
   if(!who&&!busy())view={name:"who"};
   if(who){ensureSrs();const n=dueNow().length,r=document.getElementById("t-rev");
     r.innerHTML=`<span class="ml">↻</span>Review${n?`<i class="cnt" aria-label="${n} due">${n}</i>`:""}`}
