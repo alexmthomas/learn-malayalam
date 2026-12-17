@@ -265,6 +265,10 @@ nav.tabs .cnt{position:absolute;top:6px;left:calc(50% + 8px);background:var(--go
 .confirm button{min-height:44px;padding:0 16px;border-radius:12px;background:var(--card);border:2px solid var(--line);font-weight:600}
 .confirm button.d{border-color:var(--bad);color:var(--bad)}
 /* context & writing */
+.steps{list-style:none;counter-reset:st;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 0;padding:0}
+.steps li{counter-increment:st;display:grid;align-content:start;justify-items:center;text-align:center;gap:1px;padding:10px 4px;background:var(--card);border-radius:14px}
+.steps li::before{content:counter(st);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--leaf);color:#fff;font:700 13px/1 "Google Sans",sans-serif;margin-bottom:4px}
+.steps b{font-size:15px;line-height:1.2;color:var(--ink)}.steps small{font-size:13px;color:var(--mute);line-height:1.25}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}
 .how div{background:var(--card);border-radius:16px;padding:12px 14px}
 .how b{display:block;color:var(--leaf);font:700 19px/1.2 "Google Sans","Noto Sans Malayalam",sans-serif}
@@ -1579,8 +1583,8 @@ function speakView(){
   if(v.sid&&spById[v.sid])return sentenceView();
   if(v.topic&&v.rp!=null&&SPT.some(x=>x.id===v.topic))return rpView();
   if(v.topic&&SPT.some(x=>x.id===v.topic))return convView();
-  return `<main class="wrap"><div class="ahead"><h1>Speak</h1><p>Short conversations between two people, to hear, take apart and say out loud.</p></div>
-<div class="how"><div><b>Listen</b><p>Play the whole conversation, or one line at a time.</p></div><div><b>Take it apart</b><p>Tap a line, then any word in it, to see what it means and how it’s built and said.</p></div><div><b>Say it</b><p>Repeat each line after the recording, then try one side of the conversation yourself.</p></div></div>
+  return `<main class="wrap"><div class="ahead"><h1>Speak</h1><p>Real conversations, one line at a time.</p></div>
+<ol class="steps"><li><b>Listen</b><small>play a line</small></li><li><b>Take it apart</b><small>tap a word</small></li><li><b>Say it</b><small>your turn</small></li></ol>
 ${LEVELS.map(([lv,h,p])=>{const ts=SPT.filter(tp=>tp.lv===lv),n=ts.filter(tp=>learned(tp.id)).length;
   return `<h2 class="sec">${h}</h2><p class="lvp">${p}${n?` <b class="lvn">${n} of ${ts.length} learned</b>`:""}</p>
 <div class="ls">${ts.map(tp=>`<button class="lesson${learned(tp.id)?" done":""}" data-stopic="${tp.id}"><span class="g">${gIcon(tp)}</span><span><b>${esc(tp.t)}</b><span class="s">${esc(tp.who[0][0])} &amp; ${esc(tp.who[1][0])} · ${tp.s.length} lines</span></span><span class="st">${learned(tp.id)?`<span class="lck">${CHK} Learned</span>`:"Open"}</span></button>`).join("")}</div>`}).join("")}
