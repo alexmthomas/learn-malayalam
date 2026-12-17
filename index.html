@@ -60,9 +60,10 @@ h1,h2,h3{font-family:"Google Sans","Noto Sans Malayalam",sans-serif;line-height:
 /* tab bar */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:env(safe-area-inset-bottom,0px)}
 nav.tabs button{min-height:64px;display:grid;place-items:center;gap:0;font-size:13px;font-weight:600;color:var(--mute)}
-nav.tabs button .ml{font-size:24px;line-height:1;padding-top:6px}
+nav.tabs button .ml{font-size:24px;line-height:1;height:26px;margin-top:6px;display:grid;place-items:center}
 nav.tabs button[aria-current=page]{color:var(--leaf)}
-nav.tabs button[aria-current=page] .ml{color:var(--gold2)}
+nav.tabs button[aria-current=page] .ml,nav.tabs button[aria-current=page] .ti{color:var(--gold2)}
+nav.tabs .ti{width:26px;height:26px;margin-top:6px}
 
 /* lesson screen */
 .top{display:flex;align-items:center;gap:12px;padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:8px}
@@ -299,12 +300,12 @@ label{font-weight:600;font-size:15px}
 <body>
 <div id="app"><p class="wrap" style="padding-top:40px">Loading lessons…</p></div>
 <nav class="tabs" id="tabs" aria-label="Sections">
-  <button id="t-learn" data-tab="learn"><span class="ml">പ</span>Learn</button>
-  <button id="t-speak" data-tab="speak"><span class="ml">സം</span>Speak</button>
-  <button id="t-write" data-tab="write"><span class="ml">എ</span>Write</button>
-  <button id="t-dict" data-tab="dict"><span class="ml">വാ</span>Dictionary</button>
+  <button id="t-learn" data-tab="learn"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c3.5 2.5 8.5 2.5 12 0v-5"/><path d="M22 9v6"/></svg>Learn</button>
+  <button id="t-speak" data-tab="speak"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.6-5.3A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01" stroke-width="2.6"/></svg>Speak</button>
+  <button id="t-write" data-tab="write"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/><path d="m14.5 5.5 3 3"/></svg>Write</button>
+  <button id="t-dict" data-tab="dict"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 7h7"/></svg>Dictionary</button>
   <button id="t-abc" data-tab="abc"><span class="ml">അ</span>Alphabet</button>
-  <button id="t-rev" data-tab="rev"><span class="ml">↻</span>Review</button>
+  <button id="t-rev" data-tab="rev"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>Review</button>
 </nav>
 <script src="firebase-config.js"></script>
 <script>
@@ -1099,6 +1100,7 @@ const canSpeak=()=>true;
 const speak=(t,slow)=>{const c=useDevice()?null:clipFor(t);if(c){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}lastSay={t,slow,c};player.pause();player.src=c;player.defaultPlaybackRate=player.playbackRate=slow?.7:1;player.play().catch(()=>{});return}deviceSay(t,slow)};
 function deviceSay(t,slow){if(!voice)return;try{const busy=speechSynthesis.speaking||speechSynthesis.pending;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace("…",""));u.voice=voice;u.lang=voice.lang;u.rate=slow?.55:.8;window.__utt=u;if(busy)setTimeout(()=>speechSynthesis.speak(u),80);else speechSynthesis.speak(u)}catch(e){}}
 const voicePick=()=>useDevice()?"":`<div class="acct vp"><span>Voice</span><span class="seg">${[["f","Female"],["m","Male"]].map(([k,n])=>`<button class="sm${voiceSex===k?" on":""}" data-act="voice" data-id="${k}" aria-pressed="${voiceSex===k}">${n}</button>`).join("")}</span></div>`;
+const REVI='<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>';
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
 
 /* ---------------- helpers ---------------- */
@@ -1970,7 +1972,7 @@ function render(){
   if(who&&TABS.includes(view.name))LS.set(TABK,view.name==="speak"?{name:"speak",topic:view.topic||null,sid:view.sid||null}:{name:view.name});
   if(!who&&!busy())view={name:"who"};
   if(who){ensureSrs();const n=dueNow().length,r=document.getElementById("t-rev");
-    r.innerHTML=`<span class="ml">↻</span>Review${n?`<i class="cnt" aria-label="${n} due">${n}</i>`:""}`}
+    r.innerHTML=`${REVI}Review${n?`<i class="cnt" aria-label="${n} due">${n}</i>`:""}`}
   if(view.name==="who"){
     // keep anything being typed when a live update redraws the list
     const keep=[...app.querySelectorAll("input.txt")].map(i=>[i.id,i.value,document.activeElement===i]);
