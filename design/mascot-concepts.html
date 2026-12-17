@@ -65,8 +65,8 @@ h1{margin:0 0 4px;font-size:30px;color:var(--leaf)}
 </head>
 <body>
 <main>
-<h1>Elephant mascot: four styles</h1>
-<p class="lead">Each one blinks, flaps its ears and swings its trunk while idle. Use the buttons to see the moods the app would use: cheering a right answer, comforting a wrong one, and talking in the Speak tab. All four share one rig, so any of them can play any mood.</p>
+<h1>Elephant mascot: four styles (Asian elephant)</h1>
+<p class="lead">All four are drawn as Asian elephants: a head that rises into two domes, small rounded ears set low on the sides with the top rim folded forward, a trunk tip with a single “finger,” and the pink freckles many Asian elephants have on their ears, face and trunk. Only the festival elephant is a tusker; many Asian elephants have no tusks. Each one blinks, flaps its ears and swings its trunk while idle. Use the buttons to see the moods the app would use: cheering a right answer, comforting a wrong one, and talking in the Speak tab. All four share one rig, so any of them can play any mood.</p>
 <div class="grid" id="grid"></div>
 <div class="note">
 <h3>How it could guide you in the app</h3>
@@ -80,18 +80,18 @@ h1{margin:0 0 4px;font-size:30px;color:var(--leaf)}
 <script>
 // one rig, four looks. Coordinates use a 200×200 box; the elephant faces the viewer.
 const looks=[
- {id:"round",name:"1 · Round and friendly",d:"Soft blue-grey with pink cheeks and big round ears. Simple shapes that read well when small.",
-  skin:"#8fa3b5",shade:"#7489a0",ear:"#a9bccc",inner:"#f2b8b5",cheek:"#f4a6a6",line:"#33475b",extra:""},
- {id:"pooram",name:"2 · Festival elephant",d:"Dressed like the elephants at Kerala’s temple festivals, with a gold forehead plate (nettipattam). Most clearly from Kerala.",
-  skin:"#6f7478",shade:"#5d6266",ear:"#7d8287",inner:"#c86b5f",cheek:"#c9837a",line:"#2a2d30",
+ {id:"round",name:"1 · Round and friendly",d:"Soft blue-gray with pink cheeks, a twin-domed head and small low ears. No tusks, like many Asian elephants. Simple shapes that read well when small.",
+  skin:"#8fa3b5",shade:"#7489a0",ear:"#9fb2c3",inner:"#c3d0dc",freck:"#f2b8b5",cheek:"#f4a6a6",line:"#33475b",extra:""},
+ {id:"pooram",name:"2 · Festival tusker",d:"A tusker dressed like the elephants at Kerala’s temple festivals, with a gold forehead plate (nettipattam). Most clearly from Kerala.",
+  skin:"#6f7478",shade:"#5d6266",ear:"#777c81",inner:"#8b9095",freck:"#d9a79f",cheek:"#c9837a",line:"#2a2d30",tusks:true,
   extra:`<g class="plate"><path d="M100 38 L113 52 L111 92 L100 110 L89 92 L87 52 Z" fill="#e3a72b" stroke="#a8650c" stroke-width="2.5"/>
    <path d="M100 50 L107 58 L106 86 L100 97 L94 86 L93 58 Z" fill="#f2c45a" stroke="#a8650c" stroke-width="1.5"/>
    ${[[100,60],[100,70],[100,80],[100,89]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.2" fill="#fff4d6" stroke="#a8650c" stroke-width="1"/>`).join("")}
    <circle cx="100" cy="112" r="4" fill="#e3a72b" stroke="#a8650c" stroke-width="1.5"/></g>`},
  {id:"leaf",name:"3 · App-green, geometric",d:"Flat shapes in the app’s own green and gold. Matches the current look most closely.",
-  skin:"#2f7d5c",shade:"#14543f",ear:"#3f9670",inner:"#e3a72b",cheek:"#5fb08a",line:"#0b2e23",extra:""},
+  skin:"#2f7d5c",shade:"#14543f",ear:"#3f9670",inner:"#4fa77f",freck:"#e3a72b",cheek:"#5fb08a",line:"#0b2e23",extra:""},
  {id:"slate",name:"4 · Baby with a slate",d:"A little elephant holding a writing slate with the first letter, അ. Says “learning” at a glance.",
-  skin:"#b7aca3",shade:"#9e938b",ear:"#c9bfb7",inner:"#f0b7a8",cheek:"#f2a7a0",line:"#4a3f38",
+  skin:"#b7aca3",shade:"#9e938b",ear:"#c2b8b0",inner:"#d3cac3",freck:"#f0b7a8",cheek:"#f2a7a0",line:"#4a3f38",
   extra:"",slate:true},
 ];
 function elephant(L){
@@ -103,25 +103,33 @@ function elephant(L){
  <g class="spark" ><path d="M28 40 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#e3a72b"/></g>
  <g class="spark"><path d="M170 30 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#e3a72b"/></g>
  <g class="body">
-  <g class="earL"><path d="M66 70 C28 52 8 84 16 116 C22 142 50 150 70 132 Z" fill="${L.ear}" stroke="${L.shade}" stroke-width="2"/>
-   <path d="M62 82 C38 72 26 92 30 112 C34 128 50 132 62 122 Z" fill="${L.inner}" opacity=".85"/></g>
-  <g class="earR"><path d="M134 70 C172 52 192 84 184 116 C178 142 150 150 130 132 Z" fill="${L.ear}" stroke="${L.shade}" stroke-width="2"/>
-   <path d="M138 82 C162 72 174 92 170 112 C166 128 150 132 138 122 Z" fill="${L.inner}" opacity=".85"/></g>
-  <ellipse cx="100" cy="92" rx="52" ry="50" fill="${L.skin}"/>
-  <path d="M60 70 Q100 40 140 70" fill="none" stroke="${L.shade}" stroke-width="3" opacity=".35" stroke-linecap="round"/>
+  <!-- Asian elephant: small rounded ears set low on the sides, a top rim folded forward, the lobe pointing down -->
+  <g class="earL"><path d="M56 68 C40 62 24 70 22 88 C20 106 28 120 42 128 C47 132 53 129 55 122 Z" fill="${L.ear}" stroke="${L.shade}" stroke-width="2"/>
+   <path d="M52 76 C40 72 31 80 30 93 C29 105 35 115 45 120 C49 113 51 100 52 76 Z" fill="${L.inner}" opacity=".8"/>
+   <path d="M56 68 C42 63 28 69 24 80" fill="none" stroke="${L.shade}" stroke-width="4" stroke-linecap="round"/>
+   <g class="frk"><circle cx="30" cy="112" r="2" fill="${L.freck}"/><circle cx="36" cy="120" r="1.6" fill="${L.freck}"/><circle cx="27" cy="103" r="1.4" fill="${L.freck}"/><circle cx="41" cy="124" r="1.3" fill="${L.freck}"/></g></g>
+  <g class="earR"><path d="M144 68 C160 62 176 70 178 88 C180 106 172 120 158 128 C153 132 147 129 145 122 Z" fill="${L.ear}" stroke="${L.shade}" stroke-width="2"/>
+   <path d="M148 76 C160 72 169 80 170 93 C171 105 165 115 155 120 C151 113 149 100 148 76 Z" fill="${L.inner}" opacity=".8"/>
+   <path d="M144 68 C158 63 172 69 176 80" fill="none" stroke="${L.shade}" stroke-width="4" stroke-linecap="round"/>
+   <g class="frk"><circle cx="170" cy="112" r="2" fill="${L.freck}"/><circle cx="164" cy="120" r="1.6" fill="${L.freck}"/><circle cx="173" cy="103" r="1.4" fill="${L.freck}"/><circle cx="159" cy="124" r="1.3" fill="${L.freck}"/></g></g>
+  <!-- the head rises into two domes with a dip between them -->
+  <path d="M50 100 C47 72 58 46 77 39 C88 35 95 40 100 47 C105 40 112 35 123 39 C142 46 153 72 150 100 C148 128 127 142 100 142 C73 142 52 128 50 100 Z" fill="${L.skin}"/>
+  <path d="M89 44 Q100 56 111 44" fill="none" stroke="${L.shade}" stroke-width="3" opacity=".4" stroke-linecap="round"/>
+  <path d="M66 52 Q72 44 80 42 M134 52 Q128 44 120 42" fill="none" stroke="#fff" stroke-width="3" opacity=".25" stroke-linecap="round"/>
   ${L.extra}
   <circle cx="62" cy="106" r="7" fill="${L.cheek}" opacity=".7"/><circle cx="138" cy="106" r="7" fill="${L.cheek}" opacity=".7"/>
   ${eye(80)}${eye(120)}
   <path class="smile" d="M62 121 Q70 132 79 125" fill="none" stroke="${L.line}" stroke-width="3" stroke-linecap="round"/>
   <path class="frown" d="M62 130 Q70 121 79 128" fill="none" stroke="${L.line}" stroke-width="3" stroke-linecap="round"/>
   <ellipse class="mouthO" cx="71" cy="124" rx="6.5" ry="7.5" fill="${L.line}"/>
-  <path d="M84 120 Q80 132 86 138" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round"/>
-  <path d="M116 120 Q120 132 114 138" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round"/>
+  ${L.tusks?`<path d="M86 120 Q76 142 86 158" fill="none" stroke="#fffaf0" stroke-width="7" stroke-linecap="round"/><path d="M114 120 Q124 142 114 158" fill="none" stroke="#fffaf0" stroke-width="7" stroke-linecap="round"/>`:""}
   <g class="trunk"><path d="M100 112 C100 138 98 152 106 164 C110 170 120 170 122 162" fill="none" stroke="${L.shade}" stroke-width="25" stroke-linecap="round"/>
    <path d="M100 112 C100 138 98 152 106 164 C110 170 120 170 122 162" fill="none" stroke="${L.skin}" stroke-width="20" stroke-linecap="round"/>
    <path d="M95 122 h10 M95 134 h9 M97 146 h9" stroke="${L.shade}" stroke-width="2" stroke-linecap="round" opacity=".6"/>
-   <circle cx="122" cy="162" r="6" fill="${L.shade}"/></g>
+   <g class="frk"><circle cx="96" cy="118" r="2.2" fill="${L.freck}"/><circle cx="104" cy="122" r="1.8" fill="${L.freck}"/><circle cx="99" cy="128" r="1.5" fill="${L.freck}"/><circle cx="105" cy="113" r="1.6" fill="${L.freck}"/></g>
+   <circle cx="122" cy="162" r="5" fill="${L.shade}"/><path d="M125 157 q5 1 4 7" fill="none" stroke="${L.shade}" stroke-width="3" stroke-linecap="round"/></g>
   <ellipse cx="100" cy="112" rx="11" ry="7" fill="${L.skin}"/>
+  <g class="frk"><circle cx="88" cy="104" r="1.6" fill="${L.freck}"/><circle cx="112" cy="104" r="1.6" fill="${L.freck}"/><circle cx="92" cy="110" r="1.3" fill="${L.freck}"/><circle cx="108" cy="110" r="1.3" fill="${L.freck}"/></g>
   ${slate}
  </g></svg>`;
 }
