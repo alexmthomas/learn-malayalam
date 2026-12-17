@@ -266,6 +266,17 @@ nav.tabs .cnt{position:absolute;top:6px;left:calc(50% + 8px);background:var(--go
 .confirm button{min-height:44px;padding:0 16px;border-radius:12px;background:var(--card);border:2px solid var(--line);font-weight:600}
 .confirm button.d{border-color:var(--bad);color:var(--bad)}
 /* context & writing */
+/* Review folded at the top of Learn */
+.rfold{margin:16px 0 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rfold summary{display:flex;align-items:center;gap:12px;min-height:64px;cursor:pointer;list-style:none}.rfold summary::-webkit-details-marker{display:none}
+.rfold .ri{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--leaf);color:var(--leaf);flex:none}.rfold .ri svg{width:20px;height:20px}
+.rfold summary b{display:block;font-size:17px}.rfold summary small{display:block;color:var(--mute);font-size:14px}.rfold summary small.hot{color:var(--gold2);font-weight:700}
+.rfold summary .chev{margin-inline-start:auto;transition:transform .2s}.rfold[open] summary .chev{transform:rotate(90deg)}
+.rfold .rbody{padding-bottom:16px}.rbody .due:not(.ok){border-top:0;padding-top:2px}.rbody .due:not(.ok)>b,.rbody .due:not(.ok)>span{display:none}.rbody .due:not(.ok) .go{margin-top:0}.rfold .rbody>.due:first-child{margin-top:0}
+/* Profile */
+.mecard{display:flex;gap:14px;align-items:center;margin-top:6px}.mecard b{display:block;font-size:20px}.mecard small{color:var(--mute);font-size:14px}
+.wnote.warn{color:var(--gold2);font-weight:600}.prof .wopts{margin-top:4px}.prof .addf{margin-top:10px}
+.dok.cur{margin-inline-start:auto}
 .wnote.stat{margin:14px 0 4px}.lnk{display:inline;padding:0;min-height:0;background:none;border:0;color:var(--leaf);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .hcard{margin:14px 0 0;border:1px solid var(--line);border-radius:14px;padding:0 14px}.hcard summary{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:48px;cursor:pointer;list-style:none}
 .hcard summary::-webkit-details-marker,.ulock summary::-webkit-details-marker{display:none}.hcard summary span{color:var(--leaf);font-weight:700}.hcard[open]{padding-bottom:12px}.hcard ol{margin:0 0 10px;padding-inline-start:20px}
@@ -429,7 +440,7 @@ label{font-weight:600;font-size:15px}
   <button id="t-write" data-tab="write"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/><path d="m14.5 5.5 3 3"/></svg>Write</button>
   <button id="t-dict" data-tab="dict"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 7h7"/></svg><span class="tl">Dictionary</span><span class="ts">Words</span></button>
   <button id="t-abc" data-tab="abc"><span class="ml">അ</span>Alphabet</button>
-  <button id="t-rev" data-tab="rev"><svg class="ti tr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>Review</button>
+  <button id="t-me" data-tab="me"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Profile</button>
 </nav>
 <script src="firebase-config.js"></script>
 <script>
@@ -1167,7 +1178,7 @@ const LV=[{n:"Trace",s:"Trace",h:"over the letter",d:"Trace over the faint lette
 const blank=()=>({done:{},xp:0,streak:0,last:"",miss:{},write:{}});
 const clone=o=>JSON.parse(JSON.stringify(o));
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const TABK="mlLearn.tab",TABS=["learn","speak","write","dict","abc","rev"];
+const TABK="mlLearn.tab",TABS=["learn","speak","write","dict","abc","me"];
 // the tab (and, on Speak, the topic and sentence) that was open, so a reload comes back to it
 function lastTab(){
   const t=LS.get(TABK);if(!t||!TABS.includes(t.name))return {name:"learn"};
@@ -1464,7 +1475,7 @@ function makeQuiz(items,pool,boxOf){
 function hero(onWho){
   const done=Object.keys(S.done).length;
   const inner=onWho?""
-    :`<div class="stats"><button class="chip" id="switch" aria-label="${who.guest?"Sign in or choose a learner":mode==="cloud"?"Your account":"Switch learner"}">${esc(who.name)} · ${who.guest?"sign in":mode==="cloud"?"account":"switch"}</button><span>${done}/${L.length} lessons · ${S.xp} XP · ${streakNow()}-day streak</span></div>`;
+    :`<div class="stats"><span>${done}/${L.length} lessons · ${S.xp} XP · ${streakNow()}-day streak</span></div>`;
   return `<header class="hero${onWho?" hsm":""}">
 <svg viewBox="0 0 800 280" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Kerala backwaters at sunset with coconut palms and a houseboat">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b4a3b"/><stop offset="1" stop-color="#2f7d5c"/></linearGradient>
@@ -1504,34 +1515,59 @@ const noteBox=()=>note?`<div class="banner">${esc(note)}</div>`:"";
 // signed in: the learner list becomes the person's own account page
 function accountView(){
   if(!who)return hero(true)+`<main class="wrap"><div class="empty"><p>Loading your progress…</p></div></main>`;
-  const d=S,n=Object.keys(d.done||{}).length,loc=deviceOnly();
+  const d=S,n=Object.keys(d.done||{}).length;
   return hero(true)+`<main class="wrap"><h2 class="unit">Your account<small>${esc(saveLine())}</small></h2>${noteBox()}
-<div class="pcard edit"><label for="myname">Your name</label><div class="row"><input id="myname" class="txt" maxlength="30" autocomplete="name" value="${esc(who.name)}"><button class="sm" data-act="myname">Save</button></div><p class="tip" id="namemsg" aria-live="polite" style="margin:6px 0 0">${esc(nameMsg)}</p></div>
-<p class="tip">${n}/${L.length} lessons · ${d.xp||0} XP</p>
-${loc.map(l=>{const ld=l.p||{};return `<div class="banner"><p style="margin:0 0 8px">Saved on this device before you signed in: <b>${esc(l.name)}</b> (${Object.keys(ld.done||{}).length} lessons, ${ld.xp||0} XP).</p><div class="row"><button class="sm" data-act="gmerge" data-id="${esc(l.id)}">Add it to my progress</button><button class="sm" data-act="gdrop" data-id="${esc(l.id)}">Not mine</button></div></div>`}).join("")}
-${voicePick()}
-<div class="acct"><span>Signed in as <b>${esc(fbUser&&(fbUser.email||fbUser.displayName)||"you")}</b></span><button class="sm" data-act="gout">Sign out</button></div>
+${accountBody()}<p class="tip">${n}/${L.length} lessons · ${d.xp||0} XP</p>
+${voicePick()}${signedIn()}
 <button class="go" data-act="golearn" style="margin-top:18px">Back to lessons</button></main>`;
 }
-function whoView(){
-  if(mode==="cloud")return accountView();
-  const list=profiles.slice().sort((a,b)=>(a.created||0)-(b.created||0)).map(p=>{
+const signedIn=()=>`<div class="acct"><span>Signed in as <b>${esc(fbUser&&(fbUser.email||fbUser.displayName)||"you")}</b></span><button class="sm" data-act="gout">Sign out</button></div>`;
+function accountBody(){
+  const loc=deviceOnly();
+  return `<div class="pcard edit"><label for="myname">Your name</label><div class="row"><input id="myname" class="txt" maxlength="30" autocomplete="name" value="${esc(who.name)}"><button class="sm" data-act="myname">Save</button></div><p class="tip" id="namemsg" aria-live="polite" style="margin:6px 0 0">${esc(nameMsg)}</p></div>
+${loc.map(l=>{const ld=l.p||{};return `<div class="banner"><p style="margin:0 0 8px">Saved on this device before you signed in: <b>${esc(l.name)}</b> (${Object.keys(ld.done||{}).length} lessons, ${ld.xp||0} XP).</p><div class="row"><button class="sm" data-act="gmerge" data-id="${esc(l.id)}">Add it to my progress</button><button class="sm" data-act="gdrop" data-id="${esc(l.id)}">Not mine</button></div></div>`}).join("")}`;
+}
+// Profile tab: who is learning, the account, settings
+function profileView(){
+  const n=Object.keys(S.done).length,g=who.guest,conn=mode==="connecting";
+  const me=`<div class="mecard"><span class="av">${esc((who.name||"?").trim().charAt(0).toUpperCase()||"?")}</span><span><b>${esc(who.name)}</b><small>${n}/${L.length} lessons · ${S.xp} XP · ${streakNow()}-day streak</small></span></div>
+<p class="wnote stat${g?" warn":""}">${esc(saveLine())}</p>${note?`<p class="wnote">${esc(note)}</p>`:""}`;
+  let acct;
+  if(g)acct=`<h3 class="wsub">Keep your progress</h3><div class="wopts">${fbOn()&&!conn?optRow("gin","Sign in with Google","Keep your progress on any device"):""}${optRow("leaveguest","Add a learner on this device","Save progress in this browser")}</div><p class="tip" id="gmsg" aria-live="polite"></p>`;
+  else if(mode==="cloud")acct=`<h3 class="wsub">Account</h3>${accountBody()}${signedIn()}`;
+  else{const old=oldData();
+    acct=`<h3 class="wsub">Who’s learning?</h3><div class="ls">${learnerList(who.id)}</div>${addForm(false)}
+<div class="wopts">${fbOn()&&!conn?optRow("gin","Sign in with Google","Keep your progress on any device"):""}${old?optRow("import","Bring in progress from before",`${old.xp} XP, ${Object.keys(old.done).length} lessons`):""}</div><p class="tip" id="gmsg" aria-live="polite"></p>`}
+  const vp=voicePick();
+  return `<main class="wrap prof"><div class="ahead"><h1>Profile</h1></div>${me}${acct}
+${vp?`<h3 class="wsub">Settings</h3><div class="wopts">${vp}</div>`:""}
+${g?"":`<button class="reset" id="reset">Reset ${esc(who.name)}’s progress</button><div id="reset-c"></div>`}<div style="height:20px"></div></main>`;
+}
+// the learner list (shared by the start screen and Profile); cur = the learner in use, shown with a check instead of a chevron
+function learnerList(cur){
+  return profiles.slice().sort((a,b)=>(a.created||0)-(b.created||0)).map(p=>{
     const d=p.p||{},n=Object.keys(d.done||{}).length,id=esc(p.id);
     if(editId===p.id)return `<div class="pcard edit"><label for="rn-${id}">Name</label><div class="row"><input id="rn-${id}" class="txt" maxlength="30" value="${esc(p.name)}"></div>
 <div class="row"><button class="sm" data-act="ren" data-id="${id}">Save</button>${delId===p.id?`<button class="sm d" data-act="del-y" data-id="${id}">Erase ${esc(p.name)} and all progress</button>`:`<button class="sm d" data-act="del" data-id="${id}">Delete</button>`}<button class="sm" data-act="cancel">Cancel</button></div></div>`;
-    return `<div class="pcard"><button class="pick" data-act="pick" data-id="${id}"><span class="av">${esc((p.name||"?").trim().charAt(0).toUpperCase()||"?")}</span><span><b>${esc(p.name)}</b><span class="s">${n}/${L.length} lessons · ${d.xp||0} XP</span></span><span class="chev" aria-hidden="true">›</span></button><button class="sm" data-act="edit" data-id="${id}" aria-label="Edit ${esc(p.name)}">Edit</button></div>`}).join("");
+    return `<div class="pcard"><button class="pick" data-act="pick" data-id="${id}"><span class="av">${esc((p.name||"?").trim().charAt(0).toUpperCase()||"?")}</span><span><b>${esc(p.name)}</b><span class="s">${n}/${L.length} lessons · ${d.xp||0} XP</span></span>${cur===p.id?`<span class="dok cur" aria-label="Learning now">${CHK}</span>`:`<span class="chev" aria-hidden="true">›</span>`}</button><button class="sm" data-act="edit" data-id="${id}" aria-label="Edit ${esc(p.name)}">Edit</button></div>`}).join("");
+}
+const optRow=(act,t,d)=>`<button class="wopt" data-act="${act}"><span><b>${t}</b><small>${d}</small></span><span class="chev" aria-hidden="true">›</span></button>`;
+const addForm=(none)=>`<form id="addf" class="addf${none?" first":""}"><label for="pname">${none?"What’s your name?":"Add a learner"}</label><div class="row"><input id="pname" class="txt" maxlength="30" autocomplete="off" placeholder="Name"><button class="sm add" type="submit">${none?"Start":"Add"}</button></div><p class="tip" id="addmsg"></p></form>`;
+function whoView(){
+  if(mode==="cloud")return accountView();
+  const list=learnerList(null);
   const conn=mode==="connecting";
   const old=oldData();
   const none=!profiles.length;
   // the main task (pick or add a learner) first; other ways in and settings in one compact list below
-  const opt=(act,t,d)=>`<button class="wopt" data-act="${act}"><span><b>${t}</b><small>${d}</small></span><span class="chev" aria-hidden="true">›</span></button>`;
+  const opt=optRow;
   const opts=[fbOn()&&!conn?opt("gin","Sign in with Google","Keep your progress on any device"):"",
     opt("guest","Try it without saving","Progress is lost when you close the page"),
     old?opt("import",`Bring in progress from before`,`${old.xp} XP, ${Object.keys(old.done).length} lessons`):""].join("");
   return hero(true)+`<main class="wrap who"><h2 class="unit">Who’s learning?<small>${esc(saveLine())}</small></h2>${note?`<p class="wnote">${esc(note)}</p>`:""}
 ${conn?`<div class="empty"><p>Loading learners…</p>${slow?`<p class="tip">Still loading.</p><button class="go alt" data-act="local">Continue on this device only</button>`:""}</div>`:`
 ${none?"":`<div class="ls">${list}</div>`}
-<form id="addf" class="addf${none?" first":""}"><label for="pname">${none?"What’s your name?":"Add a learner"}</label><div class="row"><input id="pname" class="txt" maxlength="30" autocomplete="off" placeholder="Name"><button class="sm add" type="submit">${none?"Start":"Add"}</button></div><p class="tip" id="addmsg"></p></form>
+${addForm(none)}
 <h3 class="wsub">More options</h3><div class="wopts">${opts}${voicePick()}</div><p class="tip" id="gmsg" aria-live="polite"></p>`}
 </main>`;
 }
@@ -1548,10 +1584,10 @@ function learnView(){
     return shut?`<details class="ulock"><summary><span class="ut">${esc(u.t)}</span><span class="un">${u.ls.length} lessons · locked</span></summary>${body}</details>`
       :`<h2 class="unit">${esc(u.t)}<small>${esc(u.d)}</small></h2>${body}`}).join("");
   const sp=canSpeak()?"":`<div class="banner">No Malayalam voice on this device, so there’s no sound. On Android, add one under Settings › Text-to-speech.</div>`;
-  const gb=who.guest?`<p class="wnote stat">Guest: your progress isn’t being saved. <button class="lnk" data-act="leaveguest">Sign in or add a learner</button></p>`:note?`<p class="wnote stat">${esc(note)}</p>`:"";
+  const gb=who.guest?`<p class="wnote stat">Guest: your progress isn’t being saved. <button class="lnk" data-act="gome">Save it in Profile</button></p>`:"";
   const nx=L.findIndex((l,i)=>unlocked(i)&&!S.done[l.id]),due=Object.keys(S.srs||{}).length?dueNow().length:0;
   const hi=guide(`<span class="ml">നമസ്കാരം!</span> ${due?`First, ${due} review${due>1?"s are":" is"} waiting. Then`:nx>=0?"Next up:":"You’ve finished every lesson. Keep your reviews going, or"} ${nx>=0?`<b>${esc(L[nx].n)}</b>.`:"try a conversation in Speak."}`);
-  return hero()+`<main class="wrap">${gb}${sp}${hi}${dueCard(true)}${Object.keys(S.done).length?homeCard():""}${units}${who.guest?"":`<p class="tip" style="margin:28px 0 8px">${esc(saveLine())}</p>`}</main>`;
+  return hero()+`<main class="wrap">${gb}${sp}${revFold()}${hi}${Object.keys(S.done).length?homeCard():""}${units}</main>`;
 }
 // today's review: how many items are due, or when the next ones are
 const mins=n=>Math.max(1,Math.round(n*10/60));
@@ -2235,7 +2271,14 @@ function dictResults(){
 <div class="dlist">${words.map(row).join("")}</div>`;
 }
 
-function revView(){
+// Review, folded at the top of Learn: closed by default, the summary says what's due
+let revOpen=false;
+function revFold(){
+  const has=Object.keys(S.srs||{}).length,now=has?dueNow().length:0;
+  const sum=now?`${now} due · about ${mins(Math.min(now,SESSION))} min`:has?"All caught up":"Nothing to review yet";
+  return `<details class="rfold"${revOpen?" open":""}><summary><span class="ri">${REVI}</span><span><b>Review</b><small${now?' class="hot"':""}>${sum}</small></span><span class="chev" aria-hidden="true">›</span></summary><div class="rbody">${revBody()}</div></details>`;
+}
+function revBody(){
   const srs=S.srs||{},learned=Object.keys(srs).filter(k=>byKey[k]);
   let body;
   if(learned.length){
@@ -2251,8 +2294,7 @@ function revView(){
 <div class="rlist">${keys.slice(0,40).map(k=>{const x=byKey[k];return `<div class="ritem"><span class="ml">${esc(x.ml)}</span><span>${esc(x.tr)} · ${esc(x.en)}</span></div>`}).join("")}</div>`:"";
   const done=Object.keys(S.done).length;
   const mix=done?`<button class="go alt" id="mix-go">Mixed practice from finished lessons</button>`:"";
-  return `<main class="wrap"><div class="ahead"><h1>Review</h1><p>${esc(who.name)} · ${done} lessons finished · ${S.xp} XP</p></div>${body}${mix}${trouble}
-<button class="reset" id="reset">Reset ${esc(who.name)}’s progress</button><div id="reset-c"></div></main>`;
+  return body+mix+trouble;
 }
 
 /* ---------------- lesson runner ---------------- */
@@ -2401,13 +2443,15 @@ function sailBoat(){
   for(const x of g.getAnimations())x.cancel();
   g.animate([{transform:`translateX(${a}px)`},{transform:`translateX(${b}px)`}],{duration:dur,iterations:Infinity,delay:-(Date.now()%dur)});
 }
+const LRNI=document.querySelector("#t-learn svg").outerHTML;
 function render(){
   queueMicrotask(syncBack);queueMicrotask(sailBoat);queueMicrotask(()=>abcSpy());
   const tabs=document.getElementById("tabs");
   if(who&&TABS.includes(view.name))LS.set(TABK,view.name==="speak"?{name:"speak",topic:view.topic||null,sid:view.sid||null}:{name:view.name});
   if(!who&&!busy())view={name:"who"};
-  if(who){ensureSrs();const n=dueNow().length,r=document.getElementById("t-rev");
-    r.innerHTML=`${REVI}Review${n?`<i class="cnt" aria-label="${n} due">${n}</i>`:""}`}
+  if(view.name==="rev"){view={name:"learn"};revOpen=true}
+  if(who){ensureSrs();const n=dueNow().length,r=document.getElementById("t-learn");
+    r.innerHTML=`${LRNI}Learn${n?`<i class="cnt" aria-label="${n} reviews due">${n}</i>`:""}`}
   if(view.name==="who"){
     // keep anything being typed when a live update redraws the list
     const keep=[...app.querySelectorAll("input.txt")].map(i=>[i.id,i.value,document.activeElement===i]);
@@ -2418,7 +2462,7 @@ function render(){
   else if(view.name==="wsess"){tabs.hidden=true;app.innerHTML=wsessView();app.style.paddingBottom="40px";if(ws.phase==="draw")padSetup();return}
   else{tabs.hidden=false;app.style.paddingBottom="";
     const hadQ=document.activeElement&&document.activeElement.id==="dq";
-    app.innerHTML=view.name==="speak"?speakView():view.name==="abc"?abcView():view.name==="rev"?revView():view.name==="write"?writeView():view.name==="dict"?dictView():learnView();
+    app.innerHTML=view.name==="speak"?speakView():view.name==="abc"?abcView():view.name==="me"?profileView():view.name==="write"?writeView():view.name==="dict"?dictView():learnView();
     if(view.name==="dict")showCat(0,false);
     if(hadQ&&view.name==="dict"){const i=document.getElementById("dq");i.focus();i.setSelectionRange(i.value.length,i.value.length)}
     fitText();
@@ -2496,7 +2540,7 @@ app.addEventListener("click",e=>{
   }
   const act=b.dataset.act,pid=b.dataset.id;
   if(act){
-    if(act==="pick")pick(pid);
+    if(act==="pick"){if(view.name==="me"){if(who&&who.id===pid)return;clearTimeout(pt);flush();view={name:"learn"};LS.set(TABK,{name:"learn"})}pick(pid)}
     else if(act==="voice"){voiceSex=pid==="m"?"m":"f";LS.set(VKEY,voiceSex);render();speak("നമസ്കാരം")}
     else if(act==="edit"){editId=pid;delId=null;render();const i=document.getElementById("rn-"+pid);if(i)i.focus()}
     else if(act==="cancel"){editId=delId=null;render()}
@@ -2510,6 +2554,7 @@ app.addEventListener("click",e=>{
     else if(act==="gout")signOut();
     else if(act==="gmerge")mergeDevice(pid);
     else if(act==="gdrop")dropDevice(pid);
+    else if(act==="gome"){view={name:"me"};render();window.scrollTo(0,0)}
     else if(act==="golearn"){nameMsg="";view={name:"learn"};render();window.scrollTo(0,0)}
     else if(act==="myname"){const i=document.getElementById("myname"),n=i?i.value.trim():"";if(n&&who){nameMsg="Saved.";renameProfile(who.id,n)}}
     else if(act==="import"){const o=oldData();if(o){LS.set("mlLearn.imported",true);const i=document.getElementById("pname");createProfile((i&&i.value.trim())||"Me",o)}}
@@ -2552,8 +2597,10 @@ app.addEventListener("submit",e=>{
   const msg=document.getElementById("addmsg");
   if(!n){if(msg)msg.textContent="Type a name first.";return}
   if(profiles.some(p=>(p.name||"").toLowerCase()===n.toLowerCase())){if(msg)msg.textContent="There is already a learner with that name.";return}
+  if(view.name==="me"){clearTimeout(pt);flush();LS.set(TABK,{name:"learn"})}
   createProfile(n);
 });
+app.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("rfold"))revOpen=e.target.open},true);
 // Alphabet: highlight the chip for the section under the pinned bar (or the one just tapped), and keep it in view
 const jumpHead=t=>[...app.querySelectorAll("h2.sec")].find(x=>x.textContent.startsWith(t));
 // a tapped chip stays highlighted until the reader scrolls by hand (the last sections can't reach the top of the screen)
