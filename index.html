@@ -208,6 +208,7 @@ h2.sec{font-size:22px;margin:22px 0 4px;color:var(--leaf)}
 .sall{display:grid;gap:2px;margin:16px 0 0}.sall small{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
 .sall .sen{font-size:clamp(22px,6vw,28px);font-weight:700;line-height:1.25}.sall .str{font-size:18px;font-weight:600;color:var(--gold2)}
 .sctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.sctl .sm{display:inline-flex;align-items:center;gap:6px}.sctl svg{width:20px;height:20px}
+.lvp{margin:0 0 10px;color:var(--mute);font-size:15px}
 .wpanel{margin-top:16px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .wph{display:flex;justify-content:space-between;align-items:center;gap:10px}.wph .ml{font-size:34px;font-weight:700;flex:1 1 auto;min-width:0}.wph .hear{flex:none;white-space:nowrap}
 /* .fit text shrinks to its box when a long word would not fit (fitText) */
@@ -412,7 +413,7 @@ const U = [
    ["ഇത് വീട് ആണ്","ithu veedu aanu","this is a house"],["ഇത് എന്റെ അമ്മ ആണ്","ithu ente amma aanu","this is my mother"],["എനിക്ക് ചായ വേണം","enikku chaaya venam","I want tea"],["എനിക്ക് വെള്ളം വേണം","enikku vellam venam","I want water"],["ഞാൻ ചായ കുടിക്കുന്നു","njaan chaaya kudikkunnu","I am drinking tea"],["അവൻ ചോറ് കഴിക്കുന്നു","avan choru kazhikkunnu","he is eating rice"],["എനിക്ക് മലയാളം കുറച്ച് അറിയാം","enikku malayaalam kurachu ariyaam","I know a little Malayalam"]]}]}
 ];
 // drawn icons for the topic lessons and conversations (letter lessons show their letter instead)
-const ICONS={"hand": "<path d=\"M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8\"/><path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>", "people": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75\"/>", "home": "<path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V21h14V9.5\"/><path d=\"M10 21v-6h4v6\"/>", "cup": "<path d=\"M17 8h1a4 4 0 1 1 0 8h-1\"/><path d=\"M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z\"/><path d=\"M6 2v3M10 2v3M14 2v3\"/>", "hash": "<path d=\"M4 9h16M4 15h16M10 3 8 21M16 3l-2 18\"/>", "question": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>", "chat": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/><path d=\"M7 8h10M7 12h6\"/>", "person": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "book": "<path d=\"M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z\"/><path d=\"M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z\"/>", "bag": "<path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z\"/><path d=\"M3 6h18\"/><path d=\"M16 10a4 4 0 0 1-8 0\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\"/>"};
+const ICONS={"hand": "<path d=\"M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8\"/><path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>", "people": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75\"/>", "home": "<path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V21h14V9.5\"/><path d=\"M10 21v-6h4v6\"/>", "cup": "<path d=\"M17 8h1a4 4 0 1 1 0 8h-1\"/><path d=\"M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z\"/><path d=\"M6 2v3M10 2v3M14 2v3\"/>", "hash": "<path d=\"M4 9h16M4 15h16M10 3 8 21M16 3l-2 18\"/>", "question": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>", "chat": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/><path d=\"M7 8h10M7 12h6\"/>", "person": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "book": "<path d=\"M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z\"/><path d=\"M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z\"/>", "bag": "<path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z\"/><path d=\"M3 6h18\"/><path d=\"M16 10a4 4 0 0 1-8 0\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\"/>", "calendar": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/><path d=\"M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01\"/>", "pill": "<path d=\"m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z\"/><path d=\"m8.5 8.5 7 7\"/>", "phone": "<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\"/><path d=\"M11 18h2\"/>", "utensils": "<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"/><path d=\"M7 2v20\"/><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\"/>", "pin": "<path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>", "briefcase": "<rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/>", "umbrella": "<path d=\"M22 12a10.06 10.06 1 0 0-20 0Z\"/><path d=\"M12 12v8a2 2 0 0 0 4 0\"/><path d=\"M12 2v1\"/>"};
 const icon=k=>`<svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
 const gIcon=x=>x.ic&&ICONS[x.ic]?icon(x.ic):esc(x.g);
 const L = U.flatMap(u=>u.ls);
@@ -806,17 +807,169 @@ const SW={
 "കേരളം":["keralam", "Kerala", "The state in South India where Malayalam is spoken.", "kay-ra-lam. The l is said with the tongue curled back."],
 "ഇഷ്ടമാണോ":["ishtamaano", "is (it) liked?", "ഇഷ്ടമാണ് (is liked) + ഓ (question): “to you, is it liked?”", "ish-ta-maa-no. Curl the tongue back for the sh and the t."],
 "വളരെ":["valare", "very", "", "va-la-re. The l is said with the tongue curled back."],
-"വരുമോ":["varumo", "will (you) come?", "വരും (will come) + ഓ (question).", "va-ru-mo. A tapped r."]
+"വരുമോ":["varumo", "will (you) come?", "വരും (will come) + ഓ (question).", "va-ru-mo. A tapped r."],
+"ഈ":["ee","this (before a noun)","On its own, “this” is ഇത് (ithu). ഈ goes in front of a noun: ഈ റോഡ് (this road). “That” is ആ (aa).","ee, a long ee as in “see.”"],
+"ശനിയാഴ്ച":["shaniyaazhcha","Saturday","ശനി (Saturn) + ആഴ്ച (week). The days are named after the planets, as in English.","sha-ni-yaazh-cha. ഴ is the famous Malayalam zh: curl the tongue far back and say something between an r and an l."],
+"ഫ്രീ":["free","free (not busy)","Borrowed from English, as many everyday words are.","free"],
+"ആണോ":["aano","are (you)? is (it)?","ആണ് (is) + ഓ (question).","aa-no. ണ is said with the tongue curled back."],
+"അതെ":["athe","yes, that’s right","Agrees with a statement. To say yes to “is there?” or “do you have?”, answer ഉണ്ട് (undu).","a-the. Dental th, with the tongue on the teeth."],
+"എന്താ":["enthaa","what? why?","The spoken, shortened form of എന്താണ് (what is it). Said alone, it often means “why, what’s up?”","(y)en-thaa"],
+"നമുക്ക്":["namukku","for us, let’s","നമ്മൾ (we, including you) + ക്ക് (to). Starts many “let’s …” sentences.","na-muk-ku. Hold the double k."],
+"ബീച്ചിൽ":["beechil","to the beach, at the beach","ബീച്ച് (beach, from English) + ഇൽ (in, at).","beech-chil"],
+"പോയാലോ":["poyaalo","shall (we) go?","പോയാൽ (if (we) go) + ഓ: “what if we went?” A friendly way to suggest something.","po-yaa-lo"],
+"ഐഡിയ":["aidiya","idea","From English.","ai-di-ya"],
+"എത്ര":["ethra","how much, how many","","eth-ra. Dental th, then a tapped r."],
+"മണിക്ക്":["manikku","at … o’clock","മണി (o’clock, also a bell) + ക്ക് (at). നാല് മണിക്ക് is “at four o’clock.”","ma-nik-ku. ണ is said with the tongue curled back."],
+"വൈകുന്നേരം":["vaikunneram","evening","Covers late afternoon until dark. Morning is രാവിലെ (raavile) and night is രാത്രി (raathri).","vai-kun-nay-ram"],
+"നാല്":["naalu","four","","naa-lu. The ് at the end is a short, half “u.”"],
+"അപ്പോൾ":["appol","then, at that time","Also “so” or “in that case” when picking up what someone said.","ap-pol. Hold the double p."],
+"ചൂട്":["choodu","heat, hot","നല്ല ചൂട് is “really hot.”","choo-du, with the d said with the tongue curled back."],
+"കുറയും":["kurayum","will go down, will lessen","കുറയുക (to decrease) + ഉം (future).","ku-ra-yum. A tapped r."],
+"വരണം":["varanam","should come, must come","വരിക (to come) + അണം (must). ഞാൻ എവിടെ വരണം? is “where should I come?”","va-ra-nam"],
+"തലവേദനയുണ്ട്":["thalavedhanayundu","(I) have a headache","തല (head) + വേദന (pain) + ഉണ്ട് (there is): “to me, there is head pain.”","tha-la-vay-dha-na-yun-du"],
+"എന്തെങ്കിലും":["enthenkilum","anything, something","എന്ത് (what) + എങ്കിലും (even if): “whatever it may be.”","(y)en-then-ki-lum"],
+"മരുന്ന്":["marunnu","medicine","","ma-run-nu. Hold the double n."],
+"എപ്പോൾ":["eppol","when?","എ- turns a word into a question word: അപ്പോൾ (then), എപ്പോൾ (when?).","(y)ep-pol"],
+"തുടങ്ങി":["thudangi","started, began","തുടങ്ങുക (to start) in the past tense.","thu-dan-ngi"],
+"രാവിലെ":["raavile","(in the) morning","","raa-vi-le"],
+"മുതൽ":["muthal","since, from","Comes after the word: രാവിലെ മുതൽ is “since morning.”","mu-thal"],
+"പനി":["pani","fever","","pa-ni"],
+"ഗുളിക":["gulika","tablet, pill","","gu-li-ka, with the l said with the tongue curled back."],
+"കഴിക്കൂ":["kazhikkoo","take (it), eat (it)","കഴിക്കുക (to eat; also to take medicine) + ഊ (polite command).","ka-zhik-koo. ഴ is the curled-back zh."],
+"ദിവസം":["divasam","day","ദിവസം രണ്ട് നേരം is “twice a day.”","di-va-sam"],
+"രണ്ട്":["randu","two","","ran-du, with the nd said with the tongue curled back."],
+"നേരം":["neram","time(s), occasion","രണ്ട് നേരം is “two times.” Also just “time”: നേരം വൈകി (it’s late).","nay-ram"],
+"ഭക്ഷണത്തിന്":["bhakshanaththinu","for food, of a meal","ഭക്ഷണം (food) + ഇന് (to, for). ഭക്ഷണത്തിന് മുമ്പ് is “before food.”","bhak-sha-nath-thi-nu"],
+"മുമ്പോ":["mumpo","before … or","മുമ്പ് (before) + ഓ (or).","mum-po"],
+"ശേഷമോ":["sheshamo","or after","ശേഷം (after) + ഓ (or). Two ഓs make “… or …”: മുമ്പോ ശേഷമോ, “before or after.”","shay-sha-mo"],
+"കഴിഞ്ഞിട്ട്":["kazhinjittu","after (it’s) done","കഴിയുക (to finish) + ഇട്ട് (having). ഭക്ഷണം കഴിഞ്ഞിട്ട് is “once you’ve eaten.”","ka-zhin-jit-tu"],
+"ധാരാളം":["dhaaraalam","plenty, lots","","dhaa-raa-lam. Breathy dh, and the last l with the tongue curled back."],
+"കുടിക്കണം":["kudikkanam","should drink, must drink","കുടിക്കുക (to drink) + അണം (must).","ku-dik-ka-nam"],
+"ഹലോ":["halo","hello (on the phone)","From English, and the usual way to answer the phone.","ha-lo"],
+"അനുവാണ്":["anuvaanu","(it) is Anu","അനു + ആണ് (is). A v slides in between the two vowels.","a-nu-vaa-nu"],
+"ഹായ്":["haay","hi","From English; casual, between friends.","haay"],
+"എന്തുണ്ട്":["enthundu","what’s there? what’s up?","എന്ത് (what) + ഉണ്ട് (there is).","(y)en-thun-du"],
+"വിശേഷം":["vishesham","news","എന്തുണ്ട് വിശേഷം? is the everyday “what’s new?” between friends.","vi-shay-sham"],
+"ഒന്നുമില്ല":["onnumilla","nothing (much)","ഒന്നും (anything) + ഇല്ല (there isn’t): “there isn’t anything.”","on-nu-mil-la"],
+"ഇപ്പോൾ":["ippol","now","ഇ- means “this”: ഇപ്പോൾ is “this time,” now. Compare അപ്പോൾ (then).","ip-pol"],
+"ഓഫീസിലാണ്":["ofeesilaanu","(am) at the office","ഓഫീസ് (office) + ഇൽ (at) + ആണ് (is).","o-fee-si-laa-nu"],
+"തിരക്കിലാണ്":["thirakkilaanu","(am) busy","തിരക്ക് (rush, crowd) + ഇൽ (in) + ആണ്: “I’m in a rush.”","thi-rak-ki-laa-nu"],
+"വിളിക്കാം":["vilikkaam","(I) will call","വിളിക്കുക (to call) + ആം (will, can).","vi-lik-kaam, with the l said with the tongue curled back."],
+"വേണ്ട":["venda","no need, don’t want","The opposite of വേണം (want).","vayn-da"],
+"പറഞ്ഞോളൂ":["paranjolloo","go ahead and tell (me)","പറയുക (to say) + ഓളൂ, a soft way of saying “please, go ahead.”","pa-ran-jol-loo"],
+"അമ്മയുടെ":["ammayude","mother’s","അമ്മ (mother) + ഉടെ (’s).","am-ma-yu-de"],
+"പിറന്നാളാണ്":["pirannaalaanu","is (the) birthday","പിറന്നാൾ (birthday) + ആണ് (is).","pi-ran-naa-laa-nu"],
+"വരാമോ":["varaamo","can (you) come?","വരിക (to come) + ആം + ഓ (question). A polite invitation.","va-raa-mo"],
+"തീർച്ചയായും":["theerchayaayum","of course, definitely","","theer-cha-yaa-yum"],
+"വേണ്ടത്":["vendathu","(what is) wanted","വേണം (want) as a noun: എന്താണ് വേണ്ടത്? is “what would you like?”","vayn-da-thu"],
+"മസാല":["masaala","masala, spiced","","ma-saa-la"],
+"ദോശയും":["doshayum","and a dosa","ദോശ (a thin rice-and-lentil pancake) + ഉം (and). Put ഉം on each item: ദോശയും കാപ്പിയും, “dosa and coffee.”","doh-sha-yum"],
+"കാപ്പിയും":["kaappiyum","and a coffee","കാപ്പി (coffee) + ഉം (and).","kaap-pi-yum"],
+"കാപ്പിക്ക്":["kaappikku","for the coffee, in the coffee","കാപ്പി + ക്ക് (to, for).","kaap-pik-ku"],
+"പഞ്ചസാര":["panchasaara","sugar","","pan-cha-saa-ra"],
+"ഇല്ലാതെ":["illaathe","without","ഇല്ല (isn’t) + ആതെ: “not having.” പഞ്ചസാര ഇല്ലാതെ is “without sugar.”","il-laa-the"],
+"വേറെ":["vere","other, else","","vay-re"],
+"ഇത്ര":["ithra","this much","Compare എത്ര (how much?).","ith-ra"],
+"ബിൽ":["bil","bill, check","From English.","bil"],
+"നൂറ്റിയിരുപത്":["noottiyirupathu","a hundred and twenty","നൂറ് (100) + ഇരുപത് (20). The ending of നൂറ് changes to നൂറ്റി when another number follows.","noot-ti-yi-ru-pa-thu"],
+"കാർഡ്":["kaardu","card","From English.","kaar-du"],
+"എടുക്കുമോ":["edukkumo","will (you) take?","എടുക്കുക (to take) + ഉം (will) + ഓ (question).","(y)e-duk-ku-mo"],
+"എടുക്കും":["edukkum","(we) will take, (we) do take","എടുക്കുക (to take) + ഉം. Answering with the verb alone is the natural “yes.”","(y)e-duk-kum"],
+"ക്ഷമിക്കണം":["kshamikkanam","excuse me, sorry","ക്ഷമിക്കുക (to forgive) + അണം: “(you) must forgive (me).”","ksha-mik-ka-nam"],
+"അഡ്രസ്സ്":["adrassu","address","From English.","a-dras-su"],
+"എവിടെയാണെന്ന്":["evideyaanennu","where (it) is","എവിടെയാണ് (where is it) + എന്ന് (that): “that it is where.” എന്ന് wraps one sentence inside another.","(y)e-vi-de-yaa-nen-nu"],
+"നോക്കട്ടെ":["nokkatte","let me see","നോക്കുക (to look) + അട്ടെ (let me).","nok-kat-te"],
+"പള്ളിയുടെ":["palliyude","the church’s, of the church","പള്ളി (church; also mosque) + ഉടെ (’s).","pal-li-yu-de"],
+"അടുത്താണ്":["aduththaanu","is near","അടുത്ത് (near) + ആണ് (is). It follows the place: പള്ളിയുടെ അടുത്താണ്, “near the church.”","a-duth-thaa-nu"],
+"ഇവിടെ":["ivide","here","ഇ- for “this”: ഇവിടെ (here) and എവിടെ (where?).","(y)i-vi-de"],
+"നിന്ന്":["ninnu","from","Follows the place: ഇവിടെ നിന്ന്, “from here.”","nin-nu"],
+"ദൂരമുണ്ടോ":["dooramundo","is (it) far?","ദൂരം (distance) + ഉണ്ടോ (is there?): “is there distance?”","doo-ra-mun-do"],
+"അധികം":["adhikam","much, too much","അധികം ഇല്ല is “not much.”","a-dhi-kam"],
+"നടന്നാൽ":["nadannaal","if (you) walk","നടക്കുക (to walk) + ആൽ (if).","na-dan-naal"],
+"പത്ത്":["paththu","ten","","path-thu"],
+"മിനിറ്റ്":["minittu","minute(s)","From English.","mi-nit-tu"],
+"റോഡിലൂടെ":["rodiloode","along the road","റോഡ് (road) + ഇൽ (on) + ഊടെ (through, along).","ro-di-loo-de"],
+"പോയി":["poyi","go, and then …","പോവുക (to go) in a joining form: നേരെ പോയി … തിരിയണം, “go straight, then turn.”","po-yi"],
+"രണ്ടാമത്തെ":["randaamaththe","second","രണ്ട് (two) + ആമത്തെ (-th).","ran-daa-math-the"],
+"വളവിൽ":["valavil","at the bend","വളവ് (bend, curve in the road) + ഇൽ (at).","va-la-vil"],
+"ഇടത്തോട്ട്":["idaththottu","to the left","ഇടത് (left) + ഓട്ട് (toward). Right is വലത്തോട്ട് (valaththottu).","i-dath-thot-tu"],
+"തിരിയണം":["thiriyanam","(you) need to turn","തിരിയുക (to turn) + അണം (must).","thi-ri-ya-nam"],
+"അല്ലേ":["alle","right? isn’t it?","അല്ല (is not) + ഏ. Added at the end to check: “…, right?”","al-lay"],
+"വഴി":["vazhi","way, road","","va-zhi. The curled-back zh."],
+"തെറ്റിയാൽ":["thettiyaal","if (it) goes wrong","തെറ്റുക (to go wrong) + ആൽ (if). വഴി തെറ്റിയാൽ is “if you lose your way.”","thet-ti-yaal"],
+"ആരോടെങ്കിലും":["aarodenkilum","(to) someone, anyone","ആര് (who) + ഓട് (to) + എങ്കിലും (any).","aa-ro-den-ki-lum"],
+"ചോദിച്ചാൽ":["chodhichaal","if (you) ask","ചോദിക്കുക (to ask) + ആൽ (if). … ചോദിച്ചാൽ മതി is “just ask …”: “asking is enough.”","cho-dhich-chaal"],
+"ഉപകാരം":["upakaaram","help, a favor","വളരെ ഉപകാരം is a warm “thanks, that really helps.”","u-pa-kaa-ram"],
+"എന്തിനാണ്":["enthinaanu","why? for what?","എന്ത് (what) + ഇന് (for) + ആണ്.","(y)en-thi-naa-nu"],
+"കേരളത്തിൽ":["keralaththil","in Kerala, to Kerala","കേരളം + ഇൽ (in). The final ം changes to ത്ത before ഇൽ.","kay-ra-lath-thil"],
+"വന്നത്":["vannathu","came (the coming)","വന്നു (came) as a noun. എന്തിനാണ് … വന്നത്? is “why is it that you came?”","van-na-thu"],
+"ജോലിക്കാണ്":["jolikkaanu","(it was) for work","ജോലി (work, job) + ക്ക് (for) + ആണ്.","jo-lik-kaa-nu"],
+"കമ്പനിയിൽ":["kampaniyil","at a company","കമ്പനി (company, from English) + ഇൽ (at).","kam-pa-ni-yil"],
+"എഞ്ചിനീയറാണ്":["enjineeyaraanu","(am) an engineer","എഞ്ചിനീയർ (engineer) + ആണ് (is).","(y)en-ji-nee-ya-raa-nu"],
+"കാലമായി":["kaalamaayi","(it has been) a while","കാലം (time, period) + ആയി (has become). എത്ര കാലമായി? is “how long has it been?”","kaa-la-maa-yi"],
+"ആറ്":["aaru","six","","aa-ru. The r here is a firmer trill, made with the tongue tip."],
+"മാസമായി":["maasamaayi","(it has been) … months","മാസം (month) + ആയി (has become): ആറ് മാസമായി, “it’s been six months.”","maa-sa-maa-yi"],
+"പക്ഷേ":["pakshe","but","","pak-shay"],
+"ഇപ്പോഴും":["ippozhum","still, even now","ഇപ്പോൾ (now) + ഉം (even).","ip-po-zhum"],
+"നന്നായി":["nannaayi","well","നല്ല (good) as an adverb.","nan-naa-yi"],
+"സംസാരിക്കാൻ":["samsaarikkaan","to speak","സംസാരിക്കുക (to speak) + ആൻ (to).","sam-saa-rik-kaan"],
+"പറ്റുന്നില്ല":["pattunnilla","(I) can’t, it isn’t possible","പറ്റുക (to be possible) + ഉന്നില്ല (isn’t …ing).","pat-tun-nil-la"],
+"അയ്യോ":["ayyo","oh no! oh!","Malayalis say it all the time: in surprise, sympathy or protest.","ay-yo"],
+"സംസാരിക്കുന്നുണ്ടല്ലോ":["samsaarikkunnundallo","(you) do speak!","സംസാരിക്കുന്നുണ്ട് (are speaking) + അല്ലോ, which adds “you know!” or “after all!”","sam-saa-rik-kun-nun-dal-lo"],
+"അങ്ങനെ":["angane","like that, so","","an-nga-ne"],
+"പറഞ്ഞതിൽ":["paranjathil","in saying","പറഞ്ഞു (said) + അതിൽ (in that). … പറഞ്ഞതിൽ സന്തോഷം is “glad you said so.”","pa-ran-ja-thil"],
+"എല്ലാ":["ellaa","every, all","","(y)el-laa"],
+"ദിവസവും":["divasavum","day (every day)","ദിവസം (day) + ഉം. എല്ലാ ദിവസവും is “every day.”","di-va-sa-vum"],
+"പഠിക്കും":["padikkum","(I) study, (I) will study","പഠിക്കുക + ഉം. The ഉം ending is used for habits as well as the future.","pa-dik-kum"],
+"ഏറ്റവും":["ettavum","most","Put before a word to make “most …”: ഏറ്റവും ഇഷ്ടം, “liked most.”","ayt-ta-vum"],
+"ഇഷ്ടം":["ishtam","liking, favorite","എനിക്ക് ഇഷ്ടമാണ് is “I like (it).”","ish-tam"],
+"ഇവിടത്തെ":["ividaththe","of here, (the) local","ഇവിടെ (here) + അത്തെ (of).","i-vi-dath-the"],
+"ആളുകളും":["aalukalum","and the people","ആൾ (person) + കൾ (plural) + ഉം (and).","aa-lu-ka-lum"],
+"ഭക്ഷണവും":["bhakshanavum","and the food","ഭക്ഷണം (food) + ഉം (and).","bhak-sha-na-vum"],
+"മഴയും":["mazhayum","and the rain","മഴ (rain) + ഉം (and).","ma-zha-yum"],
+"മഴ":["mazha","rain","","ma-zha. The curled-back zh, as in മലയാളം."],
+"പെയ്യുമെന്ന്":["peyyumennu","that (it) will rain","പെയ്യും (will fall, of rain) + എന്ന് (that).","pey-yu-men-nu"],
+"തോന്നുന്നു":["thonnunnu","(it) seems","തോന്നുക (to seem, to feel). … എന്ന് തോന്നുന്നു is “it seems that …,” “I think …”","thon-nun-nu"],
+"പോകാൻ":["pokaan","to go","പോവുക (to go) + ആൻ (to).","po-kaan"],
+"പറ്റില്ലല്ലോ":["pattillallo","(we) can’t, can we","പറ്റില്ല (not possible) + അല്ലോ (you know). Sounds a little disappointed.","pat-til-lal-lo"],
+"സാരമില്ല":["saaramilla","never mind, it’s okay","സാരം (importance) + ഇല്ല: “it doesn’t matter.”","saa-ra-mil-la"],
+"സിനിമയ്ക്ക്":["sinimaykku","to a movie","സിനിമ (movie) + ക്ക് (to).","si-ni-may-ku"],
+"കാര്യം":["kaaryam","thing, matter","നല്ല കാര്യം is “good idea,” “sounds good.”","kaar-yam"],
+"ഏത്":["ethu","which?","","ay-thu"],
+"സിനിമ":["sinima","movie, film","","si-ni-ma"],
+"പുതിയ":["puthiya","new","","pu-thi-ya"],
+"സിനിമയുണ്ട്":["sinimayundu","there’s a movie","സിനിമ + ഉണ്ട് (there is).","si-ni-ma-yun-du"],
+"ഇംഗ്ലീഷ്":["imgleeshu","English","","im-glee-shu"],
+"സബ്ടൈറ്റിൽ":["sabtaittil","subtitles","From English.","sab-tai-til"],
+"ഉണ്ടാകും":["undaakum","there will be, (I) will be","ഉണ്ട് (there is) in the future. Also “I’ll be (there).”","un-daa-kum"],
+"എങ്കിൽ":["enkil","then, in that case","","(y)en-kil"],
+"ടിക്കറ്റ്":["tikkattu","ticket(s)","From English.","tik-kat-tu"],
+"ബുക്ക്":["bukku","book (reserve)","From English. ബുക്ക് ചെയ്യുക is “to book.”","buk-ku"],
+"ചെയ്യാം":["cheyyaam","(I) will do","ചെയ്യുക (to do) + ആം. Pairs with English words to make verbs: ബുക്ക് ചെയ്യാം, “I’ll book.”","chey-yaam"],
+"ആറരയ്ക്ക്":["aararaykku","at six-thirty","ആറ് (six) + അര (half) + ക്ക് (at).","aa-ra-ray-ku"],
+"തിയേറ്ററിന്റെ":["thiyettarinte","the theater’s","തിയേറ്റർ (theater) + ഇന്റെ (’s). … മുന്നിൽ is “in front of …”","thi-yayt-ta-rin-te"],
+"മുന്നിൽ":["munnil","in front","","mun-nil"],
+"മഴയാണെങ്കിൽ":["mazhayaanenkil","if (it’s) raining","മഴ (rain) + ആണ് (is) + എങ്കിൽ (if).","ma-zha-yaa-nen-kil"],
+"കുട":["kuda","umbrella","","ku-da, with the d said with the tongue curled back."],
+"കൊണ്ടുവരാൻ":["konduvaraan","to bring","കൊണ്ടു (taking) + വരാൻ (to come): “to come taking it.”","kon-du-va-raan"],
+"മറക്കരുത്":["marakkaruthu","don’t forget","മറക്കുക (to forget) + അരുത് (must not).","ma-rak-ka-ru-thu"]
 };
 // conversations between two people: who:[[name, voice],[name, voice]] for speakers a and b; s: [speaker, Malayalam, English]
 const SPT=[
- {id:"c1",ic:"hand",t:"Saying hello",g:"ന",d:"Anu and Sam bump into each other.",who:[["Anu", "f"], ["Sam", "m"]],s:[["a", "നമസ്കാരം!", "Hello!"], ["b", "നമസ്കാരം! സുഖമാണോ?", "Hello! How are you?"], ["a", "എനിക്ക് സുഖമാണ്. നിങ്ങൾക്കോ?", "I’m well. And you?"], ["b", "എനിക്കും സുഖമാണ്, നന്ദി", "I’m well too, thank you."], ["a", "എനിക്ക് പോകണം. പിന്നെ കാണാം!", "I have to go. See you later!"], ["b", "ശരി, പിന്നെ കാണാം!", "Okay, see you later!"]]},
- {id:"c2",ic:"person",t:"Getting to know you",g:"ഞാ",d:"Anu and Sam meet for the first time.",who:[["Anu", "f"], ["Sam", "m"]],s:[["a", "നിങ്ങളുടെ പേര് എന്താണ്?", "What’s your name?"], ["b", "എന്റെ പേര് സാം ആണ്. നിങ്ങളുടെ പേരോ?", "My name is Sam. And yours?"], ["a", "എന്റെ പേര് അനു ആണ്", "My name is Anu."], ["a", "നിങ്ങൾ എവിടെ നിന്നാണ്?", "Where are you from?"], ["b", "ഞാൻ അമേരിക്കയിൽ നിന്നാണ്. നിങ്ങളോ?", "I’m from America. And you?"], ["a", "ഞാൻ കൊച്ചിയിൽ നിന്നാണ്", "I’m from Kochi."], ["b", "പരിചയപ്പെട്ടതിൽ സന്തോഷം", "Nice to meet you."], ["a", "എനിക്കും സന്തോഷം", "Nice to meet you too."]]},
- {id:"c3",ic:"book",t:"Learning Malayalam",g:"മ",d:"Anu asks how much Malayalam Sam knows.",who:[["Anu", "f"], ["Sam", "m"]],s:[["a", "നിങ്ങൾക്ക് മലയാളം അറിയാമോ?", "Do you know Malayalam?"], ["b", "എനിക്ക് കുറച്ച് മലയാളം അറിയാം", "I know a little Malayalam."], ["b", "ഞാൻ മലയാളം പഠിക്കുന്നു", "I’m learning Malayalam."], ["a", "കൊള്ളാം! നിങ്ങൾ എവിടെ താമസിക്കുന്നു?", "Nice! Where do you live?"], ["b", "എനിക്ക് മനസ്സിലായില്ല. പതുക്കെ പറയാമോ?", "I didn’t understand. Could you say it slowly?"], ["a", "ശരി. നിങ്ങൾ എവിടെ താമസിക്കുന്നു?", "Okay. Where do you live?"], ["b", "ഞാൻ അമേരിക്കയിൽ താമസിക്കുന്നു", "I live in America."]]},
- {id:"c4",ic:"home",t:"Meeting the family",g:"അ",d:"Sam visits Anu’s home.",who:[["Anu", "f"], ["Sam", "m"]],s:[["a", "ഇത് എന്റെ അമ്മയാണ്", "This is my mother."], ["b", "നമസ്കാരം!", "Hello!"], ["b", "നിങ്ങളുടെ അച്ഛൻ എവിടെയാണ്?", "Where is your father?"], ["a", "അച്ഛൻ വീട്ടിൽ ഉണ്ട്", "Father is at home."], ["b", "നിങ്ങൾക്ക് സഹോദരങ്ങൾ ഉണ്ടോ?", "Do you have brothers or sisters?"], ["a", "എനിക്ക് ഒരു ചേട്ടൻ ഉണ്ട്. നിങ്ങൾക്ക് കുട്ടികൾ ഉണ്ടോ?", "I have an elder brother. Do you have children?"], ["b", "ഇല്ല, എനിക്ക് കുട്ടികൾ ഇല്ല", "No, I don’t have children."]]},
- {id:"c5",ic:"cup",t:"At the table",g:"ചാ",d:"Anu serves Sam a meal.",who:[["Anu", "f"], ["Sam", "m"]],s:[["a", "ചായ വേണോ?", "Would you like tea?"], ["b", "എനിക്ക് ഒരു ചായ വേണം", "I’d like a tea."], ["a", "നിങ്ങൾക്ക് വിശക്കുന്നുണ്ടോ?", "Are you hungry?"], ["b", "ഉണ്ട്, എനിക്ക് വിശക്കുന്നു", "Yes, I’m hungry."], ["a", "എരിവ് വേണോ?", "Do you want it spicy?"], ["b", "എരിവ് കുറച്ച് മതി", "Just a little spice, please."], ["b", "ഭക്ഷണം നന്നായിട്ടുണ്ട്! എനിക്ക് ഇത് ഇഷ്ടമാണ്", "The food is really good! I like this."], ["a", "കുറച്ച് കൂടി വേണോ?", "Would you like a little more?"], ["b", "മതി, നന്ദി", "That’s enough, thank you."]]},
- {id:"c6",ic:"bag",t:"At the shop",g:"ബ",d:"Sam buys something and asks the way.",who:[["Sam", "m"], ["Shopkeeper", "f"]],s:[["a", "ഇത് എത്രയാണ്?", "How much is this?"], ["b", "നൂറ് രൂപ", "A hundred rupees."], ["a", "ശരി. ബസ് സ്റ്റാൻഡ് എവിടെയാണ്?", "Okay. Where is the bus station?"], ["b", "നേരെ പോകൂ", "Go straight ahead."], ["a", "കുറച്ച് വെള്ളം തരാമോ?", "Could I have some water?"], ["b", "ഇതാ", "Here you are."], ["a", "നന്ദി!", "Thank you!"]]},
- {id:"c7",ic:"sun",t:"A hot day",g:"ഇ",d:"Sam is worn out by the Kerala heat.",who:[["Anu", "f"], ["Sam", "m"]],s:[["a", "എന്ത് പറ്റി?", "What’s wrong?"], ["b", "എനിക്ക് ക്ഷീണമുണ്ട്. ഇന്ന് നല്ല ചൂടാണ്", "I’m tired. It’s really hot today."], ["a", "കുറച്ച് വെള്ളം വേണോ?", "Would you like some water?"], ["b", "വേണം, നന്ദി", "Yes please, thank you."], ["a", "നിങ്ങൾക്ക് കേരളം ഇഷ്ടമാണോ?", "Do you like Kerala?"], ["b", "എനിക്ക് കേരളം വളരെ ഇഷ്ടമാണ്", "I like Kerala very much."], ["a", "നാളെ വരുമോ?", "Will you come tomorrow?"], ["b", "ഞാൻ നാളെ വരാം", "I’ll come tomorrow."]]}
+ {id:"c1",lv:1,ic:"hand",t:"Saying hello",g:"ന",d:"Anu and Sam bump into each other.",who:[["Anu", "f"], ["Sam", "m"]],s:[["a", "നമസ്കാരം!", "Hello!"], ["b", "നമസ്കാരം! സുഖമാണോ?", "Hello! How are you?"], ["a", "എനിക്ക് സുഖമാണ്. നിങ്ങൾക്കോ?", "I’m well. And you?"], ["b", "എനിക്കും സുഖമാണ്, നന്ദി", "I’m well too, thank you."], ["a", "എനിക്ക് പോകണം. പിന്നെ കാണാം!", "I have to go. See you later!"], ["b", "ശരി, പിന്നെ കാണാം!", "Okay, see you later!"]]},
+ {id:"c2",lv:1,ic:"person",t:"Getting to know you",g:"ഞാ",d:"Anu and Sam meet for the first time.",who:[["Anu", "f"], ["Sam", "m"]],s:[["a", "നിങ്ങളുടെ പേര് എന്താണ്?", "What’s your name?"], ["b", "എന്റെ പേര് സാം ആണ്. നിങ്ങളുടെ പേരോ?", "My name is Sam. And yours?"], ["a", "എന്റെ പേര് അനു ആണ്", "My name is Anu."], ["a", "നിങ്ങൾ എവിടെ നിന്നാണ്?", "Where are you from?"], ["b", "ഞാൻ അമേരിക്കയിൽ നിന്നാണ്. നിങ്ങളോ?", "I’m from America. And you?"], ["a", "ഞാൻ കൊച്ചിയിൽ നിന്നാണ്", "I’m from Kochi."], ["b", "പരിചയപ്പെട്ടതിൽ സന്തോഷം", "Nice to meet you."], ["a", "എനിക്കും സന്തോഷം", "Nice to meet you too."]]},
+ {id:"c3",lv:1,ic:"book",t:"Learning Malayalam",g:"മ",d:"Anu asks how much Malayalam Sam knows.",who:[["Anu", "f"], ["Sam", "m"]],s:[["a", "നിങ്ങൾക്ക് മലയാളം അറിയാമോ?", "Do you know Malayalam?"], ["b", "എനിക്ക് കുറച്ച് മലയാളം അറിയാം", "I know a little Malayalam."], ["b", "ഞാൻ മലയാളം പഠിക്കുന്നു", "I’m learning Malayalam."], ["a", "കൊള്ളാം! നിങ്ങൾ എവിടെ താമസിക്കുന്നു?", "Nice! Where do you live?"], ["b", "എനിക്ക് മനസ്സിലായില്ല. പതുക്കെ പറയാമോ?", "I didn’t understand. Could you say it slowly?"], ["a", "ശരി. നിങ്ങൾ എവിടെ താമസിക്കുന്നു?", "Okay. Where do you live?"], ["b", "ഞാൻ അമേരിക്കയിൽ താമസിക്കുന്നു", "I live in America."]]},
+ {id:"c4",lv:1,ic:"home",t:"Meeting the family",g:"അ",d:"Sam visits Anu’s home.",who:[["Anu", "f"], ["Sam", "m"]],s:[["a", "ഇത് എന്റെ അമ്മയാണ്", "This is my mother."], ["b", "നമസ്കാരം!", "Hello!"], ["b", "നിങ്ങളുടെ അച്ഛൻ എവിടെയാണ്?", "Where is your father?"], ["a", "അച്ഛൻ വീട്ടിൽ ഉണ്ട്", "Father is at home."], ["b", "നിങ്ങൾക്ക് സഹോദരങ്ങൾ ഉണ്ടോ?", "Do you have brothers or sisters?"], ["a", "എനിക്ക് ഒരു ചേട്ടൻ ഉണ്ട്. നിങ്ങൾക്ക് കുട്ടികൾ ഉണ്ടോ?", "I have an elder brother. Do you have children?"], ["b", "ഇല്ല, എനിക്ക് കുട്ടികൾ ഇല്ല", "No, I don’t have children."]]},
+ {id:"c5",lv:1,ic:"cup",t:"At the table",g:"ചാ",d:"Anu serves Sam a meal.",who:[["Anu", "f"], ["Sam", "m"]],s:[["a", "ചായ വേണോ?", "Would you like tea?"], ["b", "എനിക്ക് ഒരു ചായ വേണം", "I’d like a tea."], ["a", "നിങ്ങൾക്ക് വിശക്കുന്നുണ്ടോ?", "Are you hungry?"], ["b", "ഉണ്ട്, എനിക്ക് വിശക്കുന്നു", "Yes, I’m hungry."], ["a", "എരിവ് വേണോ?", "Do you want it spicy?"], ["b", "എരിവ് കുറച്ച് മതി", "Just a little spice, please."], ["b", "ഭക്ഷണം നന്നായിട്ടുണ്ട്! എനിക്ക് ഇത് ഇഷ്ടമാണ്", "The food is really good! I like this."], ["a", "കുറച്ച് കൂടി വേണോ?", "Would you like a little more?"], ["b", "മതി, നന്ദി", "That’s enough, thank you."]]},
+ {id:"c6",lv:1,ic:"bag",t:"At the shop",g:"ബ",d:"Sam buys something and asks the way.",who:[["Sam", "m"], ["Shopkeeper", "f"]],s:[["a", "ഇത് എത്രയാണ്?", "How much is this?"], ["b", "നൂറ് രൂപ", "A hundred rupees."], ["a", "ശരി. ബസ് സ്റ്റാൻഡ് എവിടെയാണ്?", "Okay. Where is the bus station?"], ["b", "നേരെ പോകൂ", "Go straight ahead."], ["a", "കുറച്ച് വെള്ളം തരാമോ?", "Could I have some water?"], ["b", "ഇതാ", "Here you are."], ["a", "നന്ദി!", "Thank you!"]]},
+ {id:"c7",lv:1,ic:"sun",t:"A hot day",g:"ഇ",d:"Sam is worn out by the Kerala heat.",who:[["Anu", "f"], ["Sam", "m"]],s:[["a", "എന്ത് പറ്റി?", "What’s wrong?"], ["b", "എനിക്ക് ക്ഷീണമുണ്ട്. ഇന്ന് നല്ല ചൂടാണ്", "I’m tired. It’s really hot today."], ["a", "കുറച്ച് വെള്ളം വേണോ?", "Would you like some water?"], ["b", "വേണം, നന്ദി", "Yes please, thank you."], ["a", "നിങ്ങൾക്ക് കേരളം ഇഷ്ടമാണോ?", "Do you like Kerala?"], ["b", "എനിക്ക് കേരളം വളരെ ഇഷ്ടമാണ്", "I like Kerala very much."], ["a", "നാളെ വരുമോ?", "Will you come tomorrow?"], ["b", "ഞാൻ നാളെ വരാം", "I’ll come tomorrow."]]},
+ {id:"c8",lv:2,ic:"calendar",t:"Weekend plans",g:"ശ",d:"Anu asks Sam to the beach.",who:[["Anu","f"],["Sam","m"]],s:[["a","ഈ ശനിയാഴ്ച നിങ്ങൾ ഫ്രീ ആണോ?","Are you free this Saturday?"],["b","അതെ, എന്താ?","Yes, why?"],["a","നമുക്ക് ബീച്ചിൽ പോയാലോ?","Shall we go to the beach?"],["b","നല്ല ഐഡിയ! എത്ര മണിക്ക്?","Good idea! What time?"],["a","വൈകുന്നേരം നാല് മണിക്ക്. അപ്പോൾ ചൂട് കുറയും","At four in the evening. It’ll be cooler then."],["b","ശരി. ഞാൻ എവിടെ വരണം?","Okay. Where should I meet you?"],["a","ഞാൻ നിങ്ങളുടെ വീട്ടിൽ വരാം","I’ll come to your place."],["b","ശരി, അപ്പോൾ ശനിയാഴ്ച കാണാം!","Great, see you on Saturday then!"]]},
+ {id:"c9",lv:2,ic:"pill",t:"At the pharmacy",g:"മ",d:"Sam has a headache and asks the pharmacist for help.",who:[["Sam","m"],["Pharmacist","f"]],s:[["a","എനിക്ക് തലവേദനയുണ്ട്. എന്തെങ്കിലും മരുന്ന് ഉണ്ടോ?","I have a headache. Do you have anything for it?"],["b","എപ്പോൾ തുടങ്ങി?","When did it start?"],["a","ഇന്ന് രാവിലെ മുതൽ","Since this morning."],["b","പനി ഉണ്ടോ?","Do you have a fever?"],["a","ഇല്ല, പനി ഇല്ല","No, no fever."],["b","ഈ ഗുളിക കഴിക്കൂ. ദിവസം രണ്ട് നേരം","Take this tablet, twice a day."],["a","ഭക്ഷണത്തിന് മുമ്പോ ശേഷമോ?","Before or after food?"],["b","ഭക്ഷണം കഴിഞ്ഞിട്ട്. ധാരാളം വെള്ളം കുടിക്കണം","After eating. And drink plenty of water."],["a","ശരി, നന്ദി","Okay, thank you."]]},
+ {id:"c10",lv:2,ic:"phone",t:"A phone call",g:"ഹ",d:"Anu calls Sam with an invitation.",who:[["Anu","f"],["Sam","m"]],s:[["a","ഹലോ, സാം? ഞാൻ അനുവാണ്","Hello, Sam? It’s Anu."],["b","ഹായ് അനു! എന്തുണ്ട് വിശേഷം?","Hi Anu! What’s new?"],["a","ഒന്നുമില്ല. നിങ്ങൾ ഇപ്പോൾ എവിടെയാണ്?","Not much. Where are you right now?"],["b","ഞാൻ ഓഫീസിലാണ്. കുറച്ച് തിരക്കിലാണ്","I’m at the office. I’m a bit busy."],["a","ശരി, ഞാൻ പിന്നെ വിളിക്കാം","Okay, I’ll call you later."],["b","വേണ്ട, പറഞ്ഞോളൂ","No, it’s fine, go ahead."],["a","നാളെ അമ്മയുടെ പിറന്നാളാണ്. വൈകുന്നേരം വീട്ടിൽ വരാമോ?","It’s my mom’s birthday tomorrow. Can you come over in the evening?"],["b","തീർച്ചയായും! ഞാൻ വരാം","Of course! I’ll be there."]]},
+ {id:"c11",lv:2,ic:"utensils",t:"Ordering food",g:"ദോ",d:"Sam orders breakfast at a small restaurant.",who:[["Sam","m"],["Waiter","f"]],s:[["b","എന്താണ് വേണ്ടത്?","What would you like?"],["a","ഒരു മസാല ദോശയും ഒരു കാപ്പിയും","A masala dosa and a coffee."],["b","കാപ്പിക്ക് പഞ്ചസാര വേണോ?","Sugar in your coffee?"],["a","വേണ്ട, പഞ്ചസാര ഇല്ലാതെ","No, without sugar."],["b","വേറെ എന്തെങ്കിലും?","Anything else?"],["a","ഇപ്പോൾ ഇത്ര മതി","That’s all for now."],["a","ബിൽ തരാമോ?","Could I have the bill?"],["b","ഇതാ. നൂറ്റിയിരുപത് രൂപ","Here you are. A hundred and twenty rupees."],["a","കാർഡ് എടുക്കുമോ?","Do you take cards?"],["b","എടുക്കും","Yes, we do."]]},
+ {id:"c12",lv:3,ic:"pin",t:"Asking the way",g:"വ",d:"Sam is lost and asks a passer-by for directions.",who:[["Sam","m"],["Passer-by","f"]],s:[["a","ക്ഷമിക്കണം, ഈ അഡ്രസ്സ് എവിടെയാണെന്ന് അറിയാമോ?","Excuse me, do you know where this address is?"],["b","നോക്കട്ടെ. ഇത് പള്ളിയുടെ അടുത്താണ്","Let me see. It’s near the church."],["a","ഇവിടെ നിന്ന് ദൂരമുണ്ടോ?","Is it far from here?"],["b","അധികം ഇല്ല. നടന്നാൽ പത്ത് മിനിറ്റ്","Not really. About ten minutes on foot."],["b","ഈ റോഡിലൂടെ നേരെ പോയി, രണ്ടാമത്തെ വളവിൽ ഇടത്തോട്ട് തിരിയണം","Go straight down this road, then turn left at the second bend."],["a","രണ്ടാമത്തെ വളവിൽ ഇടത്തോട്ട്, അല്ലേ?","Left at the second bend, right?"],["b","അതെ. വഴി തെറ്റിയാൽ ആരോടെങ്കിലും ചോദിച്ചാൽ മതി","Yes. If you get lost, just ask someone."],["a","വളരെ ഉപകാരം!","That’s a big help, thanks!"]]},
+ {id:"c13",lv:3,ic:"briefcase",t:"Why Kerala?",g:"ജോ",d:"Anu asks Sam about his work and life in Kerala.",who:[["Anu","f"],["Sam","m"]],s:[["a","നിങ്ങൾ എന്തിനാണ് കേരളത്തിൽ വന്നത്?","What brought you to Kerala?"],["b","ജോലിക്കാണ് വന്നത്. ഞാൻ ഒരു കമ്പനിയിൽ എഞ്ചിനീയറാണ്","I came for work. I’m an engineer at a company."],["a","എത്ര കാലമായി ഇവിടെ?","How long have you been here?"],["b","ആറ് മാസമായി. പക്ഷേ ഇപ്പോഴും മലയാളം നന്നായി സംസാരിക്കാൻ പറ്റുന്നില്ല","Six months. But I still can’t speak Malayalam well."],["a","അയ്യോ, നിങ്ങൾ നന്നായി സംസാരിക്കുന്നുണ്ടല്ലോ!","Oh, come on, you speak it well!"],["b","അങ്ങനെ പറഞ്ഞതിൽ സന്തോഷം. ഞാൻ എല്ലാ ദിവസവും കുറച്ച് പഠിക്കും","I’m glad you think so. I study a little every day."],["a","നിങ്ങൾക്ക് ഇവിടെ ഏറ്റവും ഇഷ്ടം എന്താണ്?","What do you like most here?"],["b","ഇവിടത്തെ ആളുകളും ഭക്ഷണവും. പിന്നെ മഴയും!","The people and the food. And the rain!"]]},
+ {id:"c14",lv:3,ic:"umbrella",t:"Rain changes the plan",g:"മ",d:"Rain is coming, so Anu and Sam pick something else to do.",who:[["Anu","f"],["Sam","m"]],s:[["a","ഇന്ന് വൈകുന്നേരം നല്ല മഴ പെയ്യുമെന്ന് തോന്നുന്നു","It looks like it’s going to pour this evening."],["b","അയ്യോ, അപ്പോൾ ബീച്ചിൽ പോകാൻ പറ്റില്ലല്ലോ","Oh no, then we can’t go to the beach."],["a","സാരമില്ല. നമുക്ക് സിനിമയ്ക്ക് പോയാലോ?","Never mind. How about a movie instead?"],["b","നല്ല കാര്യം. ഏത് സിനിമ?","Good idea. Which movie?"],["a","ഒരു പുതിയ മലയാളം സിനിമയുണ്ട്. ഇംഗ്ലീഷ് സബ്ടൈറ്റിൽ ഉണ്ടാകും","There’s a new Malayalam film. It’ll have English subtitles."],["b","എങ്കിൽ കുഴപ്പമില്ല. ടിക്കറ്റ് ഞാൻ ബുക്ക് ചെയ്യാം","Then that works. I’ll book the tickets."],["a","ശരി. ഞാൻ ആറരയ്ക്ക് തിയേറ്ററിന്റെ മുന്നിൽ ഉണ്ടാകും","Okay. I’ll be in front of the theater at six-thirty."],["b","മഴയാണെങ്കിൽ കുട കൊണ്ടുവരാൻ മറക്കരുത്!","If it’s raining, don’t forget an umbrella!"]]}
 ];
 // sentence words: [{ml (as written, punctuation kept), w (bare word)}]; romanization joins the words' and keeps the punctuation
 const swords=ml=>ml.split(" ").map(t=>({ml:t,w:t.replace(/[?,.!]/g,"")}));
@@ -1375,6 +1528,8 @@ ${JOIN.map(j=>`<h3 class="sub">${j.n}</h3><p class="tip">${j.d}</p><div class="g
 <div style="height:20px"></div></main>`;
 }
 /* ---------------- speaking: views ---------------- */
+// conversation levels: [lv, heading, what to expect]
+const LEVELS=[[1,"Beginner","Greetings and simple questions, a few words at a time."],[2,"Intermediate","Everyday errands and plans, with longer lines."],[3,"Advanced","Directions, reasons and opinions, said the way people really talk."]];
 function speakView(){
   const v=view;
   if(v.sid&&spById[v.sid])return sentenceView();
@@ -1382,8 +1537,8 @@ function speakView(){
   if(v.topic&&SPT.some(x=>x.id===v.topic))return convView();
   return `<main class="wrap"><div class="ahead"><h1>Speak</h1><p>Short conversations between two people, to hear, take apart and say out loud.</p></div>
 <div class="how"><div><b>Listen</b><p>Play the whole conversation, or one line at a time.</p></div><div><b>Take it apart</b><p>Tap a line, then any word in it, to see what it means and how it’s built and said.</p></div><div><b>Say it</b><p>Repeat each line after the recording, then try one side of the conversation yourself.</p></div></div>
-<h2 class="sec">Conversations</h2>
-<div class="ls">${SPT.map(tp=>`<button class="lesson" data-stopic="${tp.id}"><span class="g">${gIcon(tp)}</span><span><b>${esc(tp.t)}</b><span class="s">${esc(tp.who[0][0])} &amp; ${esc(tp.who[1][0])} · ${tp.s.length} lines</span></span><span class="st">Open</span></button>`).join("")}</div>
+${LEVELS.map(([lv,h,p])=>`<h2 class="sec">${h}</h2><p class="lvp">${p}</p>
+<div class="ls">${SPT.filter(tp=>tp.lv===lv).map(tp=>`<button class="lesson" data-stopic="${tp.id}"><span class="g">${gIcon(tp)}</span><span><b>${esc(tp.t)}</b><span class="s">${esc(tp.who[0][0])} &amp; ${esc(tp.who[1][0])} · ${tp.s.length} lines</span></span><span class="st">Open</span></button>`).join("")}</div>`).join("")}
 <div style="height:20px"></div></main>`;
 }
 // a conversation as chat bubbles: the first speaker on the left, the second on the right
