@@ -2281,7 +2281,18 @@ function fitText(){for(const el of app.querySelectorAll(".fit")){el.style.fontSi
   let fs=parseFloat(getComputedStyle(el).fontSize);fs=Math.max(14,Math.floor(fs*w/el.scrollWidth));el.style.fontSize=fs+"px";
   while(el.scrollWidth>el.clientWidth&&fs>14)el.style.fontSize=--fs+"px"}}
 if(document.fonts)document.fonts.ready.then(fitText);
+/* ---------------- phone back gesture: go up one level instead of leaving the app ---------------- */
+// the screen's own back or close button, in order of preference; on a tab other than Learn, back goes to Learn
+const UPS=["quit","quit2","w-quit","w-back","sp-rpback","sp-rpback2","sp-list","sp-list2","sp-topics"];
+const upBtn=()=>{for(const id of UPS){const b=document.getElementById(id);if(b)return b}return null};
+const canGoUp=()=>!!who&&(!!upBtn()||(TABS.includes(view.name)&&view.name!=="learn"));
+// while there is somewhere to go up to, keep one extra history entry for the back gesture to use up
+function syncBack(){try{if(canGoUp()&&!(history.state&&history.state.up))history.pushState({up:1},"")}catch(e){}}
+window.addEventListener("popstate",()=>{
+  if(!canGoUp()){history.back();return} // nothing to go up to: carry on leaving the app
+  const b=upBtn();if(b)b.click();else{view={name:"learn"};render();window.scrollTo(0,0)}});
 function render(){
+  queueMicrotask(syncBack);
   const tabs=document.getElementById("tabs");
   if(who&&TABS.includes(view.name))LS.set(TABK,view.name==="speak"?{name:"speak",topic:view.topic||null,sid:view.sid||null}:{name:view.name});
   if(!who&&!busy())view={name:"who"};
