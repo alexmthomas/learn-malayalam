@@ -1069,14 +1069,22 @@ const VKEY="mlLearn.voice";
 // Android phones speak with their own text-to-speech voice when one for Malayalam is installed; elsewhere the recordings play.
 const isAndroid=/Android/i.test(navigator.userAgent);
 let voiceSex=LS.get(VKEY)==="m"?"m":"f";
-const clipFor=t=>{const i=CLIP_IX.get(String(t).replace("…","").trim());return i==null?null:"audio/"+voiceSex+"/"+String(i).padStart(3,"0")+".mp3"};
+// Speak tab sentences and words live in audio/<f|m>/s/, named by a hash of the text (made by tools/speak-clips.mjs).
+const fnv=t=>{let h=0x811c9dc5;for(const c of t){h^=c.codePointAt(0);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,"0")};
+const SPEAK_TEXT=new Set([...SPS.map(x=>x.ml),...Object.keys(SW)]);
+const clipFor=t=>{const k=String(t).replace("…","").trim(),i=CLIP_IX.get(k);
+  if(i!=null)return "audio/"+voiceSex+"/"+String(i).padStart(3,"0")+".mp3";
+  return SPEAK_TEXT.has(k)?"audio/"+voiceSex+"/s/"+fnv(k)+".mp3":null};
 const player=new Audio();player.preload="auto";
+let lastSay=null; // if a clip is missing, the device's own voice (when it has a Malayalam one) says it instead
+player.addEventListener("error",()=>{if(lastSay&&player.src.endsWith(lastSay.c))deviceSay(lastSay.t,lastSay.slow)});
 let voice=null;
 const useDevice=()=>isAndroid&&!!voice;
 const pickVoice=()=>{try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/^ml/i.test(v.lang))||null}catch(e){}};
 if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=()=>{pickVoice();if(!busy())render()}}
 const canSpeak=()=>true;
-const speak=(t,slow)=>{const c=useDevice()?null:clipFor(t);if(c){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}player.pause();player.src=c;player.defaultPlaybackRate=player.playbackRate=slow?.7:1;player.play().catch(()=>{});return}if(!voice)return;try{const busy=speechSynthesis.speaking||speechSynthesis.pending;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace("…",""));u.voice=voice;u.lang=voice.lang;u.rate=slow?.55:.8;window.__utt=u;if(busy)setTimeout(()=>speechSynthesis.speak(u),80);else speechSynthesis.speak(u)}catch(e){}};
+const speak=(t,slow)=>{const c=useDevice()?null:clipFor(t);if(c){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}lastSay={t,slow,c};player.pause();player.src=c;player.defaultPlaybackRate=player.playbackRate=slow?.7:1;player.play().catch(()=>{});return}deviceSay(t,slow)};
+function deviceSay(t,slow){if(!voice)return;try{const busy=speechSynthesis.speaking||speechSynthesis.pending;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace("…",""));u.voice=voice;u.lang=voice.lang;u.rate=slow?.55:.8;window.__utt=u;if(busy)setTimeout(()=>speechSynthesis.speak(u),80);else speechSynthesis.speak(u)}catch(e){}}
 const voicePick=()=>useDevice()?"":`<div class="acct vp"><span>Voice</span><span class="seg">${[["f","Female"],["m","Male"]].map(([k,n])=>`<button class="sm${voiceSex===k?" on":""}" data-act="voice" data-id="${k}" aria-pressed="${voiceSex===k}">${n}</button>`).join("")}</span></div>`;
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
 
