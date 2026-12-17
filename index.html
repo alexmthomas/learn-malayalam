@@ -208,7 +208,11 @@ h2.sec{font-size:22px;margin:22px 0 4px;color:var(--leaf)}
 .sall{display:grid;gap:2px;margin:16px 0 0}.sall small{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
 .sall .sen{font-size:clamp(22px,6vw,28px);font-weight:700;line-height:1.25}.sall .str{font-size:18px;font-weight:600;color:var(--gold2)}
 .sctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.sctl .sm{display:inline-flex;align-items:center;gap:6px}.sctl svg{width:20px;height:20px}
-.lvp{margin:0 0 10px;color:var(--mute);font-size:15px}
+.lvp{margin:0 0 10px;color:var(--mute);font-size:15px}.lvn{color:var(--leaf);white-space:nowrap}
+.lck{display:inline-flex;align-items:center;gap:4px;color:var(--leaf);font-weight:700}.lck svg{width:16px;height:16px}
+.lrnbox{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);text-align:center}.lrnbox p{margin:0 0 10px;color:var(--mute)}
+.lrn{display:inline-flex;align-items:center;justify-content:center;gap:8px}.lrn svg{width:20px;height:20px}
+.lrn.on{background:var(--card);color:var(--leaf);border:2px solid var(--leaf)}.lrn small{font-weight:500;color:var(--mute)}
 .wpanel{margin-top:16px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .wph{display:flex;justify-content:space-between;align-items:center;gap:10px}.wph .ml{font-size:34px;font-weight:700;flex:1 1 auto;min-width:0}.wph .hear{flex:none;white-space:nowrap}
 /* .fit text shrinks to its box when a long word would not fit (fitText) */
@@ -1251,6 +1255,7 @@ function mergeProgress(a,b){
   o.xp=(o.xp||0)+(b.xp||0);
   for(const [k,v] of Object.entries(b.miss))o.miss[k]=(o.miss[k]||0)+(+v||0);
   for(const [k,v] of Object.entries(b.write))if(!(k in o.write))o.write[k]=v;
+  if(b.cvl){o.cvl=Object.assign({},o.cvl);for(const [k,v] of Object.entries(b.cvl))o.cvl[k]=Math.max(o.cvl[k]||0,v)}
   if(b.spk){o.spk=Object.assign({},o.spk);for(const [k,v] of Object.entries(b.spk))o.spk[k]=Math.max(o.spk[k]||0,v)}
   // review schedule: keep the less advanced box for an item both have
   if(b.srs){o.srs=o.srs||{};for(const [k,v] of Object.entries(b.srs))if(!o.srs[k]||v.b<o.srs[k].b)o.srs[k]=v}
@@ -1528,6 +1533,13 @@ ${JOIN.map(j=>`<h3 class="sub">${j.n}</h3><p class="tip">${j.d}</p><div class="g
 <div style="height:20px"></div></main>`;
 }
 /* ---------------- speaking: views ---------------- */
+// conversations marked as learned: S.cvl[id] = when it was marked
+const learned=id=>!!(S.cvl&&S.cvl[id]);
+function toggleLearned(id){S.cvl=Object.assign({},S.cvl);if(S.cvl[id])delete S.cvl[id];else S.cvl[id]=Date.now();persist()}
+const learnBtn=(tp,cls)=>learned(tp.id)
+  ?`<button class="${cls} lrn on" id="sp-learned" aria-pressed="true">${CHK} Learned <small>· tap to undo</small></button>`
+  :`<button class="${cls} lrn" id="sp-learned" aria-pressed="false">Mark as learned</button>`;
+const CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 // conversation levels: [lv, heading, what to expect]
 const LEVELS=[[1,"Beginner","Greetings and simple questions, a few words at a time."],[2,"Intermediate","Everyday errands and plans, with longer lines."],[3,"Advanced","Directions, reasons and opinions, said the way people really talk."]];
 function speakView(){
@@ -1537,8 +1549,9 @@ function speakView(){
   if(v.topic&&SPT.some(x=>x.id===v.topic))return convView();
   return `<main class="wrap"><div class="ahead"><h1>Speak</h1><p>Short conversations between two people, to hear, take apart and say out loud.</p></div>
 <div class="how"><div><b>Listen</b><p>Play the whole conversation, or one line at a time.</p></div><div><b>Take it apart</b><p>Tap a line, then any word in it, to see what it means and how it’s built and said.</p></div><div><b>Say it</b><p>Repeat each line after the recording, then try one side of the conversation yourself.</p></div></div>
-${LEVELS.map(([lv,h,p])=>`<h2 class="sec">${h}</h2><p class="lvp">${p}</p>
-<div class="ls">${SPT.filter(tp=>tp.lv===lv).map(tp=>`<button class="lesson" data-stopic="${tp.id}"><span class="g">${gIcon(tp)}</span><span><b>${esc(tp.t)}</b><span class="s">${esc(tp.who[0][0])} &amp; ${esc(tp.who[1][0])} · ${tp.s.length} lines</span></span><span class="st">Open</span></button>`).join("")}</div>`).join("")}
+${LEVELS.map(([lv,h,p])=>{const ts=SPT.filter(tp=>tp.lv===lv),n=ts.filter(tp=>learned(tp.id)).length;
+  return `<h2 class="sec">${h}</h2><p class="lvp">${p}${n?` <b class="lvn">${n} of ${ts.length} learned</b>`:""}</p>
+<div class="ls">${ts.map(tp=>`<button class="lesson${learned(tp.id)?" done":""}" data-stopic="${tp.id}"><span class="g">${gIcon(tp)}</span><span><b>${esc(tp.t)}</b><span class="s">${esc(tp.who[0][0])} &amp; ${esc(tp.who[1][0])} · ${tp.s.length} lines</span></span><span class="st">${learned(tp.id)?`<span class="lck">${CHK} Learned</span>`:"Open"}</span></button>`).join("")}</div>`}).join("")}
 <div style="height:20px"></div></main>`;
 }
 // a conversation as chat bubbles: the first speaker on the left, the second on the right
@@ -1548,6 +1561,7 @@ function convView(){
 ${guide(`Listen first, then practice with me: I’ll say ${esc(partner(tp)[0])}’s lines and you say ${esc(you(tp)[0])}’s.`)}
 <div class="sctl"><button class="sm" id="sp-rp">Practice with the elephant</button><button class="sm" id="sp-cvplay">${v.playing!=null?"■ Stop":`${SPK} Play conversation`}</button></div>
 <div class="chat">${list.map((x,i)=>`<button class="bub ${x.by}${v.playing===i?" now":""}" data-sid="${x.id}" aria-label="${esc(x.name)}: ${esc(x.en)}"><small>${esc(x.name)}</small><span class="ml">${esc(x.ml)}</span><span class="spen" lang="en">${esc(x.en)}</span><span class="sptr">${esc(x.tr)}</span></button>`).join("")}</div>
+<div class="lrnbox">${learned(tp.id)?"":"<p>Can you follow the whole conversation and say both sides?</p>"}${learnBtn(tp,"go")}</div>
 <div style="height:20px"></div></main>`;
 }
 // role-play: you take Sam's side; the elephant says the other person's lines, in that person's voice
@@ -1557,7 +1571,7 @@ function rpView(){
   const v=view,tp=SPT.find(x=>x.id===v.topic),list=SPS.filter(x=>x.topic===tp.id),i=v.rp,me=you(tp);
   const back=`<button class="back" id="sp-rpback">‹ ${esc(tp.t)}</button>`;
   if(i>=list.length)return `<main class="wrap"><div class="ahead">${back}<h1>Well done!</h1></div><div class="done-c">${ELE("m-happy")}<div class="ml big2">അടിപൊളി!</div><p class="tip">adipoli: fantastic! You said all of ${esc(me[0])}’s lines.</p>
-<button class="go" id="sp-rpagain">Practice again</button><button class="go alt" id="sp-rpback2">Back to the conversation</button></div></main>`;
+${learnBtn(tp,"go")}<button class="go alt" id="sp-rpagain">Practice again</button><button class="go alt" id="sp-rpback2">Back to the conversation</button></div></main>`;
   const x=list[i],mine=x.by===me[1];
   const hist=list.slice(Math.max(0,i-2),i).map(y=>`<div class="bub ${y.by}"><small>${y.by===me[1]?"You":"Elephant"}</small><span class="ml">${esc(y.ml)}</span><span class="spen">${esc(y.en)}</span></div>`).join("");
   const line=`<span class="ml">${esc(x.ml)}</span><span class="spen" lang="en">${esc(x.en)}</span><span class="sptr">${esc(x.tr)}</span>`;
@@ -2337,6 +2351,7 @@ app.addEventListener("click",e=>{
   if(b.id.startsWith("sp-")){const sp=spById[view.sid],list=sp?SPS.filter(x=>x.topic===sp.topic):[],i=list.indexOf(sp);
     switch(b.id){
       case "sp-rp":stopConv();rpGo(0);return;
+      case "sp-learned":toggleLearned(view.topic);render();return;
       case "sp-rpnext":rpGo(view.rp+1);return;
       case "sp-rphear":rpSay();return;
       case "sp-rpagain":rpGo(0);return;
