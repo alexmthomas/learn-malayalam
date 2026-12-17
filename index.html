@@ -39,6 +39,10 @@ h1,h2,h3{font-family:"Google Sans","Noto Sans Malayalam",sans-serif;line-height:
 .hero{min-height:clamp(270px,42vw,330px)}
 .hero svg{position:absolute;inset:0;width:100%;height:100%}
 /* hero scene: the houseboat drifts left to right, the sun's reflection shimmers, the palms sway */
+/* evening in dark mode, midday in light mode (the phone's setting or the one chosen in Profile) */
+.hero .day{display:none}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .hero .day{display:inline}:root:not([data-theme=dark]) .hero .eve{display:none}}
+:root[data-theme=light] .hero .day{display:inline}:root[data-theme=light] .hero .eve{display:none}
 .hero .hb{transform:translateX(420px)} /* where it rests when motion is off; sailBoat() moves it */
 .hero .bob{animation:bob 3.2s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(1.6px)}}
 .hero .glint rect{transform-box:fill-box;transform-origin:center;animation:glint 2.6s ease-in-out infinite alternate}
@@ -1490,19 +1494,28 @@ function makeQuiz(items,pool,boxOf){
 }
 
 /* ---------------- screens ---------------- */
+// a coconut palm on the far bank: x = where it stands, k = size, f = leaning the other way, n = which sway rhythm
+const palm=(x,k,f,n)=>`<g transform="translate(${x} 204) scale(${f?-k:k} ${k})"><path d="M-4 0 C-8 -36 -14 -64 -30 -92 L-24 -95 C-8 -66 0 -36 4 0Z"/><path class="sway s${n}" style="transform-origin:-28px -94px" d="M-28 -94 C-48 -110 -74 -110 -92 -96 C-68 -104 -48 -102 -28 -90Z M-28 -94 C-12 -114 16 -118 34 -106 C12 -108 -8 -102 -26 -89Z M-28 -94 C-32 -116 -46 -130 -68 -134 C-48 -122 -38 -110 -31 -91Z M-28 -94 C-20 -76 0 -66 22 -66 C0 -76 -14 -84 -26 -93Z M-28 -94 C-42 -82 -52 -64 -52 -44 C-46 -64 -38 -78 -26 -90Z"/></g>`;
 function hero(onWho){
   const done=Object.keys(S.done).length;
   const inner=onWho?""
     :`<div class="stats"><span>${done}/${L.length} lessons · ${S.xp} XP · ${streakNow()}-day streak</span></div>`;
   return `<header class="hero${onWho?" hsm":""}">
-<svg viewBox="0 0 800 280" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Kerala backwaters at sunset with coconut palms and a houseboat">
+<svg viewBox="0 0 800 280" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Kerala backwaters below the mountains, with coconut palms and a houseboat">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b4a3b"/><stop offset="1" stop-color="#2f7d5c"/></linearGradient>
+<linearGradient id="skyd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17806e"/><stop offset="1" stop-color="#6cb99a"/></linearGradient>
 <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6d58"/><stop offset="1" stop-color="#0a3b2f"/></linearGradient></defs>
-<rect width="800" height="280" fill="url(#sky)"/>
-<circle cx="640" cy="170" r="54" fill="#e3a72b"/><circle cx="640" cy="170" r="70" fill="#e3a72b" opacity=".18"/>
-<path d="M0 196 C120 180 220 188 330 182 S560 176 800 188 V280 H0Z" fill="#14543f"/>
+<g class="eve"><rect width="800" height="280" fill="url(#sky)"/>
+<circle cx="640" cy="146" r="54" fill="#e3a72b"/><circle cx="640" cy="146" r="72" fill="#e3a72b" opacity=".18"/></g>
+<g class="day"><rect width="800" height="280" fill="url(#skyd)"/>
+<circle cx="742" cy="62" r="34" fill="#f6c94e"/><circle cx="742" cy="62" r="50" fill="#f6c94e" opacity=".2"/><circle cx="742" cy="62" r="70" fill="#f6c94e" opacity=".08"/></g>
+<path d="M0 200 V146 L48 126 L82 136 L136 98 L168 112 L196 104 L250 140 L300 124 L352 148 L410 116 L446 126 L492 86 L526 104 L552 98 L610 136 L664 112 L704 124 L752 94 L800 120 V200Z" fill="#24735b"/>
+<path d="M0 200 V166 L60 150 L118 160 L176 136 L236 156 L296 146 L360 166 L430 142 L482 152 L540 132 L604 158 L660 146 L724 160 L780 140 L800 146 V200Z" fill="#1a6650"/>
+<path d="M0 206 V184 C50 178 90 162 140 168 C190 174 222 158 272 162 C330 167 362 180 420 174 C478 168 512 152 562 158 C612 164 642 180 700 174 C742 170 772 162 800 166 V206Z" fill="#14543f"/>
 <rect y="206" width="800" height="74" fill="url(#wat)"/>
-<g fill="#e3a72b" opacity=".55" class="glint"><rect x="600" y="218" width="80" height="3" rx="1.5"/><rect x="615" y="230" width="50" height="3" rx="1.5"/><rect x="628" y="242" width="24" height="3" rx="1.5"/><rect x="586" y="224" width="18" height="2" rx="1"/><rect x="668" y="236" width="20" height="2" rx="1"/><rect x="636" y="252" width="10" height="2" rx="1"/></g>
+<g fill="#e3a72b" opacity=".55" class="glint eve"><rect x="600" y="218" width="80" height="3" rx="1.5"/><rect x="615" y="230" width="50" height="3" rx="1.5"/><rect x="628" y="242" width="24" height="3" rx="1.5"/><rect x="586" y="224" width="18" height="2" rx="1"/><rect x="668" y="236" width="20" height="2" rx="1"/><rect x="636" y="252" width="10" height="2" rx="1"/></g>
+<g fill="#fff3c4" opacity=".5" class="glint day" transform="translate(102 0)"><rect x="600" y="218" width="80" height="3" rx="1.5"/><rect x="615" y="230" width="50" height="3" rx="1.5"/><rect x="628" y="242" width="24" height="3" rx="1.5"/><rect x="586" y="224" width="18" height="2" rx="1"/><rect x="668" y="236" width="20" height="2" rx="1"/><rect x="636" y="252" width="10" height="2" rx="1"/></g>
+<g fill="#0c3b2f">${[[452,.5,1,1],[516,.62,0,2],[598,.46,1,3],[688,.56,0,1],[34,.8,0,2],[300,.58,1,3],[372,.5,0,1]].map(([x,k,f,n])=>palm(x,k,f,n)).join("")}<path d="M380 207 C430 201 480 203 720 202 V208 H380Z"/></g>
 <g class="hb"><g transform="translate(0 194)"><g class="bob">
 <path d="M-6 30 C30 36 150 36 186 30" stroke="#06281f" stroke-width="8" opacity=".35" fill="none"/>
 <path d="M30 4 C32 -24 148 -24 150 4Z" fill="#c98a2b"/><path d="M68 -16 C70 -33 110 -33 112 -16Z" fill="#b0731f"/>
