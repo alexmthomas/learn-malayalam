@@ -365,6 +365,18 @@ label{font-weight:600;font-size:15px}
 .lesson .st{color:var(--mute);font-weight:500}
 .lesson.next .st{color:var(--gold2);font-weight:700}
 .lesson.next{border-color:var(--line)}
+/* finished things everywhere: the icon turns gold with a white mark, stars and "learned" text turn gold; the row itself stays plain */
+.lesson.lg .g{background:linear-gradient(135deg,#d39516,#b47a0a);border-color:transparent;color:#fff}
+.lesson.lg .st{color:var(--gold2);font-size:17px;letter-spacing:1px}.lesson.lg .lck{color:var(--gold2);font-size:15px;letter-spacing:0}.lvn{color:var(--gold2)}
+.lrn.on{color:var(--gold2);border-color:var(--gold)}
+.lv.done{background:var(--bg);border-color:var(--line);color:var(--ink)}.wcard .lv.done i{background:linear-gradient(135deg,#d39516,#b47a0a);color:#fff}
+.wg.lg{color:var(--gold2)}
+.cell.got>span{position:relative}.cell.got>span::after{content:"";position:absolute;top:2px;right:-16px;width:14px;height:14px;border-radius:50%;background:#c4880f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/9px no-repeat}
+.dok{flex:none;margin-inline-start:auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#d39516,#b47a0a);color:#fff}.dok svg{width:14px;height:14px}
+.drow>span:nth-child(2){min-width:0}
+.dcard .lrn.on{background:var(--bg);color:var(--gold2);border:2px solid var(--gold)}.dlrn{margin:12px 0 0;min-height:44px;display:inline-flex;align-items:center;gap:8px}.dlrn svg{width:18px;height:18px}
+.chip2.gold{border-color:var(--gold);color:var(--gold2)}.chip2.gold.on{background:var(--gold2);border-color:var(--gold2);color:var(--bg)}
+.boxes div:last-child i{background:linear-gradient(#d39516,#b47a0a)}.lesson.lg .st i{font-style:normal;opacity:.35}
 .unit{font-size:20px;margin-top:30px}
 .banner{background:none;border-radius:0;border-left:3px solid var(--gold);padding:2px 0 2px 12px;color:var(--mute)}
 .banner b{color:var(--ink)}
@@ -1299,6 +1311,7 @@ function mergeProgress(a,b){
   o.xp=(o.xp||0)+(b.xp||0);
   for(const [k,v] of Object.entries(b.miss))o.miss[k]=(o.miss[k]||0)+(+v||0);
   for(const [k,v] of Object.entries(b.write))if(!(k in o.write))o.write[k]=v;
+  if(b.dwl){o.dwl=Object.assign({},o.dwl);for(const [k,v] of Object.entries(b.dwl))o.dwl[k]=Math.max(o.dwl[k]||0,v)}
   if(b.cvl){o.cvl=Object.assign({},o.cvl);for(const [k,v] of Object.entries(b.cvl))o.cvl[k]=Math.max(o.cvl[k]||0,v)}
   if(b.spk){o.spk=Object.assign({},o.spk);for(const [k,v] of Object.entries(b.spk))o.spk[k]=Math.max(o.spk[k]||0,v)}
   // review schedule: keep the less advanced box for an item both have
@@ -1526,9 +1539,9 @@ function learnView(){
   const units=U.map(u=>{const i0=idx,shut=!u.ls.some((l,k)=>unlocked(i0+k));
     const body=`<div class="ls">${u.ls.map(l=>{
     const i=idx++;const done=S.done[l.id];const open=unlocked(i);
-    let cls="lesson"+(done?" done":"")+(open?"":" lock");
+    let cls="lesson"+(done?" done lg":"")+(open?"":" lock");
     if(open&&!done&&!nextSet){cls+=" next";nextSet=true}
-    const st=done?("★".repeat(done)+"☆".repeat(3-done)):open?"Start":"Locked";
+    const st=done?("★".repeat(done)+(done<3?`<i>${"★".repeat(3-done)}</i>`:"")):open?"Start":"Locked";
     return `<button class="${cls}" data-lesson="${i}" ${open?"":"disabled aria-disabled=true"} id="l-${l.id}"><span class="g">${gIcon(l)}</span><span><b>${esc(l.n)}</b><span class="s">${l.items.length} ${l.k==="letter"?"letters":"words & phrases"}</span></span><span class="st">${st}</span></button>`}).join("")}</div>`;
     return shut?`<details class="ulock"><summary><span class="ut">${esc(u.t)}</span><span class="un">${u.ls.length} lessons · locked</span></summary>${body}</details>`
       :`<h2 class="unit">${esc(u.t)}<small>${esc(u.d)}</small></h2>${body}`}).join("");
@@ -1560,8 +1573,11 @@ function homeCard(){
     :`<p><b>iPhone:</b> in Safari, tap Share, then Add to Home Screen.<br><b>Android:</b> in Chrome, tap the ⋮ menu, then Add to Home screen.</p>`;
   return `<details class="home hcard"><summary><b>Add it to your home screen</b><span>How?</span></summary>${steps}<button class="sm" id="home-hide">Hide this tip</button></details>`;
 }
+// letters met in a finished lesson get a small gold check in the alphabet
+const gotLetters=()=>new Set(L.filter(l=>l.k==="letter"&&S.done[l.id]).flatMap(l=>l.items.map(x=>x.ml)));
 function abcView(){
-  const cell=m=>`<button class="cell" data-say="${esc(m)}" data-tr="${esc(ROM[m]||"")}"><span><span class="ml">${esc(m)}</span><small>${esc(ROM[m]||"")}</small></span></button>`;
+  const got=gotLetters();
+  const cell=m=>`<button class="cell${got.has(m)?" got":""}"${got.has(m)?` title="In a finished lesson"`:""} data-say="${esc(m)}" data-tr="${esc(ROM[m]||"")}"><span><span class="ml">${esc(m)}</span><small>${esc(ROM[m]||"")}</small></span></button>`;
   const sec=(t,arr,tip)=>`<h2 class="sec">${t}</h2>${tip?`<p class="tip">${tip}</p>`:""}<div class="grid">${arr.map(([m])=>cell(m)).join("")}</div>`;
   const how=[["Every letter is a syllable","A consonant on its own already says “a”: ക is ka. Small marks change that vowel or remove it."],
     ["Vowels come in pairs","Each short vowel has a long partner, like ഇ i and ഈ ee. Full vowel letters start words; inside words, vowels become signs on consonants."],
@@ -1611,7 +1627,7 @@ function speakView(){
 <ol class="steps"><li><b>Listen</b><small>play a line</small></li><li><b>Take it apart</b><small>tap a word</small></li><li><b>Say it</b><small>your turn</small></li></ol>
 ${LEVELS.map(([lv,h,p])=>{const ts=SPT.filter(tp=>tp.lv===lv),n=ts.filter(tp=>learned(tp.id)).length;
   return `<h2 class="sec">${h}</h2><p class="lvp">${p}${n?` <b class="lvn">${n} of ${ts.length} learned</b>`:""}</p>
-<div class="ls">${ts.map(tp=>`<button class="lesson${learned(tp.id)?" done":""}" data-stopic="${tp.id}"><span class="g">${gIcon(tp)}</span><span><b>${esc(tp.t)}</b><span class="s">${esc(tp.who[0][0])} &amp; ${esc(tp.who[1][0])} · ${tp.s.length} lines</span></span><span class="st">${learned(tp.id)?`<span class="lck">${CHK} Learned</span>`:"Open"}</span></button>`).join("")}</div>`}).join("")}
+<div class="ls">${ts.map(tp=>`<button class="lesson${learned(tp.id)?" done lg":""}" data-stopic="${tp.id}"><span class="g">${gIcon(tp)}</span><span><b>${esc(tp.t)}</b><span class="s">${esc(tp.who[0][0])} &amp; ${esc(tp.who[1][0])} · ${tp.s.length} lines</span></span><span class="st">${learned(tp.id)?`<span class="lck">${CHK} Learned</span>`:"Open"}</span></button>`).join("")}</div>`}).join("")}
 <div style="height:20px"></div></main>`;
 }
 // a conversation as chat bubbles: the first speaker on the left, the second on the right
@@ -1692,7 +1708,7 @@ function writeView(){
     const r=W[g.id]||{lv:0};
     const lvls=LV.map((l,i)=>{const n=i+1,open=r.lv>=n-1,done=r.lv>=n;
       return `<button class="lv${done?" done":""}" data-wg="${g.id}" data-lv="${n}" id="wl-${g.id}-${n}" ${open?"":"disabled"} aria-label="Level ${n}, ${l.n}${done?", passed":open?"":", locked"}"><i>${done?"★":n}</i>${l.s}</button>`}).join("");
-    return `<div class="wcard"><div class="wtop"><span class="wg ml">${esc(g.c.slice(0,g.id==="ww"?2:5).join(" "))}</span><b>${esc(g.t.replace(/:\s*[\u0D00-\u0D7F\s]+$/,""))}</b></div><div class="lvls">${lvls}</div></div>`}).join("");
+    return `<div class="wcard"><div class="wtop"><span class="wg ml${r.lv>=LV.length?" lg":""}">${esc(g.c.slice(0,g.id==="ww"?2:5).join(" "))}</span><b>${esc(g.t.replace(/:\s*[\u0D00-\u0D7F\s]+$/,""))}</b></div><div class="lvls">${lvls}</div></div>`}).join("");
   return `<main class="wrap"><div class="ahead"><h1>Writing</h1><p>Three levels per set. Pass one to open the next.</p></div>
 <ol class="steps">${LV.map(l=>`<li><b>${l.s}</b><small>${l.h}</small></li>`).join("")}</ol>
 <div class="ls" style="margin-top:14px">${cards}</div>${SHOW_GUIDE?`<p class="tip" style="margin-top:16px">Handwriting guides use real pen strokes from the <a href="https://gitlab.com/smc/handwriting" target="_blank" rel="noopener">SMC handwriting project</a> (MIT License, © 2019 Santhosh Thottingal).</p>`:""}<div style="height:20px"></div></main>`;
@@ -2162,6 +2178,9 @@ function evaluate(){
 }
 
 /* ---------------- dictionary view ---------------- */
+// dictionary words marked as learned: S.dwl[word] = when it was marked
+const dLearned=ml=>!!(S.dwl&&S.dwl[ml]);
+function toggleDWord(ml){S.dwl=Object.assign({},S.dwl);if(S.dwl[ml])delete S.dwl[ml];else S.dwl[ml]=Date.now();persist()}
 function dictView(){
   return `<main class="wrap"><div class="ahead"><h1>Dictionary</h1></div>
 <div class="sbox"><label for="dq" class="vh">Search the dictionary</label><input id="dq" class="txt" type="search" inputmode="search" placeholder="water, വെള്ളം or vellam" value="${esc(view.dq||"")}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
@@ -2181,6 +2200,7 @@ function wordCard(e,unknown,back){
   return `<article class="dcard" aria-label="${esc(e.ml)}">
 ${back?`<div class="dpin"><div class="prow">${back}${sp?`<button class="sm hear" data-speak="${esc(e.ml)}">${SPK} Hear word</button>`:""}</div>`:""}<div class="dhead"><div><div class="dml ml">${esc(e.ml)}</div><div class="dtr">${esc(tr)}</div><div class="den">${unknown?"Not in this dictionary yet, but here is how it is built.":esc(e.en)}</div>${e.cat?`<span class="badge">${esc(e.cat)}</span>`:""}</div>
 ${sp&&!back?`<button class="sm" data-speak="${esc(e.ml)}">${SPK} Hear word</button>`:""}</div>${back?"</div>":""}
+${!unknown&&DICT.includes(e)?(dLearned(e.ml)?`<button class="sm lrn on dlrn" data-dlearn="${DICT.indexOf(e)}" aria-pressed="true">${CHK} Learned <small>· tap to undo</small></button>`:`<button class="sm lrn dlrn" data-dlearn="${DICT.indexOf(e)}" aria-pressed="false">Mark as learned</button>`):""}
 <h3>Letter by letter</h3>
 ${akChips(aks,info,sp)}
 <p class="sound">Say it: ${spoken(info).map(s=>`<span>${esc(s)}</span>`).join(" · ")} → <b>${esc(tr)}</b></p>
@@ -2195,20 +2215,23 @@ function showCat(sx,center){
   const l=c.offsetLeft,r=l+c.offsetWidth,vis=l>=row.scrollLeft+24&&r<=row.scrollLeft+row.clientWidth-24;
   if(center||!vis)row.scrollTo({left:l-(row.clientWidth-c.offsetWidth)/2,behavior:center?"smooth":"auto"});
 }
+const DL="★learned";
 function dictResults(){
   const q=(view.dq||"").trim();
   let top="";
   if(view.dsel!=null&&DICT[view.dsel])top=wordCard(DICT[view.dsel],false,`<button class="sm back" data-dclose="1">‹ Back to ${q?"results":"all words"}</button>`);
-  const row=e=>`<button class="drow" data-dw="${DICT.indexOf(e)}"><span class="ml fit">${esc(e.ml)}</span><span><b>${esc(e.en)}</b><small>${esc(e.tr)}</small></span></button>`;
+  const row=e=>`<button class="drow" data-dw="${DICT.indexOf(e)}"><span class="ml fit">${esc(e.ml)}</span><span><b>${esc(e.en)}</b><small>${esc(e.tr)}</small></span>${dLearned(e.ml)?`<span class="dok" aria-label="Learned">${CHK}</span>`:""}</button>`;
   if(q){
     const r=dsearch(q),ml=/[ഀ-ൿ]/.test(q);
     let body=r.length?`<p class="tip">${r.length} match${r.length>1?"es":""} for “${esc(q)}”</p><div class="dlist">${r.map(row).join("")}</div>`:`<p class="tip">No words match “${esc(q)}.”</p>`;
     if(ml&&!DICT.some(e=>e.ml===q)&&view.dsel==null)body=wordCard({ml:q},true)+body;
     return top+body;
   }
-  const cat=view.dcat||CATS[0];
-  return top+`<div class="chips" role="group" aria-label="Topics">${CATS.map(c=>`<button class="chip2${c===cat?" on":""}" data-dcat="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("")}</div>
-<div class="dlist">${DICT.filter(e=>e.cat===cat).map(row).join("")}</div>`;
+  const nl=DICT.filter(e=>dLearned(e.ml)).length;
+  let cat=view.dcat||CATS[0];if(cat===DL&&!nl)cat=CATS[0];
+  const words=cat===DL?DICT.filter(e=>dLearned(e.ml)):DICT.filter(e=>e.cat===cat);
+  return top+`<div class="chips" role="group" aria-label="Topics">${nl?`<button class="chip2 gold${cat===DL?" on":""}" data-dcat="${DL}" aria-pressed="${cat===DL}">${CHK.replace("<svg",'<svg width="14" height="14" style="vertical-align:-2px"')} Learned · ${nl}</button>`:""}${CATS.map(c=>`<button class="chip2${c===cat?" on":""}" data-dcat="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("")}</div>
+<div class="dlist">${words.map(row).join("")}</div>`;
 }
 
 function revView(){
@@ -2437,6 +2460,7 @@ app.addEventListener("click",e=>{
       case "sp-prev":openSentence(list[i-1].id);return;
       case "sp-next":openSentence(list[i+1].id);return;
     }}
+  if(b.dataset.dlearn!==undefined){toggleDWord(DICT[+b.dataset.dlearn].ml);const row=app.querySelector(".chips"),sx=row?row.scrollLeft:0;document.getElementById("dres").innerHTML=dictResults();fitText();showCat(sx);return}
   if(b.dataset.dw!==undefined||b.dataset.dclose||b.dataset.dcat){
     if(b.dataset.dw!==undefined)view.dsel=+b.dataset.dw;
     if(b.dataset.dclose)view.dsel=null;
