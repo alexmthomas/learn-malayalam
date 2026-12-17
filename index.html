@@ -105,7 +105,7 @@ nav.tabs .ti{width:26px;height:26px;margin-top:6px}
 .listen{display:grid;place-items:center;margin:10px auto 0;width:120px;height:120px;border-radius:50%;background:var(--leaf);color:#fff}
 .listen svg{width:56px;height:56px}
 .done-c{text-align:center;padding-top:30px}
-.done-c .ml.big2{font:800 64px/1.1 var(--ml);color:var(--gold2)}
+.done-c .ml.big2{font:800 clamp(40px,13vw,64px)/1.1 var(--ml);color:var(--gold2)}
 .done-c h2{font-size:36px;margin:8px 0}
 .done-c .nums{display:flex;justify-content:center;gap:12px;margin:20px 0;flex-wrap:wrap}
 .done-c .nums div{background:var(--card);border-radius:16px;padding:12px 18px;min-width:110px}
@@ -140,7 +140,55 @@ h2.sec{font-size:22px;margin:22px 0 4px;color:var(--leaf)}
 .ritem span{color:var(--mute);font-size:15px;text-align:end}
 /* speaking */
 .ahead .back{color:var(--leaf);font-weight:700;font-size:16px;min-height:44px;margin:0}
-.sprow{text-align:start;width:100%;align-items:flex-start;flex-direction:column}.sprow span{text-align:start}.chat{display:grid;gap:10px;margin-top:16px}
+.sprow{text-align:start;width:100%;align-items:flex-start;flex-direction:column}.sprow span{text-align:start}/* the elephant guide: one drawing, moods set by a class on .mas (m-happy, m-sad, m-talk) */
+.mas{display:inline-block;flex:none;line-height:0}.mas svg{width:100%;height:auto;overflow:visible}
+.mas .earL,.mas .earR,.mas .trunk,.mas .eye,.mas .body,.mas .mouthO,.mas .spark{transform-box:fill-box}
+.mas .earL{transform-origin:100% 40%;animation:m-earL 3.2s ease-in-out infinite}
+.mas .earR{transform-origin:0% 40%;animation:m-earR 3.2s ease-in-out infinite}
+.mas .trunk{transform-origin:50% 0%;animation:m-trunk 4s ease-in-out infinite}
+.mas .eye{transform-origin:50% 50%;animation:m-blink 4.6s infinite}
+.mas .body{transform-origin:50% 100%;animation:m-breathe 3.2s ease-in-out infinite}
+.mas .happyEye,.mas .mouthO,.mas .frown,.mas .spark{opacity:0}
+.mas .mouthO{transform-origin:50% 0}.mas .spark{transform-origin:50% 50%}
+@keyframes m-earL{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
+@keyframes m-earR{0%,100%{transform:rotate(0)}50%{transform:rotate(9deg)}}
+@keyframes m-trunk{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(7deg)}}
+@keyframes m-blink{0%,90%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}}
+@keyframes m-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.015,.99)}}
+.mas.m-happy .body{animation:m-hop .6s ease-in-out 3}
+.mas.m-happy .trunk{animation:m-trunkUp .6s ease-in-out infinite}
+.mas.m-happy .eye{opacity:0}.mas.m-happy .happyEye{opacity:1}
+.mas.m-happy .spark{opacity:1;animation:m-spark 1.2s ease-in-out infinite}
+.mas.m-happy .earL,.mas.m-happy .earR{animation-duration:.6s}
+@keyframes m-hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-8%)}}
+@keyframes m-trunkUp{0%,100%{transform:rotate(-115deg)}50%{transform:rotate(-130deg)}}
+@keyframes m-spark{0%,100%{transform:scale(.6);opacity:.3}50%{transform:scale(1);opacity:1}}
+.mas.m-sad .body{animation:none;transform:rotate(-5deg)}
+.mas.m-sad .earL{animation:none;transform:rotate(14deg)}.mas.m-sad .earR{animation:none;transform:rotate(-14deg)}
+.mas.m-sad .trunk{animation:none;transform:rotate(0)}
+.mas.m-sad .smile{opacity:0}.mas.m-sad .frown{opacity:1}
+.mas.m-sad .eye{animation:none;transform:scaleY(.7)}
+.mas.m-talk .smile{opacity:0}.mas.m-talk .mouthO{opacity:1;animation:m-talk .28s ease-in-out infinite alternate}
+.mas.m-talk .trunk{animation-duration:1.6s}
+@keyframes m-talk{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.mas *{animation:none!important}}
+/* the elephant with a speech bubble */
+.guide{display:flex;gap:12px;align-items:center;margin:4px 0 14px}.guide .mas{width:76px}
+.gsay{position:relative;flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:16px}
+.gsay::before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;background:inherit;border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateY(-50%) rotate(45deg)}
+.gsay .ml{font-weight:700;font-size:18px}
+.fb.mfb{display:flex;gap:12px;align-items:center}.fb.mfb .mas{width:66px}.fb.mfb>div{flex:1}
+.fb.mfb .say1{display:block;font-size:20px;font-weight:700}
+.done-c .mas{width:120px;margin:0 auto 4px;display:block}
+.rp{display:grid;gap:12px;margin-top:10px}
+.rpe{display:flex;gap:12px;align-items:flex-end}.rpe .mas{width:96px}
+.rpe .gsay::before{top:auto;bottom:18px;transform:rotate(45deg)}
+.rpcard{background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:14px 16px;display:grid;gap:2px}
+.rpcard small,.rph small{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.rpcard .ml{font-size:clamp(24px,7vw,30px);font-weight:700;line-height:1.35}.rpcard .spen,.gsay .spen{font-size:19px;font-weight:700;color:var(--ink)}.rpcard .sptr,.gsay .sptr{color:var(--gold2);font-weight:600}
+.gsay .spen,.gsay .sptr{display:block}
+.rph{display:grid;gap:6px;opacity:.8}.rph .bub{max-width:80%;padding:6px 12px 8px}.rph .bub .ml{font-size:18px}.rph .bub .spen{font-size:15px}
+.chat{display:grid;gap:10px;margin-top:16px}
 .bub{display:grid;gap:2px;justify-items:start;text-align:start;max-width:86%;padding:10px 14px 12px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
 .bub.a{justify-self:start;border-bottom-left-radius:6px}.bub.b{justify-self:end;border-bottom-right-radius:6px;background:color-mix(in srgb,var(--leaf) 10%,var(--card))}
 .bub small,.prevl small{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
@@ -1141,6 +1189,10 @@ const speak=(t,slow,sex)=>{afterSay=null;const c=useDevice()?null:clipFor(t,sex)
 function deviceSay(t,slow){if(!voice)return;try{const busy=speechSynthesis.speaking||speechSynthesis.pending;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace("…",""));u.voice=voice;u.lang=voice.lang;u.rate=slow?.55:.8;u.onend=said;window.__utt=u;if(busy)setTimeout(()=>speechSynthesis.speak(u),80);else speechSynthesis.speak(u)}catch(e){}}
 const voicePick=()=>useDevice()?"":`<div class="acct vp"><span>Voice</span><span class="seg">${[["f","Female"],["m","Male"]].map(([k,n])=>`<button class="sm${voiceSex===k?" on":""}" data-act="voice" data-id="${k}" aria-pressed="${voiceSex===k}">${n}</button>`).join("")}</span></div>`;
 const REVI='<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>';
+// the elephant guide (an Asian elephant). mood: "" (idle), "m-happy", "m-sad" or "m-talk"
+const MASCOT_SVG='<svg class="el" viewBox="8 22 184 158" aria-hidden="true" focusable="false"><g class="spark" ><path d="M28 40 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#e3a72b"/></g><g class="spark"><path d="M170 30 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#e3a72b"/></g><g class="body"><g class="earL"><path d="M56 68 C40 62 24 70 22 88 C20 106 28 120 42 128 C47 132 53 129 55 122 Z" fill="#c2b8b0" stroke="#9e938b" stroke-width="2"/><path d="M52 76 C40 72 31 80 30 93 C29 105 35 115 45 120 C49 113 51 100 52 76 Z" fill="#d3cac3" opacity=".8"/><path d="M56 68 C42 63 28 69 24 80" fill="none" stroke="#9e938b" stroke-width="4" stroke-linecap="round"/><g class="frk"><circle cx="30" cy="112" r="2" fill="#f0b7a8"/><circle cx="36" cy="120" r="1.6" fill="#f0b7a8"/><circle cx="27" cy="103" r="1.4" fill="#f0b7a8"/><circle cx="41" cy="124" r="1.3" fill="#f0b7a8"/></g></g><g class="earR"><path d="M144 68 C160 62 176 70 178 88 C180 106 172 120 158 128 C153 132 147 129 145 122 Z" fill="#c2b8b0" stroke="#9e938b" stroke-width="2"/><path d="M148 76 C160 72 169 80 170 93 C171 105 165 115 155 120 C151 113 149 100 148 76 Z" fill="#d3cac3" opacity=".8"/><path d="M144 68 C158 63 172 69 176 80" fill="none" stroke="#9e938b" stroke-width="4" stroke-linecap="round"/><g class="frk"><circle cx="170" cy="112" r="2" fill="#f0b7a8"/><circle cx="164" cy="120" r="1.6" fill="#f0b7a8"/><circle cx="173" cy="103" r="1.4" fill="#f0b7a8"/><circle cx="159" cy="124" r="1.3" fill="#f0b7a8"/></g></g><path d="M50 100 C47 72 58 46 78 40 C89 37 95 39 100 42.5 C105 39 111 37 122 40 C142 46 153 72 150 100 C148 128 127 142 100 142 C73 142 52 128 50 100 Z" fill="#b7aca3"/><path d="M93 42 Q100 47 107 42" fill="none" stroke="#9e938b" stroke-width="2.5" opacity=".25" stroke-linecap="round"/><path d="M66 53 Q72 46 80 43.5 M134 53 Q128 46 120 43.5" fill="none" stroke="#fff" stroke-width="3" opacity=".25" stroke-linecap="round"/><circle cx="62" cy="106" r="7" fill="#f2a7a0" opacity=".7"/><circle cx="138" cy="106" r="7" fill="#f2a7a0" opacity=".7"/><g><ellipse class="eye" cx="80" cy="92" rx="6" ry="8" fill="#4a3f38"/><circle class="eye" cx="82" cy="89" r="2" fill="#fff"/><path class="happyEye" d="M73 94 Q80 84 87 94" fill="none" stroke="#4a3f38" stroke-width="3.5" stroke-linecap="round"/></g><g><ellipse class="eye" cx="120" cy="92" rx="6" ry="8" fill="#4a3f38"/><circle class="eye" cx="122" cy="89" r="2" fill="#fff"/><path class="happyEye" d="M113 94 Q120 84 127 94" fill="none" stroke="#4a3f38" stroke-width="3.5" stroke-linecap="round"/></g><path class="smile" d="M62 121 Q70 132 79 125" fill="none" stroke="#4a3f38" stroke-width="3" stroke-linecap="round"/><path class="frown" d="M62 130 Q70 121 79 128" fill="none" stroke="#4a3f38" stroke-width="3" stroke-linecap="round"/><ellipse class="mouthO" cx="71" cy="124" rx="6.5" ry="7.5" fill="#4a3f38"/><g class="trunk"><path d="M100 112 C100 138 98 152 106 164 C110 170 120 170 122 162" fill="none" stroke="#9e938b" stroke-width="25" stroke-linecap="round"/><path d="M100 112 C100 138 98 152 106 164 C110 170 120 170 122 162" fill="none" stroke="#b7aca3" stroke-width="20" stroke-linecap="round"/><path d="M95 122 h10 M95 134 h9 M97 146 h9" stroke="#9e938b" stroke-width="2" stroke-linecap="round" opacity=".6"/><g class="frk"><circle cx="96" cy="118" r="2.2" fill="#f0b7a8"/><circle cx="104" cy="122" r="1.8" fill="#f0b7a8"/><circle cx="99" cy="128" r="1.5" fill="#f0b7a8"/><circle cx="105" cy="113" r="1.6" fill="#f0b7a8"/></g><circle cx="122" cy="162" r="5" fill="#9e938b"/><path d="M125 157 q5 1 4 7" fill="none" stroke="#9e938b" stroke-width="3" stroke-linecap="round"/></g><ellipse cx="100" cy="112" rx="11" ry="7" fill="#b7aca3"/><g class="frk"><circle cx="88" cy="104" r="1.6" fill="#f0b7a8"/><circle cx="112" cy="104" r="1.6" fill="#f0b7a8"/><circle cx="92" cy="110" r="1.3" fill="#f0b7a8"/><circle cx="108" cy="110" r="1.3" fill="#f0b7a8"/></g></g></svg>';
+const ELE=(mood,id)=>`<span class="mas ${mood||""}"${id?` id="${id}"`:""}>${MASCOT_SVG}</span>`;
+const guide=(html,mood)=>`<div class="guide">${ELE(mood)}<div class="gsay">${html}</div></div>`;
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
 
 /* ---------------- helpers ---------------- */
@@ -1258,7 +1310,9 @@ function learnView(){
     return `<button class="${cls}" data-lesson="${i}" ${open?"":"disabled aria-disabled=true"} id="l-${l.id}"><span class="g">${esc(l.g)}</span><span><b>${esc(l.n)}</b><span class="s">${l.items.length} ${l.k==="letter"?"letters":"words & phrases"}</span></span><span class="st">${st}</span></button>`}).join("")}</div>`).join("");
   const sp=canSpeak()?"":`<div class="banner">No Malayalam voice on this device, so there’s no sound. On Android, add one under Settings › Text-to-speech.</div>`;
   const gb=who.guest?`<div class="banner"><b>You're using the app as a guest</b><p style="margin:4px 0 10px">Your progress isn't being saved. It will be lost when you close or reload this page.</p><button class="sm" data-act="leaveguest">Sign in or add a learner</button></div>`:"";
-  return hero()+`<main class="wrap">${noteBox()}${gb}${sp}${dueCard(true)}${homeCard()}${units}<p class="tip" style="margin:28px 0 8px">${esc(saveLine())}</p></main>`;
+  const nx=L.findIndex((l,i)=>unlocked(i)&&!S.done[l.id]),due=Object.keys(S.srs||{}).length?dueNow().length:0;
+  const hi=guide(`<span class="ml">നമസ്കാരം!</span> ${due?`First, ${due} review${due>1?"s are":" is"} waiting. Then`:nx>=0?"Next up:":"You’ve finished every lesson. Keep your reviews going, or"} ${nx>=0?`<b>${esc(L[nx].n)}</b>.`:"try a conversation in Speak."}`);
+  return hero()+`<main class="wrap">${noteBox()}${gb}${sp}${hi}${dueCard(true)}${homeCard()}${units}<p class="tip" style="margin:28px 0 8px">${esc(saveLine())}</p></main>`;
 }
 // today's review: how many items are due, or when the next ones are
 const mins=n=>Math.max(1,Math.round(n*10/60));
@@ -1316,6 +1370,7 @@ ${JOIN.map(j=>`<h3 class="sub">${j.n}</h3><p class="tip">${j.d}</p><div class="g
 function speakView(){
   const v=view;
   if(v.sid&&spById[v.sid])return sentenceView();
+  if(v.topic&&v.rp!=null&&SPT.some(x=>x.id===v.topic))return rpView();
   if(v.topic&&SPT.some(x=>x.id===v.topic))return convView();
   return `<main class="wrap"><div class="ahead"><h1>Speak</h1><p>Short conversations between two people, to hear, take apart and say out loud.</p></div>
 <div class="how"><div><b>Listen</b><p>Play the whole conversation, or one line at a time.</p></div><div><b>Take it apart</b><p>Tap a line, then any word in it, to see what it means and how it’s built and said.</p></div><div><b>Say it</b><p>Repeat each line after the recording, then try one side of the conversation yourself.</p></div></div>
@@ -1327,10 +1382,38 @@ function speakView(){
 function convView(){
   const v=view,tp=SPT.find(x=>x.id===v.topic),list=SPS.filter(x=>x.topic===tp.id);
   return `<main class="wrap"><div class="ahead"><button class="back" id="sp-topics">‹ All conversations</button><h1>${esc(tp.t)}</h1><p>${esc(tp.d)} Tap a line to take it apart.</p></div>
-<div class="sctl"><button class="sm" id="sp-cvplay">${v.playing!=null?"■ Stop":`${SPK} Play conversation`}</button></div>
+${guide(`Listen first, then practice with me: I’ll say ${esc(partner(tp)[0])}’s lines and you say ${esc(you(tp)[0])}’s.`)}
+<div class="sctl"><button class="sm" id="sp-rp">Practice with the elephant</button><button class="sm" id="sp-cvplay">${v.playing!=null?"■ Stop":`${SPK} Play conversation`}</button></div>
 <div class="chat">${list.map((x,i)=>`<button class="bub ${x.by}${v.playing===i?" now":""}" data-sid="${x.id}" aria-label="${esc(x.name)}: ${esc(x.en)}"><small>${esc(x.name)}</small><span class="ml">${esc(x.ml)}</span><span class="spen" lang="en">${esc(x.en)}</span><span class="sptr">${esc(x.tr)}</span></button>`).join("")}</div>
 <div style="height:20px"></div></main>`;
 }
+// role-play: you take Sam's side; the elephant says the other person's lines, in that person's voice
+const you=tp=>tp.who[0][0]==="Sam"?["Sam","a"]:[tp.who[1][0],"b"];
+const partner=tp=>{const y=you(tp)[1],k=y==="a"?1:0;return [tp.who[k][0],y==="a"?"b":"a"]};
+function rpView(){
+  const v=view,tp=SPT.find(x=>x.id===v.topic),list=SPS.filter(x=>x.topic===tp.id),i=v.rp,me=you(tp);
+  const back=`<button class="back" id="sp-rpback">‹ ${esc(tp.t)}</button>`;
+  if(i>=list.length)return `<main class="wrap"><div class="ahead">${back}<h1>Well done!</h1></div><div class="done-c">${ELE("m-happy")}<div class="ml big2">അടിപൊളി!</div><p class="tip">adipoli: fantastic! You said all of ${esc(me[0])}’s lines.</p>
+<button class="go" id="sp-rpagain">Practice again</button><button class="go alt" id="sp-rpback2">Back to the conversation</button></div></main>`;
+  const x=list[i],mine=x.by===me[1];
+  const hist=list.slice(Math.max(0,i-2),i).map(y=>`<div class="bub ${y.by}"><small>${y.by===me[1]?"You":"Elephant"}</small><span class="ml">${esc(y.ml)}</span><span class="spen">${esc(y.en)}</span></div>`).join("");
+  const line=`<span class="ml">${esc(x.ml)}</span><span class="spen" lang="en">${esc(x.en)}</span><span class="sptr">${esc(x.tr)}</span>`;
+  return `<main class="wrap"><div class="ahead">${back}<h1>${esc(tp.t)}</h1><p>You’re ${esc(me[0])}. The elephant plays ${esc(partner(tp)[0])}. Line ${i+1} of ${list.length}.</p></div>
+<div class="rp">${hist?`<div class="rph">${hist}</div>`:""}
+<div class="rpe">${ELE(mine?"":"m-talk","rp-ele")}<div class="gsay">${mine?"Your turn! Say this out loud:":line}</div></div>
+${mine?`<div class="rpcard"><small>You say</small>${line}</div>`:""}
+<div class="sctl"><button class="sm" id="sp-rphear">${SPK} ${mine?"Hear it first":"Hear again"}</button></div>
+<button class="go" id="sp-rpnext">${mine?"I said it ›":"Next ›"}</button></div></main>`;
+}
+function rpSay(slow){
+  const list=SPS.filter(x=>x.topic===view.topic),x=list[view.rp];if(!x)return;
+  const tp=SPT.find(t=>t.id===view.topic),mine=x.by===you(tp)[1],e=document.getElementById("rp-ele");
+  speak(x.ml,slow,x.sex);
+  if(!mine&&e){e.classList.add("m-talk");afterSay=()=>e.classList.remove("m-talk")}
+}
+function rpGo(i){view.rp=i;render();window.scrollTo(0,0);
+  const list=SPS.filter(x=>x.topic===view.topic),tp=SPT.find(t=>t.id===view.topic);
+  if(list[i]&&list[i].by!==you(tp)[1])rpSay();else if(i>=list.length){afterSay=null}}
 function stopConv(){if(view.playing!=null){view.playing=null;afterSay=null;try{player.pause();if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}}
 function playConv(from){
   const list=SPS.filter(x=>x.topic===view.topic),tp=view.topic;
@@ -1961,8 +2044,8 @@ ${canSpeak()?`<button class="say" id="say" aria-label="Hear it">${SPK} Hear it</
     else if(q.type==="build"){ask=q.sep?"Put the words in order":"Build the word";prompt=`<div class="q en">${esc(it.en)}</div>`}
     else {ask="Listen and choose what you hear";prompt=`<button class="listen" id="say" aria-label="Play the sound again">${SPK}</button>`}
     let fb="";
-    if(a){fb=a.ok?`<div class="fb ok">Correct! <span class="ml">${esc(it.ml)}</span> · ${esc(it.tr)} · ${esc(it.en)}</div>`
-      :`<div class="fb bad">The answer is <span class="ml">${esc(it.ml)}</span> · ${esc(it.tr)} · ${esc(it.en)}. You’ll see it again.</div>`;
+    if(a){fb=a.ok?`<div class="fb ok mfb" role="status">${ELE("m-happy")}<div><span class="say1"><span class="ml">ശരി!</span> Correct!</span><span class="ml">${esc(it.ml)}</span> · ${esc(it.tr)} · ${esc(it.en)}</div></div>`
+      :`<div class="fb bad mfb" role="status">${ELE("m-sad")}<div><span class="say1"><span class="ml">സാരമില്ല</span> Never mind.</span>The answer is <span class="ml">${esc(it.ml)}</span> · ${esc(it.tr)} · ${esc(it.en)}. You’ll see it again.</div></div>`;
       fb+=`<button class="go" id="next">Continue</button>`}
     if(q.type==="build"){
       const used=new Set(v.built);
@@ -1982,7 +2065,7 @@ ${canSpeak()?`<button class="say" id="say" aria-label="Hear it">${SPK} Hear it</
   }else if(v.srs){
     const left=dueNow().length,nx=nextDue();
     const after=left?`${nItems(left)} still due today.`:nx?`All caught up. Next review ${inDays(nx.in)}: ${nItems(nx.n)}.`:"All caught up.";
-    s=`<div class="done-c"><div class="ml big2">${v.back?"നന്നായി!":"അടിപൊളി!"}</div>
+    s=`<div class="done-c">${ELE("m-happy")}<div class="ml big2">${v.back?"നന്നായി!":"അടിപൊളി!"}</div>
 <h2>Review complete</h2><p class="tip">${after}</p>
 <div class="nums"><div><b>${v.total}</b>reviewed</div><div><b>${v.up}</b>moved up</div><div><b>${v.back}</b>back to box 1</div><div><b>+${v.gain}</b>XP</div></div>
 ${left?`<button class="go" id="srs-go">Review ${Math.min(left,SESSION)} more</button>`:""}
@@ -1990,7 +2073,7 @@ ${left?`<button class="go" id="srs-go">Review ${Math.min(left,SESSION)} more</bu
   }else{
     const first=v.firstTry;
     const stars=first>=v.total?3:first>=v.total*.7?2:1;
-    s=`<div class="done-c"><div class="ml big2">${stars===3?"അടിപൊളി!":stars===2?"നന്നായി!":"കൊള്ളാം!"}</div>
+    s=`<div class="done-c">${ELE("m-happy")}<div class="ml big2">${stars===3?"അടിപൊളി!":stars===2?"നന്നായി!":"കൊള്ളാം!"}</div>
 <h2>${l?"Lesson complete":"Practice complete"}</h2><p class="tip">${stars===3?"adipoli: fantastic!":stars===2?"nannaayi: well done!":"kollaam: not bad!"}</p>
 <div class="nums"><div><b>+${v.gain}</b>XP</div><div><b>${first}/${v.total}</b>right first time</div>${l?`<div><b>${"★".repeat(stars)}</b>stars</div>`:""}</div>
 ${l&&L[v.lesson+1]?`<button class="go" id="nextlesson">Next lesson: ${esc(L[v.lesson+1].n)}</button>`:""}
@@ -2072,6 +2155,11 @@ app.addEventListener("click",e=>{
   if(b.dataset.sw!==undefined&&view.sid){const j=+b.dataset.sw,sp=spById[view.sid];view.sw=j;render();speak(sp.words[j].w,false,sp.sex);return}
   if(b.id.startsWith("sp-")){const sp=spById[view.sid],list=sp?SPS.filter(x=>x.topic===sp.topic):[],i=list.indexOf(sp);
     switch(b.id){
+      case "sp-rp":stopConv();rpGo(0);return;
+      case "sp-rpnext":rpGo(view.rp+1);return;
+      case "sp-rphear":rpSay();return;
+      case "sp-rpagain":rpGo(0);return;
+      case "sp-rpback":case "sp-rpback2":afterSay=null;player.pause();view={name:"speak",topic:view.topic};render();window.scrollTo(0,0);return;
       case "sp-cvplay":if(view.playing!=null){stopConv();render()}else playConv(0);return;
       case "sp-topics":stopConv();view={name:"speak"};render();window.scrollTo(0,0);return;
       case "sp-list":case "sp-list2":view={name:"speak",topic:view.topic};render();window.scrollTo(0,0);return;
