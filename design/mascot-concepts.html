@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elephant mascot concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#1d2b25;--mute:#5d6b64;--leaf:#14543f;--gold:#e3a72b;--gold2:#a8650c;--line:#e3dccd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:28px 18px 60px}
+h1{margin:0 0 4px;font-size:30px;color:var(--leaf)}
+.lead{margin:0 0 22px;color:var(--mute);max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:10px}
+.card h2{margin:0;font-size:19px}.card p{margin:0;color:var(--mute);font-size:14px}
+.stage{position:relative;background:radial-gradient(circle at 50% 40%,#2f7d5c 0,#14543f 55%,#0b4a3b 100%);border-radius:16px;display:grid;place-items:center;aspect-ratio:1/1;overflow:hidden}
+.stage svg{width:82%;height:auto;overflow:visible}
+.say{position:absolute;top:10px;right:10px;background:#fff;border-radius:14px 14px 4px 14px;padding:6px 10px;font:700 15px "Noto Sans Malayalam",sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.12);opacity:0;transform:translateY(6px);transition:.25s}
+.stage.talk .say,.stage.happy .say,.stage.sad .say{opacity:1;transform:none}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.btns button{font:600 13px system-ui,sans-serif;border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;min-height:36px;cursor:pointer;color:var(--ink)}
+.btns button.on{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.note{margin-top:28px;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.note h3{margin:0 0 6px;color:var(--leaf)}.note ul{margin:0;padding-left:20px}.note li{margin:4px 0}
+
+/* ---- shared rig: every elephant uses the same part names, so the moods work on all of them ---- */
+.el .earL,.el .earR,.el .trunk,.el .eye,.el .body,.el .mouthT{transform-box:fill-box}
+.el .earL{transform-origin:100% 40%;animation:earL 3.2s ease-in-out infinite}
+.el .earR{transform-origin:0% 40%;animation:earR 3.2s ease-in-out infinite}
+.el .trunk{transform-origin:50% 0%;animation:trunk 4s ease-in-out infinite}
+.el .eye{transform-origin:50% 50%;animation:blink 4.6s infinite}
+.el .body{transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}
+.el .happyEye,.el .mouthO,.el .frown,.el .spark,.el .tear{opacity:0}
+@keyframes earL{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
+@keyframes earR{0%,100%{transform:rotate(0)}50%{transform:rotate(9deg)}}
+@keyframes trunk{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(7deg)}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.015,.99)}}
+/* correct answer: hop, trunk up, happy eyes, sparkles */
+.happy .el .body{animation:hop .6s ease-in-out infinite}
+.happy .el .trunk{animation:trunkUp .6s ease-in-out infinite}
+.happy .el .eye{opacity:0}.happy .el .happyEye{opacity:1}
+.happy .el .spark{opacity:1;animation:spark 1.2s ease-in-out infinite}
+.happy .el .earL{animation-duration:.6s}.happy .el .earR{animation-duration:.6s}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-8%)}}
+@keyframes trunkUp{0%,100%{transform:rotate(-115deg)}50%{transform:rotate(-130deg)}}
+@keyframes spark{0%,100%{transform:scale(.6);opacity:.3}50%{transform:scale(1);opacity:1}}
+/* wrong answer: ears droop, head tilts, trunk hangs, a frown */
+.sad .el .body{animation:none;transform:rotate(-5deg)}
+.sad .el .earL{animation:none;transform:rotate(14deg)}.sad .el .earR{animation:none;transform:rotate(-14deg)}
+.sad .el .trunk{animation:none;transform:rotate(0)}
+.sad .el .smile{opacity:0}.sad .el .frown{opacity:1}
+.sad .el .eye{animation:none;transform:scaleY(.7)}
+/* talking: mouth opens and closes */
+.talk .el .smile{opacity:0}.talk .el .mouthO{opacity:1;animation:talk .28s ease-in-out infinite alternate}
+.talk .el .trunk{animation-duration:1.6s}
+@keyframes talk{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+.el .mouthO{transform-box:fill-box;transform-origin:50% 0}
+.el .spark{transform-box:fill-box;transform-origin:50% 50%}
+@media (prefers-reduced-motion:reduce){.el *{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Elephant mascot: four styles, on the app’s green</h1>
+<p class="lead">All four are drawn as Asian elephants: a head with two gentle domes on top, small rounded ears set low on the sides with the top rim folded forward, a trunk tip with a single “finger,” and the pink freckles many Asian elephants have on their ears, face and trunk. Only the festival elephant is a tusker; many Asian elephants have no tusks. Each one blinks, flaps its ears and swings its trunk while idle. Use the buttons to see the moods the app would use: cheering a right answer, comforting a wrong one, and talking in the Speak tab. All four share one rig, so any of them can play any mood.</p>
+<div class="grid" id="grid"></div>
+<div class="note">
+<h3>How it could guide you in the app</h3>
+<ul>
+<li><b>Lessons:</b> the elephant sits by the answer buttons. It cheers when you’re right (“ശരി!”, right!) and droops its ears when you’re wrong, then shows the correct answer.</li>
+<li><b>Speak:</b> the elephant takes one side of each conversation and says its lines aloud, so you answer the elephant.</li>
+<li><b>Empty moments:</b> it greets you on the home screen, points to the next lesson, and celebrates streaks.</li>
+</ul>
+</div>
+</main>
+<script>
+// one rig, four looks. Coordinates use a 200×200 box; the elephant faces the viewer.
+const looks=[
+ {id:"round",name:"1 · Round and friendly",d:"Soft blue-gray with pink cheeks, a twin-domed head and small low ears. No tusks, like many Asian elephants. Simple shapes that read well when small.",
+  skin:"#8fa3b5",shade:"#7489a0",ear:"#9fb2c3",inner:"#c3d0dc",freck:"#f2b8b5",cheek:"#f4a6a6",line:"#33475b",extra:""},
+ {id:"pooram",name:"2 · Festival tusker",d:"A tusker dressed like the elephants at Kerala’s temple festivals, with a gold forehead plate (nettipattam). Most clearly from Kerala.",
+  skin:"#6f7478",shade:"#5d6266",ear:"#777c81",inner:"#8b9095",freck:"#d9a79f",cheek:"#c9837a",line:"#2a2d30",tusks:true,
+  extra:`<g class="plate"><path d="M100 38 L113 52 L111 92 L100 110 L89 92 L87 52 Z" fill="#e3a72b" stroke="#a8650c" stroke-width="2.5"/>
+   <path d="M100 50 L107 58 L106 86 L100 97 L94 86 L93 58 Z" fill="#f2c45a" stroke="#a8650c" stroke-width="1.5"/>
+   ${[[100,60],[100,70],[100,80],[100,89]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.2" fill="#fff4d6" stroke="#a8650c" stroke-width="1"/>`).join("")}
+   <circle cx="100" cy="112" r="4" fill="#e3a72b" stroke="#a8650c" stroke-width="1.5"/></g>`},
+ {id:"leaf",name:"3 · App gold",d:"In the app’s gold, so it stands out on the green screens like the app’s other gold accents. (A green elephant would disappear into the green.)",
+  skin:"#e7bf5f",shade:"#b5822a",ear:"#dcae4c",inner:"#f0d48e",freck:"#fff1c9",cheek:"#f09a6e",line:"#3a2706",extra:""},
+ {id:"slate",name:"4 · Baby with a slate",d:"A little elephant holding a writing slate with the first letter, അ. Says “learning” at a glance.",
+  skin:"#b7aca3",shade:"#9e938b",ear:"#c2b8b0",inner:"#d3cac3",freck:"#f0b7a8",cheek:"#f2a7a0",line:"#4a3f38",
+  extra:"",slate:true},
+];
+function elephant(L){
+  const eye=(x)=>`<g><ellipse class="eye" cx="${x}" cy="92" rx="6" ry="8" fill="${L.line}"/><circle class="eye" cx="${x+2}" cy="89" r="2" fill="#fff"/>
+   <path class="happyEye" d="M${x-7} 94 Q${x} 84 ${x+7} 94" fill="none" stroke="${L.line}" stroke-width="3.5" stroke-linecap="round"/></g>`;
+  const slate=L.slate?`<g transform="translate(0 6)"><rect x="66" y="150" width="68" height="44" rx="6" fill="#8a5a2b"/><rect x="71" y="155" width="58" height="34" rx="3" fill="#2e3b36"/>
+   <text x="100" y="182" text-anchor="middle" font-family="Noto Sans Malayalam,sans-serif" font-weight="700" font-size="24" fill="#fff">അ</text></g>`:"";
+  return `<svg class="el" viewBox="0 0 200 210" role="img" aria-label="${L.name}">
+ <g class="spark" ><path d="M28 40 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#e3a72b"/></g>
+ <g class="spark"><path d="M170 30 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#e3a72b"/></g>
+ <g class="body">
+  <!-- Asian elephant: small rounded ears set low on the sides, a top rim folded forward, the lobe pointing down -->
+  <g class="earL"><path d="M56 68 C40 62 24 70 22 88 C20 106 28 120 42 128 C47 132 53 129 55 122 Z" fill="${L.ear}" stroke="${L.shade}" stroke-width="2"/>
+   <path d="M52 76 C40 72 31 80 30 93 C29 105 35 115 45 120 C49 113 51 100 52 76 Z" fill="${L.inner}" opacity=".8"/>
+   <path d="M56 68 C42 63 28 69 24 80" fill="none" stroke="${L.shade}" stroke-width="4" stroke-linecap="round"/>
+   <g class="frk"><circle cx="30" cy="112" r="2" fill="${L.freck}"/><circle cx="36" cy="120" r="1.6" fill="${L.freck}"/><circle cx="27" cy="103" r="1.4" fill="${L.freck}"/><circle cx="41" cy="124" r="1.3" fill="${L.freck}"/></g></g>
+  <g class="earR"><path d="M144 68 C160 62 176 70 178 88 C180 106 172 120 158 128 C153 132 147 129 145 122 Z" fill="${L.ear}" stroke="${L.shade}" stroke-width="2"/>
+   <path d="M148 76 C160 72 169 80 170 93 C171 105 165 115 155 120 C151 113 149 100 148 76 Z" fill="${L.inner}" opacity=".8"/>
+   <path d="M144 68 C158 63 172 69 176 80" fill="none" stroke="${L.shade}" stroke-width="4" stroke-linecap="round"/>
+   <g class="frk"><circle cx="170" cy="112" r="2" fill="${L.freck}"/><circle cx="164" cy="120" r="1.6" fill="${L.freck}"/><circle cx="173" cy="103" r="1.4" fill="${L.freck}"/><circle cx="159" cy="124" r="1.3" fill="${L.freck}"/></g></g>
+  <!-- the head rises into two domes with a dip between them -->
+  <path d="M50 100 C47 72 58 46 78 40 C89 37 95 39 100 42.5 C105 39 111 37 122 40 C142 46 153 72 150 100 C148 128 127 142 100 142 C73 142 52 128 50 100 Z" fill="${L.skin}"/>
+  <path d="M93 42 Q100 47 107 42" fill="none" stroke="${L.shade}" stroke-width="2.5" opacity=".25" stroke-linecap="round"/>
+  <path d="M66 53 Q72 46 80 43.5 M134 53 Q128 46 120 43.5" fill="none" stroke="#fff" stroke-width="3" opacity=".25" stroke-linecap="round"/>
+  ${L.extra}
+  <circle cx="62" cy="106" r="7" fill="${L.cheek}" opacity=".7"/><circle cx="138" cy="106" r="7" fill="${L.cheek}" opacity=".7"/>
+  ${eye(80)}${eye(120)}
+  <path class="smile" d="M62 121 Q70 132 79 125" fill="none" stroke="${L.line}" stroke-width="3" stroke-linecap="round"/>
+  <path class="frown" d="M62 130 Q70 121 79 128" fill="none" stroke="${L.line}" stroke-width="3" stroke-linecap="round"/>
+  <ellipse class="mouthO" cx="71" cy="124" rx="6.5" ry="7.5" fill="${L.line}"/>
+  ${L.tusks?`<path d="M86 120 Q76 142 86 158" fill="none" stroke="#fffaf0" stroke-width="7" stroke-linecap="round"/><path d="M114 120 Q124 142 114 158" fill="none" stroke="#fffaf0" stroke-width="7" stroke-linecap="round"/>`:""}
+  <g class="trunk"><path d="M100 112 C100 138 98 152 106 164 C110 170 120 170 122 162" fill="none" stroke="${L.shade}" stroke-width="25" stroke-linecap="round"/>
+   <path d="M100 112 C100 138 98 152 106 164 C110 170 120 170 122 162" fill="none" stroke="${L.skin}" stroke-width="20" stroke-linecap="round"/>
+   <path d="M95 122 h10 M95 134 h9 M97 146 h9" stroke="${L.shade}" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+   <g class="frk"><circle cx="96" cy="118" r="2.2" fill="${L.freck}"/><circle cx="104" cy="122" r="1.8" fill="${L.freck}"/><circle cx="99" cy="128" r="1.5" fill="${L.freck}"/><circle cx="105" cy="113" r="1.6" fill="${L.freck}"/></g>
+   <circle cx="122" cy="162" r="5" fill="${L.shade}"/><path d="M125 157 q5 1 4 7" fill="none" stroke="${L.shade}" stroke-width="3" stroke-linecap="round"/></g>
+  <ellipse cx="100" cy="112" rx="11" ry="7" fill="${L.skin}"/>
+  <g class="frk"><circle cx="88" cy="104" r="1.6" fill="${L.freck}"/><circle cx="112" cy="104" r="1.6" fill="${L.freck}"/><circle cx="92" cy="110" r="1.3" fill="${L.freck}"/><circle cx="108" cy="110" r="1.3" fill="${L.freck}"/></g>
+  ${slate}
+ </g></svg>`;
+}
+const words={idle:"",happy:"ശരി!",sad:"സാരമില്ല",talk:"നമസ്കാരം!"};
+document.getElementById("grid").innerHTML=looks.map(L=>`<section class="card" data-id="${L.id}">
+ <div class="stage"><span class="say" aria-live="polite"></span>${elephant(L)}</div>
+ <h2>${L.name}</h2><p>${L.d}</p>
+ <div class="btns">${[["idle","Idle"],["happy","Right answer"],["sad","Wrong answer"],["talk","Talking"]].map(([k,n],i)=>`<button data-m="${k}" class="${i?"":"on"}">${n}</button>`).join("")}</div>
+</section>`).join("");
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;const c=b.closest(".card"),st=c.querySelector(".stage");
+ st.classList.remove("happy","sad","talk");if(b.dataset.m!=="idle")st.classList.add(b.dataset.m);
+ st.querySelector(".say").textContent=words[b.dataset.m];
+ for(const x of c.querySelectorAll("button"))x.classList.toggle("on",x===b)});
+</script>
+</body>
+</html>

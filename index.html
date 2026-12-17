@@ -48,6 +48,7 @@ h1,h2,h3{font-family:"Google Sans","Noto Sans Malayalam",sans-serif;line-height:
 .unit small{display:block;font:14px "Google Sans",sans-serif;color:var(--mute);margin-top:4px}
 .ls{display:grid;gap:10px}
 .lesson{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;min-height:76px;width:100%}
+.lesson .g .gi{width:28px;height:28px;margin-top:-4px}
 .lesson .g{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 26px/1 var(--ml);background:var(--leaf);color:#fff;padding-top:4px}
 .lesson.done .g{background:var(--gold);color:#3a2600}
 .lesson.lock{opacity:.5}
@@ -105,7 +106,7 @@ nav.tabs .ti{width:26px;height:26px;margin-top:6px}
 .listen{display:grid;place-items:center;margin:10px auto 0;width:120px;height:120px;border-radius:50%;background:var(--leaf);color:#fff}
 .listen svg{width:56px;height:56px}
 .done-c{text-align:center;padding-top:30px}
-.done-c .ml.big2{font:800 64px/1.1 var(--ml);color:var(--gold2)}
+.done-c .ml.big2{font:800 clamp(40px,13vw,64px)/1.1 var(--ml);color:var(--gold2)}
 .done-c h2{font-size:36px;margin:8px 0}
 .done-c .nums{display:flex;justify-content:center;gap:12px;margin:20px 0;flex-wrap:wrap}
 .done-c .nums div{background:var(--card);border-radius:16px;padding:12px 18px;min-width:110px}
@@ -140,7 +141,64 @@ h2.sec{font-size:22px;margin:22px 0 4px;color:var(--leaf)}
 .ritem span{color:var(--mute);font-size:15px;text-align:end}
 /* speaking */
 .ahead .back{color:var(--leaf);font-weight:700;font-size:16px;min-height:44px;margin:0}
-.sprow{text-align:start;width:100%;align-items:flex-start;flex-direction:column}.sprow span{text-align:start}.sprow .ml{color:var(--ink)}.sprow{gap:2px}.sprow .spen{color:var(--ink);font-size:20px;font-weight:700;line-height:1.25}.sprow .sptr{color:var(--gold2);font-size:15px;font-weight:600}
+.sprow{text-align:start;width:100%;align-items:flex-start;flex-direction:column}.sprow span{text-align:start}/* the elephant guide: one drawing, moods set by a class on .mas (m-happy, m-sad, m-talk) */
+.mas{display:inline-block;flex:none;line-height:0}.mas svg{width:100%;height:auto;overflow:visible}
+.mas .earL,.mas .earR,.mas .trunk,.mas .eye,.mas .body,.mas .mouthO,.mas .spark{transform-box:fill-box}
+.mas .earL{transform-origin:100% 40%;animation:m-earL 3.2s ease-in-out infinite}
+.mas .earR{transform-origin:0% 40%;animation:m-earR 3.2s ease-in-out infinite}
+.mas .trunk{transform-origin:50% 0%;animation:m-trunk 4s ease-in-out infinite}
+.mas .eye{transform-origin:50% 50%;animation:m-blink 4.6s infinite}
+.mas .body{transform-origin:50% 100%;animation:m-breathe 3.2s ease-in-out infinite}
+.mas .happyEye,.mas .mouthO,.mas .frown,.mas .spark{opacity:0}
+.mas .mouthO{transform-origin:50% 0}.mas .spark{transform-origin:50% 50%}
+@keyframes m-earL{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
+@keyframes m-earR{0%,100%{transform:rotate(0)}50%{transform:rotate(9deg)}}
+@keyframes m-trunk{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(7deg)}}
+@keyframes m-blink{0%,90%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}}
+@keyframes m-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.015,.99)}}
+.mas.m-happy .body{animation:m-hop .6s ease-in-out 3}
+.mas.m-happy .trunk{animation:m-trunkUp .6s ease-in-out infinite}
+.mas.m-happy .eye{opacity:0}.mas.m-happy .happyEye{opacity:1}
+.mas.m-happy .spark{opacity:1;animation:m-spark 1.2s ease-in-out infinite}
+.mas.m-happy .earL,.mas.m-happy .earR{animation-duration:.6s}
+@keyframes m-hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-8%)}}
+@keyframes m-trunkUp{0%,100%{transform:rotate(-115deg)}50%{transform:rotate(-130deg)}}
+@keyframes m-spark{0%,100%{transform:scale(.6);opacity:.3}50%{transform:scale(1);opacity:1}}
+.mas.m-sad .body{animation:none;transform:rotate(-5deg)}
+.mas.m-sad .earL{animation:none;transform:rotate(14deg)}.mas.m-sad .earR{animation:none;transform:rotate(-14deg)}
+.mas.m-sad .trunk{animation:none;transform:rotate(0)}
+.mas.m-sad .smile{opacity:0}.mas.m-sad .frown{opacity:1}
+.mas.m-sad .eye{animation:none;transform:scaleY(.7)}
+.mas.m-talk .smile{opacity:0}.mas.m-talk .mouthO{opacity:1;animation:m-talk .28s ease-in-out infinite alternate}
+.mas.m-talk .trunk{animation-duration:1.6s}
+@keyframes m-talk{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.mas *{animation:none!important}}
+/* the elephant with a speech bubble */
+.guide{display:flex;gap:12px;align-items:center;margin:4px 0 14px}.guide .mas{width:76px}
+.gsay{position:relative;flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:16px}
+.gsay::before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;background:inherit;border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateY(-50%) rotate(45deg)}
+.gsay .ml{font-weight:700;font-size:18px}
+.fb.mfb{display:flex;gap:12px;align-items:center}.fb.mfb .mas{width:66px}.fb.mfb>div{flex:1}
+.fb.mfb .say1{display:block;font-size:20px;font-weight:700}
+.done-c .mas{width:120px;margin:0 auto 4px;display:block}
+.rp{display:grid;gap:12px;margin-top:10px}
+.rpe{display:flex;gap:12px;align-items:flex-end}.rpe .mas{width:96px}
+.rpe .gsay::before{top:auto;bottom:18px;transform:rotate(45deg)}
+.rpcard{background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:14px 16px;display:grid;gap:2px}
+.rpcard small,.rph small{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.rpcard .ml{font-size:clamp(24px,7vw,30px);font-weight:700;line-height:1.35}.rpcard .spen,.gsay .spen{font-size:19px;font-weight:700;color:var(--ink)}.rpcard .sptr,.gsay .sptr{color:var(--gold2);font-weight:600}
+.gsay .spen,.gsay .sptr{display:block}
+.rph{display:grid;gap:6px;opacity:.8}.rph .bub{max-width:80%;padding:6px 12px 8px}.rph .bub .ml{font-size:18px}.rph .bub .spen{font-size:15px}
+.chat{display:grid;gap:10px;margin-top:16px}
+.bub{display:grid;gap:2px;justify-items:start;text-align:start;max-width:86%;padding:10px 14px 12px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+.bub.a{justify-self:start;border-bottom-left-radius:6px}.bub.b{justify-self:end;border-bottom-right-radius:6px;background:color-mix(in srgb,var(--leaf) 10%,var(--card))}
+.bub small,.prevl small{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.bub .ml{font-size:clamp(22px,6vw,26px);font-weight:700;line-height:1.35;color:var(--ink)}
+.bub .spen{color:var(--ink);font-size:19px;font-weight:700;line-height:1.25}.bub .sptr{color:var(--gold2);font-size:15px;font-weight:600}
+.bub.now{outline:3px solid var(--gold);border-color:var(--gold)}
+.prevl{display:grid;gap:0;padding:8px 12px;margin:4px 0 10px;border-left:3px solid var(--line);color:var(--mute);font-size:16px}.prevl .ml{font-size:19px;font-weight:600}
+.who.a{color:var(--gold2)}.who.b{color:var(--leaf)}.swh .who{font-size:15px;text-transform:none;letter-spacing:0}
+.sprow .ml{color:var(--ink)}.sprow{gap:2px}.sprow .spen{color:var(--ink);font-size:20px;font-weight:700;line-height:1.25}.sprow .sptr{color:var(--gold2);font-size:15px;font-weight:600}
 .sent{padding:8px 0 4px}
 .swords{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}.swh{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
 .swd{display:grid;justify-items:center;align-content:start;gap:2px;padding:8px 12px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card);min-height:64px;max-width:min(100%,190px);text-align:center}
@@ -291,7 +349,7 @@ label{font-weight:600;font-size:15px}
 .detail>div{border-radius:12px}
 .pad{border-radius:16px;box-shadow:none}
 .done-c .nums div{padding:4px 14px}
-.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px -16px;padding:0 16px}.chips::-webkit-scrollbar{display:none}.chip2{flex:none}
+.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px -16px;padding:0 16px;position:relative;scroll-padding:0 40px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 24px),transparent)}.chips::-webkit-scrollbar{display:none}.chip2{flex:none}
 .drow .ml{flex:0 0 38%;max-width:none}
 .fb{background:none!important;padding:4px 0}
 .seg{display:flex;gap:6px}.sm.on{background:var(--leaf);border-color:var(--leaf);color:#fff}
@@ -335,22 +393,26 @@ const U = [
   {id:"s2",n:"Chillu & double letters",k:"letter",g:"ൻ",intro:"Chillu letters are pure consonants with no vowel, used mostly at the end of words. Double consonants are written stacked or joined, and you hold them a little longer.",it:[
    ["ൻ","n","final n, as in അവൻ (avan, he)"],["ർ","r","final r, as in അവർ (avar, they)"],["ൽ","l","final l, as in പാൽ (paal, milk)"],["ൾ","ḷ","final retroflex l, as in അവൾ (aval, she)"],["ൺ","ṇ","final retroflex n, as in കൂൺ (koon, mushroom)"],["മ്മ","mma","double m, as in അമ്മ"],["ല്ല","lla","double l, as in നല്ല"],["ട്ട","ṭṭa","double retroflex t, as in പട്ടി"],["ക്ക","kka","double k, as in ചക്ക"]]}]},
  {t:"First words",d:"Words used every day in Kerala.",ls:[
-  {id:"w1",n:"Hello & thanks",k:"word",g:"ന",intro:"നമസ്കാരം is a respectful greeting for any time of day. Among friends people often just ask “sukhamaano?” (are you well?).",it:[
+  {id:"w1",n:"Hello & thanks",k:"word",ic:"hand",g:"ന",intro:"നമസ്കാരം is a respectful greeting for any time of day. Among friends people often just ask “sukhamaano?” (are you well?).",it:[
    ["നമസ്കാരം","namaskaaram","hello (respectful)"],["സുഖമാണോ?","sukhamaano?","how are you?"],["സുഖമാണ്","sukhamaanu","I’m fine"],["നന്ദി","nandi","thank you"],["ശരി","shari","okay / right"],["ക്ഷമിക്കണം","kshamikkanam","sorry / excuse me"],["വീണ്ടും കാണാം","veendum kaanaam","see you again"]]},
-  {id:"w2",n:"Yes, no & people",k:"word",g:"ഞ",intro:"Malayalam has two “no” words. അല്ല (alla) means “it is not”; ഇല്ല (illa) means “there isn’t” or “I don’t.” “You” also comes in a casual form (നീ) and a polite one (നിങ്ങൾ).",it:[
+  {id:"w2",n:"Yes, no & people",k:"word",ic:"people",g:"ഞ",intro:"Malayalam has two “no” words. അല്ല (alla) means “it is not”; ഇല്ല (illa) means “there isn’t” or “I don’t.” “You” also comes in a casual form (നീ) and a polite one (നിങ്ങൾ).",it:[
    ["അതെ","athe","yes"],["അല്ല","alla","no, it isn’t"],["ഇല്ല","illa","no, there isn’t"],["ഞാൻ","njaan","I"],["നീ","nee","you (casual)"],["നിങ്ങൾ","ningal","you (polite or plural)"],["അവൻ","avan","he"],["അവൾ","aval","she"],["അവർ","avar","they"]]},
-  {id:"w3",n:"Family & home",k:"word",g:"അ",intro:"Kerala families use words for elder and younger siblings, and people call older friends chettan or chechi too.",it:[
+  {id:"w3",n:"Family & home",k:"word",ic:"home",g:"അ",intro:"Kerala families use words for elder and younger siblings, and people call older friends chettan or chechi too.",it:[
    ["അമ്മ","amma","mother"],["അച്ഛൻ","achan","father"],["ചേട്ടൻ","chettan","elder brother"],["ചേച്ചി","chechi","elder sister"],["അനിയൻ","aniyan","younger brother"],["അനിയത്തി","aniyathi","younger sister"],["കുട്ടി","kutti","child"],["വീട്","veedu","house"],["പൂച്ച","poocha","cat"],["പട്ടി","patti","dog"]]},
-  {id:"w4",n:"Food & drink",k:"word",g:"ച",it:[
+  {id:"w4",n:"Food & drink",k:"word",ic:"cup",g:"ച",it:[
    ["വെള്ളം","vellam","water"],["ചായ","chaaya","tea"],["പാൽ","paal","milk"],["ചോറ്","choru","cooked rice"],["മീൻ","meen","fish"],["പഴം","pazham","banana / fruit"],["തേങ്ങ","thenga","coconut"],["മാങ്ങ","maanga","mango"],["ചക്ക","chakka","jackfruit"]]},
-  {id:"w5",n:"Numbers 1–10",k:"word",g:"൧",intro:"Most numbers end in the half-u sound written with ്. Today people use ordinary digits 1, 2, 3, though Malayalam also has its own numerals such as ൧ (1).",it:[
+  {id:"w5",n:"Numbers 1–10",k:"word",ic:"hash",g:"൧",intro:"Most numbers end in the half-u sound written with ്. Today people use ordinary digits 1, 2, 3, though Malayalam also has its own numerals such as ൧ (1).",it:[
    ["ഒന്ന്","onnu","one (1)"],["രണ്ട്","randu","two (2)"],["മൂന്ന്","moonnu","three (3)"],["നാല്","naalu","four (4)"],["അഞ്ച്","anchu","five (5)"],["ആറ്","aaru","six (6)"],["ഏഴ്","ēzhu","seven (7)"],["എട്ട്","ettu","eight (8)"],["ഒമ്പത്","ombathu","nine (9)"],["പത്ത്","pathu","ten (10)"]]}]},
  {t:"Talking",d:"Questions and your first sentences.",ls:[
-  {id:"p1",n:"Useful questions",k:"word",g:"?",intro:"Question words usually come near the end of the sentence. Adding “-o” to a word turns it into a yes/no question: sukhamaanu (fine) → sukhamaano? (fine?).",it:[
+  {id:"p1",n:"Useful questions",k:"word",ic:"question",g:"?",intro:"Question words usually come near the end of the sentence. Adding “-o” to a word turns it into a yes/no question: sukhamaanu (fine) → sukhamaano? (fine?).",it:[
    ["എന്താണ്?","enthaanu?","what is it?"],["എവിടെ?","evide?","where?"],["എത്ര?","ethra?","how much / how many?"],["എപ്പോൾ?","eppol?","when?"],["നിങ്ങളുടെ പേര് എന്താണ്?","ningalude peru enthaanu?","what is your name?"],["എന്റെ പേര് … ആണ്","ente peru … aanu","my name is …"],["എനിക്ക് മനസ്സിലായില്ല","enikku manassilaayilla","I didn’t understand"],["പതുക്കെ പറയാമോ?","pathukke parayaamo?","can you say it slowly?"]]},
-  {id:"p2",n:"First sentences",k:"word",g:"ആ",intro:"Malayalam puts the verb last: “I tea drink.” ആണ് (aanu) means “is” and also goes at the end. Verbs don’t change for I, you, he or she: -unnu marks the present for everyone.",it:[
+  {id:"p2",n:"First sentences",k:"word",ic:"chat",g:"ആ",intro:"Malayalam puts the verb last: “I tea drink.” ആണ് (aanu) means “is” and also goes at the end. Verbs don’t change for I, you, he or she: -unnu marks the present for everyone.",it:[
    ["ഇത് വീട് ആണ്","ithu veedu aanu","this is a house"],["ഇത് എന്റെ അമ്മ ആണ്","ithu ente amma aanu","this is my mother"],["എനിക്ക് ചായ വേണം","enikku chaaya venam","I want tea"],["എനിക്ക് വെള്ളം വേണം","enikku vellam venam","I want water"],["ഞാൻ ചായ കുടിക്കുന്നു","njaan chaaya kudikkunnu","I am drinking tea"],["അവൻ ചോറ് കഴിക്കുന്നു","avan choru kazhikkunnu","he is eating rice"],["എനിക്ക് മലയാളം കുറച്ച് അറിയാം","enikku malayaalam kurachu ariyaam","I know a little Malayalam"]]}]}
 ];
+// drawn icons for the topic lessons and conversations (letter lessons show their letter instead)
+const ICONS={"hand": "<path d=\"M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8\"/><path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>", "people": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75\"/>", "home": "<path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V21h14V9.5\"/><path d=\"M10 21v-6h4v6\"/>", "cup": "<path d=\"M17 8h1a4 4 0 1 1 0 8h-1\"/><path d=\"M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z\"/><path d=\"M6 2v3M10 2v3M14 2v3\"/>", "hash": "<path d=\"M4 9h16M4 15h16M10 3 8 21M16 3l-2 18\"/>", "question": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>", "chat": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/><path d=\"M7 8h10M7 12h6\"/>", "person": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "book": "<path d=\"M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z\"/><path d=\"M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z\"/>", "bag": "<path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z\"/><path d=\"M3 6h18\"/><path d=\"M16 10a4 4 0 0 1-8 0\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\"/>"};
+const icon=k=>`<svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
+const gIcon=x=>x.ic&&ICONS[x.ic]?icon(x.ic):esc(x.g);
 const L = U.flatMap(u=>u.ls);
 for(const l of L) l.items=l.it.map(([ml,tr,en,note],i)=>({key:l.id+":"+i,ml,tr,en,note,k:l.k}));
 const ALL = L.flatMap(l=>l.items);
@@ -721,18 +783,42 @@ const SW={
 "എന്ത്":["enthu","what","","yen-thu. Start with a slight y. Dental t, with the tongue on the teeth."],
 "പറ്റി":["patti","happened","Past tense of പറ്റുക (to happen). “എന്ത് പറ്റി?” is “what’s wrong?”","pat-ti. റ്റ is a firm tt, with the tongue just behind the teeth."],
 "കുഴപ്പമില്ല":["kuzhappamilla","no problem","കുഴപ്പം (trouble) + ഇല്ല (isn’t). Also means “it’s fine” or “not bad.”","ku-zhap-pa-mil-la. ഴ is an r said with the tongue curled far back. There’s no z sound."]
+,
+"നിങ്ങൾക്കോ":["ningalkko", "and you?", "നിങ്ങൾക്ക് (to you) + ഓ (question). After you answer, it bounces the same question back.", "nin-ngal-ko. ങ്ങ is a held ng, as in “singer.”"],
+"എനിക്കും":["enikkum", "to me too", "എനിക്ക് (to me) + ഉം (also, too).", "(y)e-nik-kum. Often starts with a slight y."],
+"സാം":["Sam", "Sam (a name)", "Put your own name here.", "saam"],
+"പേരോ":["pero", "and (your) name?", "പേര് (name) + ഓ (question).", "pay-ro. A tapped r."],
+"കൊച്ചിയിൽ":["kochiyil", "in Kochi", "കൊച്ചി (Kochi, a city in Kerala) + ഇൽ (in). A y slides in between the two vowels.", "koch-chi-yil. Hold the double ch."],
+"നിങ്ങളോ":["ningalo", "and you?", "നിങ്ങൾ (you) + ഓ (question).", "nin-nga-lo. ള is an l with the tongue curled back."],
+"പരിചയപ്പെട്ടതിൽ":["parichayappettathil", "in getting to know (you)", "പരിചയപ്പെടുക (to get to know someone) + ഇട്ടത് (having done) + ഇൽ (in). With സന്തോഷം it means “nice to meet you.”", "pa-ri-cha-yap-pet-ta-thil. Hold the pp, and the tt with the tongue curled back."],
+"സന്തോഷം":["santhosham", "happiness, glad", "Also the everyday word for “happy”: എനിക്ക് സന്തോഷമാണ് is “I’m happy.”", "san-tho-sham. Dental t, with the tongue on the teeth."],
+"അറിയാമോ":["ariyaamo", "do (you) know?", "അറിയാം (know) + ഓ (question).", "a-ri-yaa-mo. A tapped r."],
+"കൊള്ളാം":["kollaam", "nice! good!", "The everyday way to say something is good or well done.", "kol-laam. Hold the l, with the tongue curled back."],
+"സഹോദരങ്ങൾ":["sahodarangal", "brothers and sisters", "A plural that covers brothers and sisters together.", "sa-ho-da-ran-ngal. ങ്ങ is a held ng, as in “singer.”"],
+"ഇല്ല":["illa", "no; isn’t there", "The opposite of ഉണ്ട്. On its own it simply means “no.”", "il-la. Hold the double l."],
+"വിശക്കുന്നുണ്ടോ":["vishakkunnundo", "are (you) hungry?", "വിശക്കുന്നു (feel hungry) + ഉണ്ട് + ഓ (question).", "vi-shak-kun-nun-do, with the tongue curled back for nd."],
+"കൂടി":["koodi", "more, also", "കുറച്ച് കൂടി is “a little more.”", "koo-di. The d is said with the tongue curled back."],
+"നൂറ്":["nooru", "a hundred", "", "noo-ru. A tapped r; the ് at the end is a short, half “u.”"],
+"രൂപ":["roopa", "rupees", "India’s money. The word is the same for one or many.", "roo-pa. A tapped r."],
+"ഇതാ":["ithaa", "here you are", "Said while handing something over. From ഇത് (this).", "i-thaa. Dental t, with the tongue on the teeth."],
+"കേരളം":["keralam", "Kerala", "The state in South India where Malayalam is spoken.", "kay-ra-lam. The l is said with the tongue curled back."],
+"ഇഷ്ടമാണോ":["ishtamaano", "is (it) liked?", "ഇഷ്ടമാണ് (is liked) + ഓ (question): “to you, is it liked?”", "ish-ta-maa-no. Curl the tongue back for the sh and the t."],
+"വളരെ":["valare", "very", "", "va-la-re. The l is said with the tongue curled back."],
+"വരുമോ":["varumo", "will (you) come?", "വരും (will come) + ഓ (question).", "va-ru-mo. A tapped r."]
 };
+// conversations between two people: who:[[name, voice],[name, voice]] for speakers a and b; s: [speaker, Malayalam, English]
 const SPT=[
- {id:"s1",t:"Greetings",g:"ന",s:[["നമസ്കാരം","hello"],["സുഖമാണോ?","are you well?"],["എനിക്ക് സുഖമാണ്","I’m well"],["നന്ദി","thank you"],["ശരി","okay"],["പിന്നെ കാണാം","see you later"]]},
- {id:"s2",t:"About me",g:"ഞാ",s:[["എന്റെ പേര് അനു ആണ്","my name is Anu"],["നിങ്ങളുടെ പേര് എന്താണ്?","what is your name?"],["നിങ്ങൾ എവിടെ നിന്നാണ്?","where are you from?"],["ഞാൻ അമേരിക്കയിൽ താമസിക്കുന്നു","I live in America"],["എനിക്ക് കുറച്ച് മലയാളം അറിയാം","I know a little Malayalam"],["എനിക്ക് മനസ്സിലായില്ല","I didn’t understand"],["പതുക്കെ പറയാമോ?","could you say it slowly?"]]},
- {id:"s3",t:"Family",g:"അ",s:[["ഇത് എന്റെ അമ്മയാണ്","this is my mother"],["അച്ഛൻ വീട്ടിൽ ഉണ്ട്","Father is at home"],["എനിക്ക് ഒരു ചേട്ടൻ ഉണ്ട്","I have an elder brother"],["നിങ്ങൾക്ക് കുട്ടികൾ ഉണ്ടോ?","do you have children?"],["അമ്മൂമ്മ എവിടെയാണ്?","where is Grandma?"]]},
- {id:"s4",t:"Food",g:"ചാ",s:[["എനിക്ക് വിശക്കുന്നു","I’m hungry"],["ചായ വേണോ?","would you like tea?"],["എനിക്ക് ഒരു ചായ വേണം","I’d like a tea"],["ഭക്ഷണം നന്നായിട്ടുണ്ട്","the food is really good"],["മതി, നന്ദി","that’s enough, thank you"],["എരിവ് കുറച്ച് മതി","just a little spice, please"]]},
- {id:"s5",t:"Out and about",g:"ബ",s:[["ഇത് എത്രയാണ്?","how much is this?"],["ബസ് സ്റ്റാൻഡ് എവിടെയാണ്?","where is the bus station?"],["നേരെ പോകൂ","go straight ahead"],["ഞാൻ നാളെ വരാം","I’ll come tomorrow"],["എനിക്ക് പോകണം","I have to go"],["കുറച്ച് വെള്ളം തരാമോ?","could I have some water?"]]},
- {id:"s6",t:"Everyday feelings",g:"ഇ",s:[["എനിക്ക് ക്ഷീണമുണ്ട്","I’m tired"],["ഇന്ന് നല്ല ചൂടാണ്","it’s really hot today"],["ഞാൻ മലയാളം പഠിക്കുന്നു","I’m learning Malayalam"],["എനിക്ക് ഇത് ഇഷ്ടമാണ്","I like this"],["എന്ത് പറ്റി?","what happened?"],["കുഴപ്പമില്ല","no problem"]]}
+ {id:"c1",ic:"hand",t:"Saying hello",g:"ന",d:"Anu and Sam bump into each other.",who:[["Anu", "f"], ["Sam", "m"]],s:[["a", "നമസ്കാരം!", "Hello!"], ["b", "നമസ്കാരം! സുഖമാണോ?", "Hello! How are you?"], ["a", "എനിക്ക് സുഖമാണ്. നിങ്ങൾക്കോ?", "I’m well. And you?"], ["b", "എനിക്കും സുഖമാണ്, നന്ദി", "I’m well too, thank you."], ["a", "എനിക്ക് പോകണം. പിന്നെ കാണാം!", "I have to go. See you later!"], ["b", "ശരി, പിന്നെ കാണാം!", "Okay, see you later!"]]},
+ {id:"c2",ic:"person",t:"Getting to know you",g:"ഞാ",d:"Anu and Sam meet for the first time.",who:[["Anu", "f"], ["Sam", "m"]],s:[["a", "നിങ്ങളുടെ പേര് എന്താണ്?", "What’s your name?"], ["b", "എന്റെ പേര് സാം ആണ്. നിങ്ങളുടെ പേരോ?", "My name is Sam. And yours?"], ["a", "എന്റെ പേര് അനു ആണ്", "My name is Anu."], ["a", "നിങ്ങൾ എവിടെ നിന്നാണ്?", "Where are you from?"], ["b", "ഞാൻ അമേരിക്കയിൽ നിന്നാണ്. നിങ്ങളോ?", "I’m from America. And you?"], ["a", "ഞാൻ കൊച്ചിയിൽ നിന്നാണ്", "I’m from Kochi."], ["b", "പരിചയപ്പെട്ടതിൽ സന്തോഷം", "Nice to meet you."], ["a", "എനിക്കും സന്തോഷം", "Nice to meet you too."]]},
+ {id:"c3",ic:"book",t:"Learning Malayalam",g:"മ",d:"Anu asks how much Malayalam Sam knows.",who:[["Anu", "f"], ["Sam", "m"]],s:[["a", "നിങ്ങൾക്ക് മലയാളം അറിയാമോ?", "Do you know Malayalam?"], ["b", "എനിക്ക് കുറച്ച് മലയാളം അറിയാം", "I know a little Malayalam."], ["b", "ഞാൻ മലയാളം പഠിക്കുന്നു", "I’m learning Malayalam."], ["a", "കൊള്ളാം! നിങ്ങൾ എവിടെ താമസിക്കുന്നു?", "Nice! Where do you live?"], ["b", "എനിക്ക് മനസ്സിലായില്ല. പതുക്കെ പറയാമോ?", "I didn’t understand. Could you say it slowly?"], ["a", "ശരി. നിങ്ങൾ എവിടെ താമസിക്കുന്നു?", "Okay. Where do you live?"], ["b", "ഞാൻ അമേരിക്കയിൽ താമസിക്കുന്നു", "I live in America."]]},
+ {id:"c4",ic:"home",t:"Meeting the family",g:"അ",d:"Sam visits Anu’s home.",who:[["Anu", "f"], ["Sam", "m"]],s:[["a", "ഇത് എന്റെ അമ്മയാണ്", "This is my mother."], ["b", "നമസ്കാരം!", "Hello!"], ["b", "നിങ്ങളുടെ അച്ഛൻ എവിടെയാണ്?", "Where is your father?"], ["a", "അച്ഛൻ വീട്ടിൽ ഉണ്ട്", "Father is at home."], ["b", "നിങ്ങൾക്ക് സഹോദരങ്ങൾ ഉണ്ടോ?", "Do you have brothers or sisters?"], ["a", "എനിക്ക് ഒരു ചേട്ടൻ ഉണ്ട്. നിങ്ങൾക്ക് കുട്ടികൾ ഉണ്ടോ?", "I have an elder brother. Do you have children?"], ["b", "ഇല്ല, എനിക്ക് കുട്ടികൾ ഇല്ല", "No, I don’t have children."]]},
+ {id:"c5",ic:"cup",t:"At the table",g:"ചാ",d:"Anu serves Sam a meal.",who:[["Anu", "f"], ["Sam", "m"]],s:[["a", "ചായ വേണോ?", "Would you like tea?"], ["b", "എനിക്ക് ഒരു ചായ വേണം", "I’d like a tea."], ["a", "നിങ്ങൾക്ക് വിശക്കുന്നുണ്ടോ?", "Are you hungry?"], ["b", "ഉണ്ട്, എനിക്ക് വിശക്കുന്നു", "Yes, I’m hungry."], ["a", "എരിവ് വേണോ?", "Do you want it spicy?"], ["b", "എരിവ് കുറച്ച് മതി", "Just a little spice, please."], ["b", "ഭക്ഷണം നന്നായിട്ടുണ്ട്! എനിക്ക് ഇത് ഇഷ്ടമാണ്", "The food is really good! I like this."], ["a", "കുറച്ച് കൂടി വേണോ?", "Would you like a little more?"], ["b", "മതി, നന്ദി", "That’s enough, thank you."]]},
+ {id:"c6",ic:"bag",t:"At the shop",g:"ബ",d:"Sam buys something and asks the way.",who:[["Sam", "m"], ["Shopkeeper", "f"]],s:[["a", "ഇത് എത്രയാണ്?", "How much is this?"], ["b", "നൂറ് രൂപ", "A hundred rupees."], ["a", "ശരി. ബസ് സ്റ്റാൻഡ് എവിടെയാണ്?", "Okay. Where is the bus station?"], ["b", "നേരെ പോകൂ", "Go straight ahead."], ["a", "കുറച്ച് വെള്ളം തരാമോ?", "Could I have some water?"], ["b", "ഇതാ", "Here you are."], ["a", "നന്ദി!", "Thank you!"]]},
+ {id:"c7",ic:"sun",t:"A hot day",g:"ഇ",d:"Sam is worn out by the Kerala heat.",who:[["Anu", "f"], ["Sam", "m"]],s:[["a", "എന്ത് പറ്റി?", "What’s wrong?"], ["b", "എനിക്ക് ക്ഷീണമുണ്ട്. ഇന്ന് നല്ല ചൂടാണ്", "I’m tired. It’s really hot today."], ["a", "കുറച്ച് വെള്ളം വേണോ?", "Would you like some water?"], ["b", "വേണം, നന്ദി", "Yes please, thank you."], ["a", "നിങ്ങൾക്ക് കേരളം ഇഷ്ടമാണോ?", "Do you like Kerala?"], ["b", "എനിക്ക് കേരളം വളരെ ഇഷ്ടമാണ്", "I like Kerala very much."], ["a", "നാളെ വരുമോ?", "Will you come tomorrow?"], ["b", "ഞാൻ നാളെ വരാം", "I’ll come tomorrow."]]}
 ];
 // sentence words: [{ml (as written, punctuation kept), w (bare word)}]; romanization joins the words' and keeps the punctuation
 const swords=ml=>ml.split(" ").map(t=>({ml:t,w:t.replace(/[?,.!]/g,"")}));
-const SPS=SPT.flatMap(tp=>tp.s.map(([ml,en],i)=>({id:tp.id+":"+i,topic:tp.id,ml,en,words:swords(ml),
+const SPS=SPT.flatMap(tp=>tp.s.map(([by,ml,en],i)=>({id:tp.id+":"+i,topic:tp.id,by,name:tp.who[by==="a"?0:1][0],sex:tp.who[by==="a"?0:1][1],ml,en,words:swords(ml),
   tr:swords(ml).map(x=>(SW[x.w]?SW[x.w][0]:x.w)+x.ml.replace(/[^?,.!]/g,"")).join(" ")})));
 const spById=Object.fromEntries(SPS.map(x=>[x.id,x]));
 
@@ -1090,10 +1176,13 @@ let voiceSex=LS.get(VKEY)==="m"?"m":"f";
 // Speak tab sentences and words live in audio/<f|m>/s/, named by a hash of the text (made by tools/speak-clips.mjs).
 const fnv=t=>{let h=0x811c9dc5;for(const c of t){h^=c.codePointAt(0);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,"0")};
 const SPEAK_TEXT=new Set([...SPS.map(x=>x.ml),...Object.keys(SW)]);
-const clipFor=t=>{const k=String(t).replace("…","").trim(),i=CLIP_IX.get(k);
-  if(i!=null)return "audio/"+voiceSex+"/"+String(i).padStart(3,"0")+".mp3";
-  return SPEAK_TEXT.has(k)?"audio/"+voiceSex+"/s/"+fnv(k)+".mp3":null};
+const clipFor=(t,sex)=>{const k=String(t).replace("…","").trim(),i=CLIP_IX.get(k),v=sex||voiceSex;
+  if(i!=null)return "audio/"+v+"/"+String(i).padStart(3,"0")+".mp3";
+  return SPEAK_TEXT.has(k)?"audio/"+v+"/s/"+fnv(k)+".mp3":null};
 const player=new Audio();player.preload="auto";
+let afterSay=null; // called once the current clip or device speech ends (plays a conversation line after line)
+const said=()=>{const f=afterSay;afterSay=null;if(f)f()};
+player.addEventListener("ended",said);
 let lastSay=null; // if a clip is missing, the device's own voice (when it has a Malayalam one) says it instead
 player.addEventListener("error",()=>{if(lastSay&&player.src.endsWith(lastSay.c))deviceSay(lastSay.t,lastSay.slow)});
 let voice=null;
@@ -1101,10 +1190,14 @@ const useDevice=()=>isAndroid&&!!voice;
 const pickVoice=()=>{try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/^ml/i.test(v.lang))||null}catch(e){}};
 if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=()=>{pickVoice();if(!busy())render()}}
 const canSpeak=()=>true;
-const speak=(t,slow)=>{const c=useDevice()?null:clipFor(t);if(c){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}lastSay={t,slow,c};player.pause();player.src=c;player.defaultPlaybackRate=player.playbackRate=slow?.7:1;player.play().catch(()=>{});return}deviceSay(t,slow)};
-function deviceSay(t,slow){if(!voice)return;try{const busy=speechSynthesis.speaking||speechSynthesis.pending;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace("…",""));u.voice=voice;u.lang=voice.lang;u.rate=slow?.55:.8;window.__utt=u;if(busy)setTimeout(()=>speechSynthesis.speak(u),80);else speechSynthesis.speak(u)}catch(e){}}
+const speak=(t,slow,sex)=>{afterSay=null;const c=useDevice()?null:clipFor(t,sex);if(c){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}lastSay={t,slow,c};player.pause();player.src=c;player.defaultPlaybackRate=player.playbackRate=slow?.7:1;player.play().catch(()=>{});return}deviceSay(t,slow)};
+function deviceSay(t,slow){if(!voice)return;try{const busy=speechSynthesis.speaking||speechSynthesis.pending;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace("…",""));u.voice=voice;u.lang=voice.lang;u.rate=slow?.55:.8;u.onend=said;window.__utt=u;if(busy)setTimeout(()=>speechSynthesis.speak(u),80);else speechSynthesis.speak(u)}catch(e){}}
 const voicePick=()=>useDevice()?"":`<div class="acct vp"><span>Voice</span><span class="seg">${[["f","Female"],["m","Male"]].map(([k,n])=>`<button class="sm${voiceSex===k?" on":""}" data-act="voice" data-id="${k}" aria-pressed="${voiceSex===k}">${n}</button>`).join("")}</span></div>`;
 const REVI='<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>';
+// the elephant guide (an Asian elephant). mood: "" (idle), "m-happy", "m-sad" or "m-talk"
+const MASCOT_SVG='<svg class="el" viewBox="8 22 184 158" aria-hidden="true" focusable="false"><g class="spark" ><path d="M28 40 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#e3a72b"/></g><g class="spark"><path d="M170 30 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#e3a72b"/></g><g class="body"><g class="earL"><path d="M56 68 C40 62 24 70 22 88 C20 106 28 120 42 128 C47 132 53 129 55 122 Z" fill="#c2b8b0" stroke="#9e938b" stroke-width="2"/><path d="M52 76 C40 72 31 80 30 93 C29 105 35 115 45 120 C49 113 51 100 52 76 Z" fill="#d3cac3" opacity=".8"/><path d="M56 68 C42 63 28 69 24 80" fill="none" stroke="#9e938b" stroke-width="4" stroke-linecap="round"/><g class="frk"><circle cx="30" cy="112" r="2" fill="#f0b7a8"/><circle cx="36" cy="120" r="1.6" fill="#f0b7a8"/><circle cx="27" cy="103" r="1.4" fill="#f0b7a8"/><circle cx="41" cy="124" r="1.3" fill="#f0b7a8"/></g></g><g class="earR"><path d="M144 68 C160 62 176 70 178 88 C180 106 172 120 158 128 C153 132 147 129 145 122 Z" fill="#c2b8b0" stroke="#9e938b" stroke-width="2"/><path d="M148 76 C160 72 169 80 170 93 C171 105 165 115 155 120 C151 113 149 100 148 76 Z" fill="#d3cac3" opacity=".8"/><path d="M144 68 C158 63 172 69 176 80" fill="none" stroke="#9e938b" stroke-width="4" stroke-linecap="round"/><g class="frk"><circle cx="170" cy="112" r="2" fill="#f0b7a8"/><circle cx="164" cy="120" r="1.6" fill="#f0b7a8"/><circle cx="173" cy="103" r="1.4" fill="#f0b7a8"/><circle cx="159" cy="124" r="1.3" fill="#f0b7a8"/></g></g><path d="M50 100 C47 72 58 46 78 40 C89 37 95 39 100 42.5 C105 39 111 37 122 40 C142 46 153 72 150 100 C148 128 127 142 100 142 C73 142 52 128 50 100 Z" fill="#b7aca3"/><path d="M93 42 Q100 47 107 42" fill="none" stroke="#9e938b" stroke-width="2.5" opacity=".25" stroke-linecap="round"/><path d="M66 53 Q72 46 80 43.5 M134 53 Q128 46 120 43.5" fill="none" stroke="#fff" stroke-width="3" opacity=".25" stroke-linecap="round"/><circle cx="62" cy="106" r="7" fill="#f2a7a0" opacity=".7"/><circle cx="138" cy="106" r="7" fill="#f2a7a0" opacity=".7"/><g><ellipse class="eye" cx="80" cy="92" rx="6" ry="8" fill="#4a3f38"/><circle class="eye" cx="82" cy="89" r="2" fill="#fff"/><path class="happyEye" d="M73 94 Q80 84 87 94" fill="none" stroke="#4a3f38" stroke-width="3.5" stroke-linecap="round"/></g><g><ellipse class="eye" cx="120" cy="92" rx="6" ry="8" fill="#4a3f38"/><circle class="eye" cx="122" cy="89" r="2" fill="#fff"/><path class="happyEye" d="M113 94 Q120 84 127 94" fill="none" stroke="#4a3f38" stroke-width="3.5" stroke-linecap="round"/></g><path class="smile" d="M62 121 Q70 132 79 125" fill="none" stroke="#4a3f38" stroke-width="3" stroke-linecap="round"/><path class="frown" d="M62 130 Q70 121 79 128" fill="none" stroke="#4a3f38" stroke-width="3" stroke-linecap="round"/><ellipse class="mouthO" cx="71" cy="124" rx="6.5" ry="7.5" fill="#4a3f38"/><g class="trunk"><path d="M100 112 C100 138 98 152 106 164 C110 170 120 170 122 162" fill="none" stroke="#9e938b" stroke-width="25" stroke-linecap="round"/><path d="M100 112 C100 138 98 152 106 164 C110 170 120 170 122 162" fill="none" stroke="#b7aca3" stroke-width="20" stroke-linecap="round"/><path d="M95 122 h10 M95 134 h9 M97 146 h9" stroke="#9e938b" stroke-width="2" stroke-linecap="round" opacity=".6"/><g class="frk"><circle cx="96" cy="118" r="2.2" fill="#f0b7a8"/><circle cx="104" cy="122" r="1.8" fill="#f0b7a8"/><circle cx="99" cy="128" r="1.5" fill="#f0b7a8"/><circle cx="105" cy="113" r="1.6" fill="#f0b7a8"/></g><circle cx="122" cy="162" r="5" fill="#9e938b"/><path d="M125 157 q5 1 4 7" fill="none" stroke="#9e938b" stroke-width="3" stroke-linecap="round"/></g><ellipse cx="100" cy="112" rx="11" ry="7" fill="#b7aca3"/><g class="frk"><circle cx="88" cy="104" r="1.6" fill="#f0b7a8"/><circle cx="112" cy="104" r="1.6" fill="#f0b7a8"/><circle cx="92" cy="110" r="1.3" fill="#f0b7a8"/><circle cx="108" cy="110" r="1.3" fill="#f0b7a8"/></g></g></svg>';
+const ELE=(mood,id)=>`<span class="mas ${mood||""}"${id?` id="${id}"`:""}>${MASCOT_SVG}</span>`;
+const guide=(html,mood)=>`<div class="guide">${ELE(mood)}<div class="gsay">${html}</div></div>`;
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
 
 /* ---------------- helpers ---------------- */
@@ -1219,10 +1312,12 @@ function learnView(){
     let cls="lesson"+(done?" done":"")+(open?"":" lock");
     if(open&&!done&&!nextSet){cls+=" next";nextSet=true}
     const st=done?("★".repeat(done)+"☆".repeat(3-done)):open?"Start":"Locked";
-    return `<button class="${cls}" data-lesson="${i}" ${open?"":"disabled aria-disabled=true"} id="l-${l.id}"><span class="g">${esc(l.g)}</span><span><b>${esc(l.n)}</b><span class="s">${l.items.length} ${l.k==="letter"?"letters":"words & phrases"}</span></span><span class="st">${st}</span></button>`}).join("")}</div>`).join("");
+    return `<button class="${cls}" data-lesson="${i}" ${open?"":"disabled aria-disabled=true"} id="l-${l.id}"><span class="g">${gIcon(l)}</span><span><b>${esc(l.n)}</b><span class="s">${l.items.length} ${l.k==="letter"?"letters":"words & phrases"}</span></span><span class="st">${st}</span></button>`}).join("")}</div>`).join("");
   const sp=canSpeak()?"":`<div class="banner">No Malayalam voice on this device, so there’s no sound. On Android, add one under Settings › Text-to-speech.</div>`;
   const gb=who.guest?`<div class="banner"><b>You're using the app as a guest</b><p style="margin:4px 0 10px">Your progress isn't being saved. It will be lost when you close or reload this page.</p><button class="sm" data-act="leaveguest">Sign in or add a learner</button></div>`:"";
-  return hero()+`<main class="wrap">${noteBox()}${gb}${sp}${dueCard(true)}${homeCard()}${units}<p class="tip" style="margin:28px 0 8px">${esc(saveLine())}</p></main>`;
+  const nx=L.findIndex((l,i)=>unlocked(i)&&!S.done[l.id]),due=Object.keys(S.srs||{}).length?dueNow().length:0;
+  const hi=guide(`<span class="ml">നമസ്കാരം!</span> ${due?`First, ${due} review${due>1?"s are":" is"} waiting. Then`:nx>=0?"Next up:":"You’ve finished every lesson. Keep your reviews going, or"} ${nx>=0?`<b>${esc(L[nx].n)}</b>.`:"try a conversation in Speak."}`);
+  return hero()+`<main class="wrap">${noteBox()}${gb}${sp}${hi}${dueCard(true)}${homeCard()}${units}<p class="tip" style="margin:28px 0 8px">${esc(saveLine())}</p></main>`;
 }
 // today's review: how many items are due, or when the next ones are
 const mins=n=>Math.max(1,Math.round(n*10/60));
@@ -1280,30 +1375,74 @@ ${JOIN.map(j=>`<h3 class="sub">${j.n}</h3><p class="tip">${j.d}</p><div class="g
 function speakView(){
   const v=view;
   if(v.sid&&spById[v.sid])return sentenceView();
-  if(v.topic){
-    const tp=SPT.find(x=>x.id===v.topic),list=SPS.filter(x=>x.topic===tp.id);
-    return `<main class="wrap"><div class="ahead"><button class="back" id="sp-topics">‹ All topics</button><h1>${esc(tp.t)}</h1><p>Tap a sentence to hear it, take it apart and say it.</p></div>
-<div class="rlist">${list.map(x=>`<button class="ritem sprow" data-sid="${x.id}"><span class="ml">${esc(x.ml)}</span><span class="spen" lang="en">${esc(x.en)}</span><span class="sptr">${esc(x.tr)}</span></button>`).join("")}</div><div style="height:20px"></div></main>`;
-  }
-  return `<main class="wrap"><div class="ahead"><h1>Speak</h1><p>Everyday sentences to hear, take apart and say out loud.</p></div>
-<div class="how"><div><b>Listen</b><p>Play the whole sentence, or slow it down.</p></div><div><b>Take it apart</b><p>Tap any word to hear it alone and see how it’s built and said.</p></div><div><b>Say it</b><p>Repeat after the recording, word by word, then the whole sentence.</p></div></div>
-<div class="ls" style="margin-top:14px">${SPT.map(tp=>`<button class="lesson" data-stopic="${tp.id}"><span class="g">${esc(tp.g)}</span><span><b>${esc(tp.t)}</b><span class="s">${tp.s.length} sentences</span></span><span class="st">Open</span></button>`).join("")}</div>
+  if(v.topic&&v.rp!=null&&SPT.some(x=>x.id===v.topic))return rpView();
+  if(v.topic&&SPT.some(x=>x.id===v.topic))return convView();
+  return `<main class="wrap"><div class="ahead"><h1>Speak</h1><p>Short conversations between two people, to hear, take apart and say out loud.</p></div>
+<div class="how"><div><b>Listen</b><p>Play the whole conversation, or one line at a time.</p></div><div><b>Take it apart</b><p>Tap a line, then any word in it, to see what it means and how it’s built and said.</p></div><div><b>Say it</b><p>Repeat each line after the recording, then try one side of the conversation yourself.</p></div></div>
+<h2 class="sec">Conversations</h2>
+<div class="ls">${SPT.map(tp=>`<button class="lesson" data-stopic="${tp.id}"><span class="g">${gIcon(tp)}</span><span><b>${esc(tp.t)}</b><span class="s">${esc(tp.who[0][0])} &amp; ${esc(tp.who[1][0])} · ${tp.s.length} lines</span></span><span class="st">Open</span></button>`).join("")}</div>
 <div style="height:20px"></div></main>`;
 }
+// a conversation as chat bubbles: the first speaker on the left, the second on the right
+function convView(){
+  const v=view,tp=SPT.find(x=>x.id===v.topic),list=SPS.filter(x=>x.topic===tp.id);
+  return `<main class="wrap"><div class="ahead"><button class="back" id="sp-topics">‹ All conversations</button><h1>${esc(tp.t)}</h1><p>${esc(tp.d)} Tap a line to take it apart.</p></div>
+${guide(`Listen first, then practice with me: I’ll say ${esc(partner(tp)[0])}’s lines and you say ${esc(you(tp)[0])}’s.`)}
+<div class="sctl"><button class="sm" id="sp-rp">Practice with the elephant</button><button class="sm" id="sp-cvplay">${v.playing!=null?"■ Stop":`${SPK} Play conversation`}</button></div>
+<div class="chat">${list.map((x,i)=>`<button class="bub ${x.by}${v.playing===i?" now":""}" data-sid="${x.id}" aria-label="${esc(x.name)}: ${esc(x.en)}"><small>${esc(x.name)}</small><span class="ml">${esc(x.ml)}</span><span class="spen" lang="en">${esc(x.en)}</span><span class="sptr">${esc(x.tr)}</span></button>`).join("")}</div>
+<div style="height:20px"></div></main>`;
+}
+// role-play: you take Sam's side; the elephant says the other person's lines, in that person's voice
+const you=tp=>tp.who[0][0]==="Sam"?["Sam","a"]:[tp.who[1][0],"b"];
+const partner=tp=>{const y=you(tp)[1],k=y==="a"?1:0;return [tp.who[k][0],y==="a"?"b":"a"]};
+function rpView(){
+  const v=view,tp=SPT.find(x=>x.id===v.topic),list=SPS.filter(x=>x.topic===tp.id),i=v.rp,me=you(tp);
+  const back=`<button class="back" id="sp-rpback">‹ ${esc(tp.t)}</button>`;
+  if(i>=list.length)return `<main class="wrap"><div class="ahead">${back}<h1>Well done!</h1></div><div class="done-c">${ELE("m-happy")}<div class="ml big2">അടിപൊളി!</div><p class="tip">adipoli: fantastic! You said all of ${esc(me[0])}’s lines.</p>
+<button class="go" id="sp-rpagain">Practice again</button><button class="go alt" id="sp-rpback2">Back to the conversation</button></div></main>`;
+  const x=list[i],mine=x.by===me[1];
+  const hist=list.slice(Math.max(0,i-2),i).map(y=>`<div class="bub ${y.by}"><small>${y.by===me[1]?"You":"Elephant"}</small><span class="ml">${esc(y.ml)}</span><span class="spen">${esc(y.en)}</span></div>`).join("");
+  const line=`<span class="ml">${esc(x.ml)}</span><span class="spen" lang="en">${esc(x.en)}</span><span class="sptr">${esc(x.tr)}</span>`;
+  return `<main class="wrap"><div class="ahead">${back}<h1>${esc(tp.t)}</h1><p>You’re ${esc(me[0])}. The elephant plays ${esc(partner(tp)[0])}. Line ${i+1} of ${list.length}.</p></div>
+<div class="rp">${hist?`<div class="rph">${hist}</div>`:""}
+<div class="rpe">${ELE(mine?"":"m-talk","rp-ele")}<div class="gsay">${mine?"Your turn! Say this out loud:":line}</div></div>
+${mine?`<div class="rpcard"><small>You say</small>${line}</div>`:""}
+<div class="sctl"><button class="sm" id="sp-rphear">${SPK} ${mine?"Hear it first":"Hear again"}</button></div>
+<button class="go" id="sp-rpnext">${mine?"I said it ›":"Next ›"}</button></div></main>`;
+}
+function rpSay(slow){
+  const list=SPS.filter(x=>x.topic===view.topic),x=list[view.rp];if(!x)return;
+  const tp=SPT.find(t=>t.id===view.topic),mine=x.by===you(tp)[1],e=document.getElementById("rp-ele");
+  speak(x.ml,slow,x.sex);
+  if(!mine&&e){e.classList.add("m-talk");afterSay=()=>e.classList.remove("m-talk")}
+}
+function rpGo(i){view.rp=i;render();window.scrollTo(0,0);
+  const list=SPS.filter(x=>x.topic===view.topic),tp=SPT.find(t=>t.id===view.topic);
+  if(list[i]&&list[i].by!==you(tp)[1])rpSay();else if(i>=list.length){afterSay=null}}
+function stopConv(){if(view.playing!=null){view.playing=null;afterSay=null;try{player.pause();if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}}
+function playConv(from){
+  const list=SPS.filter(x=>x.topic===view.topic),tp=view.topic;
+  const step=i=>{if(view.name!=="speak"||view.topic!==tp||view.sid||view.playing==null&&i>from)return;
+    if(i>=list.length){view.playing=null;render();return}
+    view.playing=i;render();const b=app.querySelector(".bub.now");if(b)b.scrollIntoView({block:"nearest",behavior:"smooth"});
+    speak(list[i].ml,false,list[i].sex);afterSay=()=>setTimeout(()=>step(i+1),450)};
+  step(from||0);
+}
 function sentenceView(){
-  const v=view,sp=spById[v.sid],list=SPS.filter(x=>x.topic===sp.topic),i=list.indexOf(sp),tp=SPT.find(x=>x.id===sp.topic);
+  const v=view,sp=spById[v.sid],list=SPS.filter(x=>x.topic===sp.topic),i=list.indexOf(sp),tp=SPT.find(x=>x.id===sp.topic),prev=list[i-1];
   const chips=sp.words.map((w,j)=>{const e=SW[w.w]||[w.w,""];
     return `<button class="swd${v.sw===j?" on":""}" data-sw="${j}" aria-label="${esc(w.w)}: ${esc(e[1])}"><span class="ml">${esc(w.ml)}</span><span class="swt">${esc(e[0])}</span><span class="swe" lang="en">${esc(e[1])}</span></button>`}).join("");
   let panel="";
   if(v.sw!=null&&sp.words[v.sw]){const w=sp.words[v.sw].w,e=SW[w]||[w,"","",""];
-    panel=`<div class="wpanel" aria-live="polite"><div class="wph"><span class="ml">${esc(w)}</span><button class="sm hear" data-speak="${esc(w)}">${SPK} Hear it</button></div>
+    panel=`<div class="wpanel" aria-live="polite"><div class="wph"><span class="ml">${esc(w)}</span><button class="sm hear" data-speak="${esc(w)}" data-sex="${sp.sex}">${SPK} Hear it</button></div>
 <div class="wtr">${esc(e[0])}</div><div class="wen">${esc(e[1])}</div>${e[2]?`<h3>How it’s built</h3><p>${esc(e[2])}</p>`:""}${e[3]?`<h3>How to say it</h3><p>${esc(e[3])}</p>`:""}${letterBox(w)}</div>`}
-  return `<main class="wrap"><div class="ahead"><button class="back" id="sp-list">‹ ${esc(tp.t)}</button><p>Sentence ${i+1} of ${list.length}</p></div>
-<div class="sent"><p class="swh">Word by word · tap a word to take it apart</p><div class="swords">${chips}</div>
-<div class="sall"><small>Whole sentence</small><span class="sen" lang="en">${esc(sp.en)}</span><span class="str">${esc(sp.tr)}</span></div>
+  return `<main class="wrap"><div class="ahead"><button class="back" id="sp-list">‹ ${esc(tp.t)}</button><p>Line ${i+1} of ${list.length}</p></div>
+${prev?`<div class="prevl"><small>${esc(prev.name)} said</small><span class="ml">${esc(prev.ml)}</span><span lang="en">${esc(prev.en)}</span></div>`:""}
+<div class="sent"><p class="swh"><b class="who ${sp.by}">${esc(sp.name)}</b> says · tap a word to take it apart</p><div class="swords">${chips}</div>
+<div class="sall"><small>Whole line</small><span class="sen" lang="en">${esc(sp.en)}</span><span class="str">${esc(sp.tr)}</span></div>
 <div class="sctl"><button class="sm" id="sp-play">${SPK} Play</button><button class="sm" id="sp-slow">Slower</button></div></div>
 ${panel}
-<div class="spnav">${i>0?`<button class="go alt" id="sp-prev">‹ Previous</button>`:"<span></span>"}${i+1<list.length?`<button class="go" id="sp-next">Next ›</button>`:`<button class="go" id="sp-list2">Done</button>`}</div>
+<div class="spnav">${i>0?`<button class="go alt" id="sp-prev">‹ Previous line</button>`:"<span></span>"}${i+1<list.length?`<button class="go" id="sp-next">Next line ›</button>`:`<button class="go" id="sp-list2">Done</button>`}</div>
 <div style="height:20px"></div></main>`;
 }
 // in the word panel: the word taken apart into its letters, tap one to hear it; how each is made opens below
@@ -1312,7 +1451,7 @@ function letterBox(w){
   return `<h3>Letter by letter</h3><p class="tip" style="margin:0 0 8px">See how the letters come together to make the word.</p>${akChips(aks,info,canSpeak())}
 <details class="akmore"><summary>How each letter is made</summary>${akList(aks,info)}</details>`;
 }
-function openSentence(id){view={name:"speak",topic:spById[id].topic,sid:id,sw:null};render();window.scrollTo(0,0);speak(spById[id].ml)}
+function openSentence(id){stopConv();const sp=spById[id];view={name:"speak",topic:sp.topic,sid:id,sw:null};render();window.scrollTo(0,0);speak(sp.ml,false,sp.sex)}
 /* ---------------- writing: views ---------------- */
 let ws=null; // the current writing session
 function writeView(){
@@ -1819,6 +1958,13 @@ ${akList(aks,info)}
 <p class="tip">A dot under a letter (ṭ ḍ ṇ ḷ ṣ) means the tongue curls back. ് at the end of a word is a short “u.”</p>
 </article>`;
 }
+// the topic chips scroll sideways: keep the chosen one in view (centered when it was just picked)
+function showCat(sx,center){
+  const row=app.querySelector(".chips"),c=row&&row.querySelector(".chip2.on");if(!row)return;
+  row.scrollLeft=sx||0;if(!c)return;
+  const l=c.offsetLeft,r=l+c.offsetWidth,vis=l>=row.scrollLeft+24&&r<=row.scrollLeft+row.clientWidth-24;
+  if(center||!vis)row.scrollTo({left:l-(row.clientWidth-c.offsetWidth)/2,behavior:center?"smooth":"auto"});
+}
 function dictResults(){
   const q=(view.dq||"").trim();
   let top="";
@@ -1903,8 +2049,8 @@ ${canSpeak()?`<button class="say" id="say" aria-label="Hear it">${SPK} Hear it</
     else if(q.type==="build"){ask=q.sep?"Put the words in order":"Build the word";prompt=`<div class="q en">${esc(it.en)}</div>`}
     else {ask="Listen and choose what you hear";prompt=`<button class="listen" id="say" aria-label="Play the sound again">${SPK}</button>`}
     let fb="";
-    if(a){fb=a.ok?`<div class="fb ok">Correct! <span class="ml">${esc(it.ml)}</span> · ${esc(it.tr)} · ${esc(it.en)}</div>`
-      :`<div class="fb bad">The answer is <span class="ml">${esc(it.ml)}</span> · ${esc(it.tr)} · ${esc(it.en)}. You’ll see it again.</div>`;
+    if(a){fb=a.ok?`<div class="fb ok mfb" role="status">${ELE("m-happy")}<div><span class="say1"><span class="ml">ശരി!</span> Correct!</span><span class="ml">${esc(it.ml)}</span> · ${esc(it.tr)} · ${esc(it.en)}</div></div>`
+      :`<div class="fb bad mfb" role="status">${ELE("m-sad")}<div><span class="say1"><span class="ml">സാരമില്ല</span> Never mind.</span>The answer is <span class="ml">${esc(it.ml)}</span> · ${esc(it.tr)} · ${esc(it.en)}. You’ll see it again.</div></div>`;
       fb+=`<button class="go" id="next">Continue</button>`}
     if(q.type==="build"){
       const used=new Set(v.built);
@@ -1924,7 +2070,7 @@ ${canSpeak()?`<button class="say" id="say" aria-label="Hear it">${SPK} Hear it</
   }else if(v.srs){
     const left=dueNow().length,nx=nextDue();
     const after=left?`${nItems(left)} still due today.`:nx?`All caught up. Next review ${inDays(nx.in)}: ${nItems(nx.n)}.`:"All caught up.";
-    s=`<div class="done-c"><div class="ml big2">${v.back?"നന്നായി!":"അടിപൊളി!"}</div>
+    s=`<div class="done-c">${ELE("m-happy")}<div class="ml big2">${v.back?"നന്നായി!":"അടിപൊളി!"}</div>
 <h2>Review complete</h2><p class="tip">${after}</p>
 <div class="nums"><div><b>${v.total}</b>reviewed</div><div><b>${v.up}</b>moved up</div><div><b>${v.back}</b>back to box 1</div><div><b>+${v.gain}</b>XP</div></div>
 ${left?`<button class="go" id="srs-go">Review ${Math.min(left,SESSION)} more</button>`:""}
@@ -1932,7 +2078,7 @@ ${left?`<button class="go" id="srs-go">Review ${Math.min(left,SESSION)} more</bu
   }else{
     const first=v.firstTry;
     const stars=first>=v.total?3:first>=v.total*.7?2:1;
-    s=`<div class="done-c"><div class="ml big2">${stars===3?"അടിപൊളി!":stars===2?"നന്നായി!":"കൊള്ളാം!"}</div>
+    s=`<div class="done-c">${ELE("m-happy")}<div class="ml big2">${stars===3?"അടിപൊളി!":stars===2?"നന്നായി!":"കൊള്ളാം!"}</div>
 <h2>${l?"Lesson complete":"Practice complete"}</h2><p class="tip">${stars===3?"adipoli: fantastic!":stars===2?"nannaayi: well done!":"kollaam: not bad!"}</p>
 <div class="nums"><div><b>+${v.gain}</b>XP</div><div><b>${first}/${v.total}</b>right first time</div>${l?`<div><b>${"★".repeat(stars)}</b>stars</div>`:""}</div>
 ${l&&L[v.lesson+1]?`<button class="go" id="nextlesson">Next lesson: ${esc(L[v.lesson+1].n)}</button>`:""}
@@ -1988,6 +2134,7 @@ function render(){
   else{tabs.hidden=false;app.style.paddingBottom="";
     const hadQ=document.activeElement&&document.activeElement.id==="dq";
     app.innerHTML=view.name==="speak"?speakView():view.name==="abc"?abcView():view.name==="rev"?revView():view.name==="write"?writeView():view.name==="dict"?dictView():learnView();
+    if(view.name==="dict")showCat(0,false);
     if(hadQ&&view.name==="dict"){const i=document.getElementById("dq");i.focus();i.setSelectionRange(i.value.length,i.value.length)}
     for(const b of tabs.querySelectorAll("button"))b.toggleAttribute("aria-current",b.dataset.tab===view.name),b.dataset.tab===view.name&&b.setAttribute("aria-current","page")}
   if(view.name==="lesson"&&view.phase==="quiz"&&!view.answered&&view.quiz[view.q].type==="listen")setTimeout(()=>speak(view.quiz[view.q].it.ml),250);
@@ -2007,16 +2154,22 @@ app.addEventListener("click",e=>{
   if(b.dataset.tile!==undefined&&v.name==="lesson"&&!v.answered){v.built.push(+b.dataset.tile);render();return}
   if(b.dataset.built!==undefined&&v.name==="lesson"&&!v.answered){v.built.splice(+b.dataset.built,1);render();return}
   if(b.dataset.wg){startWrite(b.dataset.wg,+b.dataset.lv);return}
-  if(b.dataset.speak){speak(b.dataset.speak);return}
-  if(b.dataset.stopic){view={name:"speak",topic:b.dataset.stopic};render();window.scrollTo(0,0);return}
+  if(b.dataset.speak){speak(b.dataset.speak,false,b.dataset.sex);return}
+  if(b.dataset.stopic){stopConv();view={name:"speak",topic:b.dataset.stopic};render();window.scrollTo(0,0);return}
   if(b.dataset.sid){openSentence(b.dataset.sid);return}
-  if(b.dataset.sw!==undefined&&view.sid){const j=+b.dataset.sw;view.sw=j;render();speak(spById[view.sid].words[j].w);return}
+  if(b.dataset.sw!==undefined&&view.sid){const j=+b.dataset.sw,sp=spById[view.sid];view.sw=j;render();speak(sp.words[j].w,false,sp.sex);return}
   if(b.id.startsWith("sp-")){const sp=spById[view.sid],list=sp?SPS.filter(x=>x.topic===sp.topic):[],i=list.indexOf(sp);
     switch(b.id){
-      case "sp-topics":view={name:"speak"};render();window.scrollTo(0,0);return;
+      case "sp-rp":stopConv();rpGo(0);return;
+      case "sp-rpnext":rpGo(view.rp+1);return;
+      case "sp-rphear":rpSay();return;
+      case "sp-rpagain":rpGo(0);return;
+      case "sp-rpback":case "sp-rpback2":afterSay=null;player.pause();view={name:"speak",topic:view.topic};render();window.scrollTo(0,0);return;
+      case "sp-cvplay":if(view.playing!=null){stopConv();render()}else playConv(0);return;
+      case "sp-topics":stopConv();view={name:"speak"};render();window.scrollTo(0,0);return;
       case "sp-list":case "sp-list2":view={name:"speak",topic:view.topic};render();window.scrollTo(0,0);return;
-      case "sp-play":speak(sp.ml);return;
-      case "sp-slow":speak(sp.ml,true);return;
+      case "sp-play":speak(sp.ml,false,sp.sex);return;
+      case "sp-slow":speak(sp.ml,true,sp.sex);return;
       case "sp-prev":openSentence(list[i-1].id);return;
       case "sp-next":openSentence(list[i+1].id);return;
     }}
@@ -2024,7 +2177,9 @@ app.addEventListener("click",e=>{
     if(b.dataset.dw!==undefined)view.dsel=+b.dataset.dw;
     if(b.dataset.dclose)view.dsel=null;
     if(b.dataset.dcat){view.dcat=b.dataset.dcat;view.dsel=null}
+    const row=app.querySelector(".chips"),sx=row?row.scrollLeft:0;
     document.getElementById("dres").innerHTML=dictResults();
+    showCat(sx,!!b.dataset.dcat);
     if(b.dataset.dw!==undefined){document.getElementById("dres").scrollIntoView({block:"start"});speak(DICT[view.dsel].ml)}
     return}
   if(b.id.startsWith("w-")&&ws){
@@ -2089,7 +2244,7 @@ app.addEventListener("click",e=>{
     case "reset-n":document.getElementById("reset-c").innerHTML="";break;
   }
 });
-document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;view={name:b.dataset.tab};render();window.scrollTo(0,0)});
+document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;stopConv();view={name:b.dataset.tab};render();window.scrollTo(0,0)});
 document.addEventListener("keydown",e=>{
   if(view.name!=="lesson")return;
   if(view.phase==="quiz"&&!view.answered&&/^[1-4]$/.test(e.key)){const j=+e.key-1;if(view.quiz[view.q].opts[j])answer(j)}
@@ -2099,7 +2254,7 @@ let dqt=0;
 app.addEventListener("input",e=>{
   if(e.target.id!=="dq")return;
   view.dq=e.target.value;view.dsel=null;
-  clearTimeout(dqt);dqt=setTimeout(()=>{const r=document.getElementById("dres");if(r)r.innerHTML=dictResults()},120);
+  clearTimeout(dqt);dqt=setTimeout(()=>{const r=document.getElementById("dres"),row=app.querySelector(".chips"),sx=row?row.scrollLeft:0;if(r){r.innerHTML=dictResults();showCat(sx,false)}},120);
 });
 app.addEventListener("submit",e=>{
   e.preventDefault();
