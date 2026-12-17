@@ -5,8 +5,8 @@
 //
 //   GOOGLE_TTS_KEY=<api key> node tools/speak-clips.mjs
 //
-// In a Claude cloud session whose environment has the key saved as a network secret for texttospeech.googleapis.com,
-// run it without the variable: the key is added to the requests on their way out.
+// In a Claude cloud session whose environment has a network secret for texttospeech.googleapis.com (for example
+// "GCP access token with service account key"), run it without the variable: the proxy signs the requests.
 import fs from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
@@ -24,13 +24,13 @@ const m = html.match(/const CLIPS=(\[[^\n]*?\]);/);
 const have = new Set(m ? JSON.parse(m[1]) : []);
 const texts = [...new Set([...SPS.map(x => x.ml), ...Object.keys(SW)])].filter(t => !have.has(t));
 const VOICES = {f: "ml-IN-Chirp3-HD-Kore", m: "ml-IN-Chirp3-HD-Iapetus"};
-const key = process.env.GOOGLE_TTS_KEY || "added-by-proxy";
+const key = process.env.GOOGLE_TTS_KEY; // without it, the environment's network secret authorizes the requests
 
 async function say(text, voice) {
   for (let tries = 0; ; tries++) {
     const r = await fetch("https://texttospeech.googleapis.com/v1/text:synthesize", {
       method: "POST",
-      headers: {"Content-Type": "application/json", "x-goog-api-key": key},
+      headers: {"Content-Type": "application/json", ...(key ? {"x-goog-api-key": key} : {})},
       body: JSON.stringify({input: {text}, voice: {languageCode: "ml-IN", name: voice}, audioConfig: {audioEncoding: "MP3"}}),
     });
     if (r.ok) return Buffer.from((await r.json()).audioContent, "base64");
