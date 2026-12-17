@@ -211,7 +211,8 @@ h2.sec{font-size:22px;margin:22px 0 4px;color:var(--leaf)}
 .lvp{margin:0 0 10px;color:var(--mute);font-size:15px}.lvn{color:var(--leaf);white-space:nowrap}
 .lck{display:inline-flex;align-items:center;gap:4px;color:var(--leaf);font-weight:700}.lck svg{width:16px;height:16px}
 .lrnbox{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);text-align:center}.lrnbox p{margin:0 0 10px;color:var(--mute)}
-.lrn{display:inline-flex;align-items:center;justify-content:center;gap:8px}.lrn svg{width:20px;height:20px}
+.lrn{display:inline-flex;align-items:center;justify-content:center;gap:8px}.lrn svg{width:20px;height:20px;flex:none}
+.btnrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}.btnrow .go{margin-top:0;font-size:16px;line-height:1.2;padding:6px 8px;min-height:60px}.btnrow .lrn small{display:none}.btnrow .lrn{flex-wrap:wrap;gap:2px 6px}
 .lrn.on{background:var(--card);color:var(--leaf);border:2px solid var(--leaf)}.lrn small{font-weight:500;color:var(--mute)}
 .wpanel{margin-top:16px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .wph{display:flex;justify-content:space-between;align-items:center;gap:10px}.wph .ml{font-size:34px;font-weight:700;flex:1 1 auto;min-width:0}.wph .hear{flex:none;white-space:nowrap}
@@ -1571,7 +1572,7 @@ function rpView(){
   const v=view,tp=SPT.find(x=>x.id===v.topic),list=SPS.filter(x=>x.topic===tp.id),i=v.rp,me=you(tp);
   const back=`<button class="back" id="sp-rpback">‹ ${esc(tp.t)}</button>`;
   if(i>=list.length)return `<main class="wrap"><div class="ahead">${back}<h1>Well done!</h1></div><div class="done-c">${ELE("m-happy")}<div class="ml big2">അടിപൊളി!</div><p class="tip">adipoli: fantastic! You said all of ${esc(me[0])}’s lines.</p>
-${learnBtn(tp,"go")}<button class="go alt" id="sp-rpagain">Practice again</button><button class="go alt" id="sp-rpback2">Back to the conversation</button></div></main>`;
+<div class="btnrow">${learnBtn(tp,"go")}<button class="go alt" id="sp-rpagain">Practice again</button><button class="go alt" id="sp-rpback2" aria-label="Back to the conversation">Back</button></div></div></main>`;
   const x=list[i],mine=x.by===me[1];
   const hist=list.slice(Math.max(0,i-2),i).map(y=>`<div class="bub ${y.by}"><small>${y.by===me[1]?"You":"Elephant"}</small><span class="ml">${esc(y.ml)}</span><span class="spen">${esc(y.en)}</span></div>`).join("");
   const line=`<span class="ml">${esc(x.ml)}</span><span class="spen" lang="en">${esc(x.en)}</span><span class="sptr">${esc(x.tr)}</span>`;
