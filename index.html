@@ -58,7 +58,7 @@ h1,h2,h3{font-family:"Google Sans","Noto Sans Malayalam",sans-serif;line-height:
 .lesson.next{border-color:var(--gold)}
 
 /* tab bar */
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:env(safe-area-inset-bottom,0px)}
 nav.tabs button{min-height:64px;display:grid;place-items:center;gap:0;font-size:13px;font-weight:600;color:var(--mute)}
 nav.tabs button .ml{font-size:24px;line-height:1;padding-top:6px}
 nav.tabs button[aria-current=page]{color:var(--leaf)}
@@ -135,6 +135,29 @@ h2.sec{font-size:22px;margin:22px 0 4px;color:var(--leaf)}
 .ritem{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:10px 14px}
 .ritem .ml{font-size:24px;font-weight:700}
 .ritem span{color:var(--mute);font-size:15px;text-align:end}
+/* speaking */
+.ahead .back{color:var(--leaf);font-weight:700;font-size:16px;min-height:44px;margin:0}
+.sprow{text-align:start;width:100%;align-items:flex-start;flex-direction:column}.sprow span{text-align:start}.sprow .ml{color:var(--ink)}.okc{color:var(--ok)}
+.sent{padding:8px 0 4px}
+.swords{display:flex;flex-wrap:wrap;gap:8px}
+.swd{display:grid;justify-items:center;padding:8px 12px 6px;border:1px solid var(--line);border-radius:14px;background:var(--card);min-height:64px}
+.swd .ml{font-size:clamp(24px,7vw,34px);font-weight:700;line-height:1.3}.swd small{color:var(--mute);font-size:14px}
+.swd.on{border-color:var(--gold);outline:2px solid var(--gold)}
+.swd.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.swd.close{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--card))}
+.swd.miss{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.str{font-size:20px;font-weight:600;color:var(--gold2);margin:14px 0 0}.sen{font-size:18px;margin:2px 0 0}
+.sctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.sctl .sm{display:inline-flex;align-items:center;gap:6px}.sctl svg{width:20px;height:20px}
+.sm.mic{border-color:var(--leaf);color:var(--leaf)}.sm.mic.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.res{margin-top:16px;padding:12px 14px;border-left:3px solid var(--line);font-size:16px}.res p{margin:6px 0 0;color:var(--mute);font-size:15px}.res .ml{font-size:20px;color:var(--ink)}
+.res.ok{border-color:var(--ok)}.res.ok b{color:var(--ok)}.res.mid{border-color:var(--gold)}.res.bad{border-color:var(--bad)}.res.bad b{color:var(--bad)}
+.wpanel{margin-top:16px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wph{display:flex;justify-content:space-between;align-items:center;gap:10px}.wph .ml{font-size:34px;font-weight:700}
+.wph .hear{display:inline-flex;align-items:center;gap:6px}.wph svg{width:20px;height:20px}
+.wtr{font-size:20px;font-weight:600;color:var(--gold2)}.wen{font-size:17px}
+.wpanel h3{font-size:15px;color:var(--leaf);margin:12px 0 2px}.wpanel p{margin:0;font-size:16px}
+.spnav{display:grid;grid-template-columns:1fr 1fr;gap:10px}.spnav .go{margin-top:18px}
+nav.tabs button{font-size:12px}
 /* spaced repetition: today's review, boxes, word building */
 .due{margin-top:16px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .due b{display:block;font-size:18px}.due span{color:var(--mute);font-size:15px}
@@ -280,6 +303,7 @@ label{font-weight:600;font-size:15px}
 <div id="app"><p class="wrap" style="padding-top:40px">Loading lessons…</p></div>
 <nav class="tabs" id="tabs" aria-label="Sections">
   <button id="t-learn" data-tab="learn"><span class="ml">പ</span>Learn</button>
+  <button id="t-speak" data-tab="speak"><span class="ml">സം</span>Speak</button>
   <button id="t-write" data-tab="write"><span class="ml">എ</span>Write</button>
   <button id="t-dict" data-tab="dict"><span class="ml">വാ</span>Dictionary</button>
   <button id="t-abc" data-tab="abc"><span class="ml">അ</span>Alphabet</button>
@@ -626,6 +650,89 @@ const DICT_SRC=`# People
 ജോലി|joli|job; work`;
 const DICT=[];{let cat="";for(const line of DICT_SRC.split("\n")){if(line.startsWith("# ")){cat=line.slice(2);continue}const [ml,tr,en]=line.split("|");if(en)DICT.push({ml,tr,en,cat})}}
 const CATS=[...new Set(DICT.map(e=>e.cat))];
+/* ---------------- speaking: conversational sentences ---------------- */
+// Each sentence is split on spaces; every word has an entry in SW: [romanized, meaning, how it's built, how to say it].
+// In "say" hints, dental t/d means the tongue touches the back of the top teeth; retroflex means the tongue tip curls back.
+const SW={
+"നമസ്കാരം":["namaskaaram","hello (respectful)","Works at any time of day, often said with palms pressed together.","na-mas-kaa-ram. The ര is a light tap, like the tt in American ‘butter’."],
+"സുഖമാണോ":["sukhamaano","are you well?","സുഖം (well-being) + ആണ് (is) + ഓ, which turns it into a question. The final m of സുഖം joins straight onto ആണ്.","su-kha-maa-no. ഖ is a k with a puff of air, like the k in ‘kit’."],
+"എനിക്ക്":["enikku","to me","From ഞാൻ (I) + ക്ക് (to). Malayalam often says ‘to me, there is hunger’ rather than ‘I am hungry’, so many sentences start with എനിക്ക്.","(y)e-nik-ku. Often starts with a slight y. Hold the double k for a moment, as in ‘bookcase’. The ് at the end is a short, half ‘u’."],
+"സുഖമാണ്":["sukhamaanu","(am) well","സുഖം (well-being) + ആണ് (is).","su-kha-maa-nu. ണ is retroflex: say n with the tongue curled back."],
+"നന്ദി":["nandi","thank you","Said less often than in English: among family a smile often does the job.","nan-di. The d is dental, with the tongue on the teeth."],
+"ശരി":["shari","okay, right","Also means ‘correct’.","sha-ri. A soft sh, then a tapped r."],
+"പിന്നെ":["pinne","later, then","Also ‘and then’ when telling a story.","pin-ne. Hold the double n. The final e is like the e in ‘bed’."],
+"കാണാം":["kaanaam","(we) will see","കാണുക (to see) + ആം (will, can, let’s).","kaa-naam. ണ is retroflex: tongue curled back."],
+"എന്റെ":["ente","my","From ഞാൻ (I). ന്റ is a joined letter made of ന and റ.","(y)en-de. Often starts with a slight y. ന്റ sounds like the nd in ‘under’."],
+"പേര്":["peru","name","","pay-ru, with a steady long ē and a tapped r. The ് at the end is a short, half ‘u’."],
+"അനു":["Anu","Anu (a name)","Put your own name here.","a-nu"],
+"ആണ്":["aanu","is, am, are","The same word for I, you, he, she and they. It goes at the end of the sentence.","aa-nu. ണ is retroflex: tongue curled back."],
+"നിങ്ങളുടെ":["ningalude","your","നിങ്ങൾ (you) + ഉടെ (of).","nin-nga-lu-de. ങ്ങ is a held ng, as in ‘singer’, never the ng in ‘finger’. ള is an l with the tongue curled back."],
+"എന്താണ്":["enthaanu","what is","എന്ത് (what) + ആണ് (is).","yen-thaa-nu. Start with a slight y. ന്ത is n then a dental t, with the tongue on the teeth: not the th in ‘think’."],
+"ഞാൻ":["njaan","I","The everyday word for ‘I’, used with anyone.","nyaan. ഞ is the ny in ‘canyon’. ൻ at the end is a plain n."],
+"നിങ്ങൾ":["ningal","you (polite)","The polite or plural ‘you’. നീ is the casual ‘you’, for close friends and children.","nin-ngal. ങ്ങ is a held ng, as in ‘singer’. ൾ at the end is an l with the tongue curled back."],
+"എവിടെ":["evide","where","","ye-vi-de. Start with a slight y. ട between vowels softens to a d with the tongue curled back."],
+"നിന്നാണ്":["ninnaanu","(is) from","നിന്ന് (from) + ആണ് (is).","nin-naa-nu. Hold the double n."],
+"അമേരിക്കയിൽ":["amerikkayil","in America","അമേരിക്ക + ഇൽ (in). A y slides in between the two vowels: amerikka-y-il.","a-may-rik-ka-yil"],
+"താമസിക്കുന്നു":["thaamasikkunnu","live, stay","താമസിക്കുക (to stay) + ഉന്നു (present tense). The ending is the same for every person: I, you, she, they.","thaa-ma-sik-kun-nu. Dental t, with the tongue on the teeth. The ending sounds like ‘oo-nnu’."],
+"കുറച്ച്":["kurachu","a little","","ku-ra-chu. Hold the double ch for a moment."],
+"മലയാളം":["malayaalam","Malayalam","Written in English letters, ‘Malayalam’ reads the same backwards.","ma-la-yaa-lam. The second l (ള) is said with the tongue curled back."],
+"അറിയാം":["ariyaam","(I) know","അറിയുക (to know) + ആം. ‘I don’t know’ is അറിയില്ല (ariyilla).","a-ri-yaam. A tapped r."],
+"മനസ്സിലായില്ല":["manassilaayilla","(I) didn’t understand","മനസ്സിലായി (understood) + ഇല്ല (not). Drop the ഇല്ല for ‘I understood’: മനസ്സിലായി.","ma-nas-si-laa-yil-la. Hold the double s and the double l."],
+"പതുക്കെ":["pathukke","slowly","Also means softly or quietly.","pa-thuk-ke. Dental t, with the tongue on the teeth."],
+"പറയാമോ":["parayaamo","could you say?","പറയുക (to say) + ആം (can) + ഓ (question). Verb + ആമോ is a polite way to ask someone to do something.","pa-ra-yaa-mo. A tapped r."],
+"ഇത്":["ithu","this","അത് (athu) is ‘that’.","i-thu. Dental t, with the tongue on the teeth."],
+"അമ്മയാണ്":["ammayaanu","is (my) mother","അമ്മ (mother) + ആണ് (is). A y slides in between the vowels.","am-ma-yaa-nu. Hold the double m."],
+"അച്ഛൻ":["achan","father","","ach-chan. ച്ഛ is a held ch with a puff of air."],
+"വീട്ടിൽ":["veettil","at home","വീട് (house) + ഇൽ (in). The ട് doubles to ട്ട before ഇൽ.","veet-til. The tt is said with the tongue curled back."],
+"ഉണ്ട്":["undu","is there, have","Says that something exists or is present. With എനിക്ക് it means ‘I have’. The opposite is ഇല്ല (illa): ‘isn’t there’.","un-du, with the tongue curled back for nd."],
+"ഒരു":["oru","a, one","Used before a noun. ‘One’ on its own is ഒന്ന് (onnu).","o-ru. A tapped r."],
+"ചേട്ടൻ":["chettan","elder brother","Also a friendly way to address any man a bit older than you.","chayt-tan, with the tongue curled back for tt."],
+"നിങ്ങൾക്ക്":["ningalkku","to you","നിങ്ങൾ (you) + ക്ക് (to).","nin-ngal-ku. ങ്ങ is a held ng, as in ‘singer’."],
+"കുട്ടികൾ":["kuttikal","children","കുട്ടി (child) + കൾ (plural).","kut-ti-kal. The tt is said with the tongue curled back."],
+"ഉണ്ടോ":["undo","is there? do you have?","ഉണ്ട് + ഓ (question).","un-do, with the tongue curled back for nd."],
+"അമ്മൂമ്മ":["ammoomma","grandmother","Families also say അമ്മമ്മ (mother’s mother) or അച്ഛമ്മ (father’s mother).","am-moom-ma. Hold each double m."],
+"എവിടെയാണ്":["evideyaanu","where is","എവിടെ (where) + ആണ് (is), with a y sliding in between.","ye-vi-de-yaa-nu"],
+"വിശക്കുന്നു":["vishakkunnu","(am) hungry","വിശക്കുക (to feel hunger) + ഉന്നു (present tense). With എനിക്ക്: ‘to me, hunger is happening’.","vi-shak-kun-nu"],
+"ചായ":["chaaya","tea","","chaa-ya"],
+"വേണോ":["veno","want?","വേണം (want) + ഓ (question).","vay-no. ണ is retroflex: tongue curled back."],
+"വേണം":["venam","want, need","The same for everyone. ‘Don’t want’ is വേണ്ട (venda).","vay-nam. ണ is retroflex: tongue curled back."],
+"ഭക്ഷണം":["bhakshanam","food, a meal","","bhak-sha-nam. ഭ is a b with a puff of air. ക്ഷ is ‘ksh’."],
+"നന്നായിട്ടുണ്ട്":["nannaayittundu","is really good","നന്നായി (well) + ഇട്ടുണ്ട് (has turned out). The usual way to praise food or someone’s work.","nan-naa-yit-tun-du"],
+"മതി":["mathi","enough","A polite way to stop someone serving you more.","ma-thi. Dental t, with the tongue on the teeth."],
+"എരിവ്":["erivu","spicy heat","","ye-ri-vu. A tapped r. The ് at the end is a short, half ‘u’."],
+"എത്രയാണ്":["ethrayaanu","how much is","എത്ര (how much, how many) + ആണ് (is).","yeth-ra-yaa-nu. Dental t, then a tapped r."],
+"ബസ്":["bus","bus","Borrowed from English.","bas, like ‘bus’"],
+"സ്റ്റാൻഡ്":["stand","stand","In Kerala a bus station is a ‘bus stand’.","staand"],
+"നേരെ":["nere","straight ahead","","nay-re. A steady long ē, then a tapped r."],
+"പോകൂ":["pokoo","go","പോവുക (to go) + ഊ: a polite instruction.","po-koo. End on a long oo."],
+"നാളെ":["naale","tomorrow","ഇന്ന് (innu) is today and ഇന്നലെ (innale) is yesterday.","naa-le, with the l said with the tongue curled back."],
+"വരാം":["varaam","(I) will come","വരുക (to come) + ആം (will). A friendly promise.","va-raam. A tapped r."],
+"പോകണം":["pokanam","(I) have to go","പോവുക (to go) + അണം (must). The same for everyone.","po-ka-nam. ണ is retroflex: tongue curled back."],
+"വെള്ളം":["vellam","water","","vel-lam. Hold the l, with the tongue curled back."],
+"തരാമോ":["tharaamo","could you give (me)?","തരിക (to give to me or us) + ആം + ഓ. To give to someone else is കൊടുക്കുക (kodukkuka).","tha-raa-mo. Dental t, then a tapped r."],
+"ക്ഷീണമുണ്ട്":["ksheenamundu","(am) tired","ക്ഷീണം (tiredness) + ഉണ്ട് (there is): ‘to me, there is tiredness’.","kshee-na-mun-du"],
+"ഇന്ന്":["innu","today","","in-nu. Hold the double n; the ് at the end is a short, half ‘u’."],
+"നല്ല":["nalla","good, very","Before a word like ‘heat’ it means ‘very’: നല്ല ചൂട് is ‘real heat’.","nal-la. Hold the double l."],
+"ചൂടാണ്":["choodaanu","is hot","ചൂട് (heat) + ആണ് (is).","choo-daa-nu. The d is said with the tongue curled back."],
+"പഠിക്കുന്നു":["padikkunnu","(am) learning","പഠിക്കുക (to learn, to study) + ഉന്നു (present tense).","pa-dik-kun-nu. ഠ between vowels sounds close to a d, with the tongue curled back."],
+"ഇഷ്ടമാണ്":["ishtamaanu","is liked","ഇഷ്ടം (liking) + ആണ് (is): ‘to me, this is liked’.","ish-ta-maa-nu. Curl the tongue back for the sh and the t."],
+"എന്ത്":["enthu","what","","yen-thu. Start with a slight y. Dental t, with the tongue on the teeth."],
+"പറ്റി":["patti","happened","Past tense of പറ്റുക (to happen). ‘എന്ത് പറ്റി?’ is ‘what’s wrong?’","pat-ti. റ്റ is a firm tt, with the tongue just behind the teeth."],
+"കുഴപ്പമില്ല":["kuzhappamilla","no problem","കുഴപ്പം (trouble) + ഇല്ല (isn’t). Also means ‘it’s fine’ or ‘not bad’.","ku-zhap-pa-mil-la. ഴ is an r said with the tongue curled far back. There’s no z sound."]
+};
+const SPT=[
+ {id:"s1",t:"Greetings",g:"ന",s:[["നമസ്കാരം","hello"],["സുഖമാണോ?","are you well?"],["എനിക്ക് സുഖമാണ്","I’m well"],["നന്ദി","thank you"],["ശരി","okay"],["പിന്നെ കാണാം","see you later"]]},
+ {id:"s2",t:"About me",g:"ഞാ",s:[["എന്റെ പേര് അനു ആണ്","my name is Anu"],["നിങ്ങളുടെ പേര് എന്താണ്?","what is your name?"],["നിങ്ങൾ എവിടെ നിന്നാണ്?","where are you from?"],["ഞാൻ അമേരിക്കയിൽ താമസിക്കുന്നു","I live in America"],["എനിക്ക് കുറച്ച് മലയാളം അറിയാം","I know a little Malayalam"],["എനിക്ക് മനസ്സിലായില്ല","I didn’t understand"],["പതുക്കെ പറയാമോ?","could you say it slowly?"]]},
+ {id:"s3",t:"Family",g:"അ",s:[["ഇത് എന്റെ അമ്മയാണ്","this is my mother"],["അച്ഛൻ വീട്ടിൽ ഉണ്ട്","Father is at home"],["എനിക്ക് ഒരു ചേട്ടൻ ഉണ്ട്","I have an elder brother"],["നിങ്ങൾക്ക് കുട്ടികൾ ഉണ്ടോ?","do you have children?"],["അമ്മൂമ്മ എവിടെയാണ്?","where is Grandma?"]]},
+ {id:"s4",t:"Food",g:"ചാ",s:[["എനിക്ക് വിശക്കുന്നു","I’m hungry"],["ചായ വേണോ?","would you like tea?"],["എനിക്ക് ഒരു ചായ വേണം","I’d like a tea"],["ഭക്ഷണം നന്നായിട്ടുണ്ട്","the food is really good"],["മതി, നന്ദി","that’s enough, thank you"],["എരിവ് കുറച്ച് മതി","just a little spice, please"]]},
+ {id:"s5",t:"Out and about",g:"ബ",s:[["ഇത് എത്രയാണ്?","how much is this?"],["ബസ് സ്റ്റാൻഡ് എവിടെയാണ്?","where is the bus station?"],["നേരെ പോകൂ","go straight ahead"],["ഞാൻ നാളെ വരാം","I’ll come tomorrow"],["എനിക്ക് പോകണം","I have to go"],["കുറച്ച് വെള്ളം തരാമോ?","could I have some water?"]]},
+ {id:"s6",t:"Everyday feelings",g:"ഇ",s:[["എനിക്ക് ക്ഷീണമുണ്ട്","I’m tired"],["ഇന്ന് നല്ല ചൂടാണ്","it’s really hot today"],["ഞാൻ മലയാളം പഠിക്കുന്നു","I’m learning Malayalam"],["എനിക്ക് ഇത് ഇഷ്ടമാണ്","I like this"],["എന്ത് പറ്റി?","what happened?"],["കുഴപ്പമില്ല","no problem"]]}
+];
+// sentence words: [{ml (as written, punctuation kept), w (bare word)}]; romanization joins the words' and keeps the punctuation
+const swords=ml=>ml.split(" ").map(t=>({ml:t,w:t.replace(/[?,.!]/g,"")}));
+const SPS=SPT.flatMap(tp=>tp.s.map(([ml,en],i)=>({id:tp.id+":"+i,topic:tp.id,ml,en,words:swords(ml),
+  tr:swords(ml).map(x=>(SW[x.w]?SW[x.w][0]:x.w)+x.ml.replace(/[^?,.!]/g,"")).join(" ")})));
+const spById=Object.fromEntries(SPS.map(x=>[x.id,x]));
 
 // splitting Malayalam into written syllables (aksharas) and naming their parts
 const isC=c=>!!c&&c>="ക"&&c<="ഹ",isIV=c=>!!c&&((c>="അ"&&c<="ഔ")||c==="ൠ"||c==="ൡ");
@@ -885,6 +992,7 @@ function mergeProgress(a,b){
   o.xp=(o.xp||0)+(b.xp||0);
   for(const [k,v] of Object.entries(b.miss))o.miss[k]=(o.miss[k]||0)+(+v||0);
   for(const [k,v] of Object.entries(b.write))if(!(k in o.write))o.write[k]=v;
+  if(b.spk){o.spk=Object.assign({},o.spk);for(const [k,v] of Object.entries(b.spk))o.spk[k]=Math.max(o.spk[k]||0,v)}
   // review schedule: keep the less advanced box for an item both have
   if(b.srs){o.srs=o.srs||{};for(const [k,v] of Object.entries(b.srs))if(!o.srs[k]||v.b<o.srs[k].b)o.srs[k]=v}
   if((b.last||"")>(o.last||"")){o.last=b.last;o.streak=b.streak}
@@ -968,7 +1076,7 @@ const useDevice=()=>isAndroid&&!!voice;
 const pickVoice=()=>{try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/^ml/i.test(v.lang))||null}catch(e){}};
 if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=()=>{pickVoice();if(!busy())render()}}
 const canSpeak=()=>true;
-const speak=t=>{const c=useDevice()?null:clipFor(t);if(c){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}player.pause();player.src=c;player.play().catch(()=>{});return}if(!voice)return;try{const busy=speechSynthesis.speaking||speechSynthesis.pending;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace("…",""));u.voice=voice;u.lang=voice.lang;u.rate=.8;window.__utt=u;if(busy)setTimeout(()=>speechSynthesis.speak(u),80);else speechSynthesis.speak(u)}catch(e){}};
+const speak=(t,slow)=>{const c=useDevice()?null:clipFor(t);if(c){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}player.pause();player.src=c;player.defaultPlaybackRate=player.playbackRate=slow?.7:1;player.play().catch(()=>{});return}if(!voice)return;try{const busy=speechSynthesis.speaking||speechSynthesis.pending;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace("…",""));u.voice=voice;u.lang=voice.lang;u.rate=slow?.55:.8;window.__utt=u;if(busy)setTimeout(()=>speechSynthesis.speak(u),80);else speechSynthesis.speak(u)}catch(e){}};
 const voicePick=()=>useDevice()?"":`<div class="acct vp"><span>Voice</span><span class="seg">${[["f","Female"],["m","Male"]].map(([k,n])=>`<button class="sm${voiceSex===k?" on":""}" data-act="voice" data-id="${k}" aria-pressed="${voiceSex===k}">${n}</button>`).join("")}</span></div>`;
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
 
@@ -1138,6 +1246,93 @@ ${JOIN.map(j=>`<h3 class="sub">${j.n}</h3><p class="tip">${j.d}</p><div class="g
 <h3 class="sub">Old number signs</h3><p class="tip">Older texts also had single signs for 10, 100 and 1000.</p><div class="grid">${NUMOLD.map(([m])=>cell(m)).join("")}</div>
 <p class="tip" style="margin-top:18px">Rarely seen today: the old vowels ൠ ഌ ൡ, the chillu ൿ, and an older form of the au sign (കൌ for കൗ).</p>
 <div style="height:20px"></div></main>`;
+}
+/* ---------------- speaking: views & pronunciation check ---------------- */
+// "Say it" uses the browser's speech recognition (Chrome on Android and computers understands Malayalam) and compares
+// the words it heard with the sentence. It tells whether each word was understood, not how native the accent sounds.
+const SRec=window.SpeechRecognition||window.webkitSpeechRecognition;
+let srec=null;
+const spkBest=id=>(S.spk||{})[id]||0;
+function speakView(){
+  const v=view;
+  if(v.sid&&spById[v.sid])return sentenceView();
+  if(v.topic){
+    const tp=SPT.find(x=>x.id===v.topic),list=SPS.filter(x=>x.topic===tp.id);
+    return `<main class="wrap"><div class="ahead"><button class="back" id="sp-topics">‹ All topics</button><h1>${esc(tp.t)}</h1><p>Tap a sentence to hear it, take it apart and say it.</p></div>
+<div class="rlist">${list.map(x=>`<button class="ritem sprow" data-sid="${x.id}"><span class="ml">${esc(x.ml)}</span><span>${esc(x.tr)}<br>${esc(x.en)}${spkBest(x.id)>=80?" · <b class=\"okc\">✓ said well</b>":""}</span></button>`).join("")}</div><div style="height:20px"></div></main>`;
+  }
+  const note=SRec?"":`<div class="banner">This browser can’t check your speaking. Listening and word tips still work; to use Say it, open the app in Chrome on Android or a computer.</div>`;
+  return `<main class="wrap"><div class="ahead"><h1>Speak</h1><p>Everyday sentences to hear, take apart and say out loud.</p></div>${note}
+<div class="how"><div><b>Listen</b><p>Play the whole sentence, or slow it down.</p></div><div><b>Take it apart</b><p>Tap any word to hear it alone and see how it’s built and said.</p></div><div><b>Say it</b><p>Speak the sentence and see which words were understood.</p></div></div>
+<div class="ls" style="margin-top:14px">${SPT.map(tp=>{const n=tp.s.length,ok=tp.s.filter((_,i)=>spkBest(tp.id+":"+i)>=80).length;
+    return `<button class="lesson${ok===n?" done":""}" data-stopic="${tp.id}"><span class="g">${esc(tp.g)}</span><span><b>${esc(tp.t)}</b><span class="s">${n} sentences${ok?` · ${ok} said well`:""}</span></span><span class="st">${ok===n?"✓":"Open"}</span></button>`}).join("")}</div>
+<div style="height:20px"></div></main>`;
+}
+function sentenceView(){
+  const v=view,sp=spById[v.sid],list=SPS.filter(x=>x.topic===sp.topic),i=list.indexOf(sp),tp=SPT.find(x=>x.id===sp.topic);
+  const R=v.res&&!v.res.err?v.res:null;
+  const chips=sp.words.map((w,j)=>{const e=SW[w.w]||[w.w,""];
+    return `<button class="swd${v.sw===j?" on":""}${R?" "+R.marks[j]:""}" data-sw="${j}" aria-label="${esc(w.w)}: ${esc(e[1])}"><span class="ml">${esc(w.ml)}</span><small>${esc(e[0])}</small></button>`}).join("");
+  let panel="";
+  if(v.sw!=null&&sp.words[v.sw]){const w=sp.words[v.sw].w,e=SW[w]||[w,"","",""];
+    panel=`<div class="wpanel" aria-live="polite"><div class="wph"><span class="ml">${esc(w)}</span><button class="sm hear" data-speak="${esc(w)}">${SPK} Hear it</button></div>
+<div class="wtr">${esc(e[0])}</div><div class="wen">${esc(e[1])}</div>${e[2]?`<h3>How it’s built</h3><p>${esc(e[2])}</p>`:""}${e[3]?`<h3>How to say it</h3><p>${esc(e[3])}</p>`:""}</div>`}
+  let res="";
+  if(v.listening)res=`<div class="res"><b>Listening…</b> Say the sentence now. Tap Stop when you’re done.</div>`;
+  else if(v.res&&v.res.err)res=`<div class="res bad">${esc(v.res.err)}</div>`;
+  else if(R){const good=R.pct>=80;
+    res=`<div class="res ${good?"ok":R.pct>=50?"mid":"bad"}"><b>${good?"Well said!":R.pct>=50?"Nearly there.":"Let’s try that again."}</b> ${R.pct}% of the words were understood.
+<p>Heard: <span class="ml">${esc(R.heard)}</span></p>${good?"":`<p>Words in orange or red are worth another listen: tap them, then try again.</p>`}</div>`}
+  const mic=v.listening?`<button class="sm mic on" id="sp-mic">■ Stop</button>`:`<button class="sm mic" id="sp-mic">🎤 Say it</button>`;
+  return `<main class="wrap"><div class="ahead"><button class="back" id="sp-list">‹ ${esc(tp.t)}</button><p>Sentence ${i+1} of ${list.length}</p></div>
+<div class="sent"><div class="swords">${chips}</div><p class="str">${esc(sp.tr)}</p><p class="sen">${esc(sp.en)}</p>
+<div class="sctl"><button class="sm" id="sp-play">${SPK} Play</button><button class="sm" id="sp-slow">Slower</button>${SRec?mic:""}</div></div>
+${res}${panel||`<p class="tip">Tap a word to hear it and see how it works.</p>`}
+<div class="spnav">${i>0?`<button class="go alt" id="sp-prev">‹ Previous</button>`:"<span></span>"}${i+1<list.length?`<button class="go" id="sp-next">Next ›</button>`:`<button class="go" id="sp-list2">Done</button>`}</div>
+<div style="height:20px"></div></main>`;
+}
+function openSentence(id){stopListen();view={name:"speak",topic:spById[id].topic,sid:id,sw:null,res:null};render();window.scrollTo(0,0);speak(spById[id].ml)}
+function stopListen(){if(srec){try{srec.abort()}catch(e){}srec=null}if(view.listening)view.listening=false}
+// Malayalam text can spell the same word in different code points: chillu letters, joiners. Compare in one form.
+const CHL={"ൺ":"ണ്","ൻ":"ന്","ർ":"ര്","ൽ":"ല്","ൾ":"ള്","ൿ":"ക്"};
+const snorm=t=>String(t).normalize("NFC").replace(/[ൺൻർൽൾൿ]/g,c=>CHL[c]).replace(/[\u200c\u200d]/g,"").replace(/[?,.!।]/g," ").toLowerCase().trim();
+const sbare=w=>w.replace(/്$/,""); // the final half-u is often dropped by the recogniser
+function lev(a,b){let p=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
+const ssim=(a,b)=>{a=[...sbare(a)];b=[...sbare(b)];const n=Math.max(a.length,b.length);return n?1-lev(a,b)/n:1};
+function judge(sp,alts){
+  let best=null;
+  for(const alt of alts){
+    const heard=snorm(alt).split(/\s+/).filter(Boolean),joined=heard.join("");
+    const marks=sp.words.map(w=>{const t=snorm(w.w),tr=(SW[w.w]||[""])[0].toLowerCase();let s=0;
+      for(let i=0;i<heard.length;i++){s=Math.max(s,ssim(t,heard[i]));if(i+1<heard.length)s=Math.max(s,ssim(t,heard[i]+heard[i+1]))}
+      if([...sbare(t)].length>=4&&joined.includes(sbare(t)))s=1;
+      if(tr&&heard.includes(tr))s=1; // borrowed words such as "bus" can come back in English letters
+      return s>=.8?"ok":s>=.5?"close":"miss"});
+    const pct=Math.round(100*marks.reduce((a,m)=>a+(m==="ok"?1:m==="close"?.5:0),0)/marks.length);
+    if(!best||pct>best.pct)best={pct,marks,heard:alt.trim()};
+  }
+  return best;
+}
+const recErr=c=>({"not-allowed":"The microphone is blocked. Allow it for this site in your browser’s settings, then try again.",
+  "service-not-allowed":"Speech recognition is turned off in this browser. Chrome on Android or a computer can check your speaking.",
+  "language-not-supported":"This browser can’t recognise Malayalam speech. Chrome on Android or a computer can.",
+  "network":"Checking your speaking needs an internet connection.",
+  "audio-capture":"No microphone was found.",
+  "no-speech":"Nothing was heard. Tap Say it and speak clearly, close to the phone."})[c]||"Speech recognition didn’t work just now. Try again.";
+function startListen(){
+  const v=view,sp=spById[v.sid];if(!sp)return;
+  if(srec){srec.stop();return}
+  stopListen();
+  const r=new SRec();srec=r;r.lang="ml-IN";r.interimResults=false;r.maxAlternatives=5;r.continuous=false;
+  let got=false;
+  r.onresult=e=>{got=true;const res=judge(sp,[...e.results[0]].map(a=>a.transcript));if(view.sid!==sp.id)return;view.res=res;
+    if(res&&res.pct>spkBest(sp.id)){if(res.pct>=80&&spkBest(sp.id)<80){S.xp+=3;touchStreak()}S.spk=Object.assign({},S.spk,{[sp.id]:res.pct});persist()}};
+  r.onerror=e=>{got=true;if(view.sid===sp.id&&e.error!=="aborted")view.res={err:recErr(e.error)}};
+  r.onend=()=>{if(srec===r)srec=null;if(view.sid!==sp.id)return;view.listening=false;if(!got)view.res={err:recErr("no-speech")};render()};
+  try{player.pause();if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+  v.listening=true;v.res=null;render();
+  try{r.start()}catch(e){srec=null;v.listening=false;v.res={err:recErr("")};render()}
 }
 /* ---------------- writing: views ---------------- */
 let ws=null; // the current writing session
@@ -1806,7 +2001,7 @@ function render(){
   else if(view.name==="wsess"){tabs.hidden=true;app.innerHTML=wsessView();app.style.paddingBottom="40px";if(ws.phase==="draw")padSetup();return}
   else{tabs.hidden=false;app.style.paddingBottom="";
     const hadQ=document.activeElement&&document.activeElement.id==="dq";
-    app.innerHTML=view.name==="abc"?abcView():view.name==="rev"?revView():view.name==="write"?writeView():view.name==="dict"?dictView():learnView();
+    app.innerHTML=view.name==="speak"?speakView():view.name==="abc"?abcView():view.name==="rev"?revView():view.name==="write"?writeView():view.name==="dict"?dictView():learnView();
     if(hadQ&&view.name==="dict"){const i=document.getElementById("dq");i.focus();i.setSelectionRange(i.value.length,i.value.length)}
     for(const b of tabs.querySelectorAll("button"))b.toggleAttribute("aria-current",b.dataset.tab===view.name),b.dataset.tab===view.name&&b.setAttribute("aria-current","page")}
   if(view.name==="lesson"&&view.phase==="quiz"&&!view.answered&&view.quiz[view.q].type==="listen")setTimeout(()=>speak(view.quiz[view.q].it.ml),250);
@@ -1826,6 +2021,19 @@ app.addEventListener("click",e=>{
   if(b.dataset.built!==undefined&&v.name==="lesson"&&!v.answered){v.built.splice(+b.dataset.built,1);render();return}
   if(b.dataset.wg){startWrite(b.dataset.wg,+b.dataset.lv);return}
   if(b.dataset.speak){speak(b.dataset.speak);return}
+  if(b.dataset.stopic){view={name:"speak",topic:b.dataset.stopic};render();window.scrollTo(0,0);return}
+  if(b.dataset.sid){openSentence(b.dataset.sid);return}
+  if(b.dataset.sw!==undefined&&view.sid){const j=+b.dataset.sw;view.sw=j;render();speak(spById[view.sid].words[j].w);return}
+  if(b.id.startsWith("sp-")){const sp=spById[view.sid],list=sp?SPS.filter(x=>x.topic===sp.topic):[],i=list.indexOf(sp);
+    switch(b.id){
+      case "sp-topics":view={name:"speak"};render();window.scrollTo(0,0);return;
+      case "sp-list":case "sp-list2":stopListen();view={name:"speak",topic:view.topic};render();window.scrollTo(0,0);return;
+      case "sp-play":speak(sp.ml);return;
+      case "sp-slow":speak(sp.ml,true);return;
+      case "sp-mic":startListen();return;
+      case "sp-prev":openSentence(list[i-1].id);return;
+      case "sp-next":openSentence(list[i+1].id);return;
+    }}
   if(b.dataset.dw!==undefined||b.dataset.dclose||b.dataset.dcat){
     if(b.dataset.dw!==undefined)view.dsel=+b.dataset.dw;
     if(b.dataset.dclose)view.dsel=null;
@@ -1893,7 +2101,7 @@ app.addEventListener("click",e=>{
     case "reset-n":document.getElementById("reset-c").innerHTML="";break;
   }
 });
-document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;view={name:b.dataset.tab};render();window.scrollTo(0,0)});
+document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;stopListen();view={name:b.dataset.tab};render();window.scrollTo(0,0)});
 document.addEventListener("keydown",e=>{
   if(view.name!=="lesson")return;
   if(view.phase==="quiz"&&!view.answered&&/^[1-4]$/.test(e.key)){const j=+e.key-1;if(view.quiz[view.q].opts[j])answer(j)}
