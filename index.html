@@ -39,6 +39,10 @@ h1,h2,h3{font-family:"Google Sans","Noto Sans Malayalam",sans-serif;line-height:
 .hero{min-height:clamp(270px,42vw,330px)}
 .hero svg{position:absolute;inset:0;width:100%;height:100%}
 /* hero scene: the houseboat drifts left to right, the sun's reflection shimmers, the palms sway */
+/* evening in dark mode, midday in light mode (the phone's setting or the one chosen in Profile) */
+.hero .day{display:none}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .hero .day{display:inline}:root:not([data-theme=dark]) .hero .eve{display:none}}
+:root[data-theme=light] .hero .day{display:inline}:root[data-theme=light] .hero .eve{display:none}
 .hero .hb{transform:translateX(420px)} /* where it rests when motion is off; sailBoat() moves it */
 .hero .bob{animation:bob 3.2s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(1.6px)}}
 .hero .glint rect{transform-box:fill-box;transform-origin:center;animation:glint 2.6s ease-in-out infinite alternate}
@@ -1417,6 +1421,8 @@ const themePick=()=>`<div class="acct vp"><span>Appearance</span><span class="se
 // Android phones speak with their own text-to-speech voice when one for Malayalam is installed; elsewhere the recordings play.
 const isAndroid=/Android/i.test(navigator.userAgent);
 let voiceSex=LS.get(VKEY)==="m"?"m":"f";
+// Android phones with their own Malayalam voice use it by default; picking Female or Male switches to the recordings
+let phoneVoice=LS.get("mlLearn.phoneVoice")!==false;
 // Speak tab sentences and words live in audio/<f|m>/s/, named by a hash of the text (made by tools/speak-clips.mjs).
 const fnv=t=>{let h=0x811c9dc5;for(const c of t){h^=c.codePointAt(0);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,"0")};
 const SPEAK_TEXT=new Set([...SPS.map(x=>x.ml),...Object.keys(SW)]);
@@ -1430,14 +1436,16 @@ player.addEventListener("ended",said);
 let lastSay=null; // if a clip is missing, the device's own voice (when it has a Malayalam one) says it instead
 player.addEventListener("error",()=>{if(lastSay&&player.src.endsWith(lastSay.c))deviceSay(lastSay.t,lastSay.slow)});
 let voice=null;
-const useDevice=()=>isAndroid&&!!voice;
+const hasPhoneVoice=()=>isAndroid&&!!voice;
+const useDevice=()=>hasPhoneVoice()&&phoneVoice;
 const pickVoice=()=>{try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/^ml/i.test(v.lang))||null}catch(e){}};
 if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=()=>{pickVoice();if(!busy())render()}}
 const canSpeak=()=>true;
 // a line said by a named speaker (Speak tab) always uses the recordings, so each person keeps their own voice
 const speak=(t,slow,sex)=>{afterSay=null;const c=useDevice()&&!sex?null:clipFor(t,sex);if(c){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}lastSay={t,slow,c};player.pause();player.src=c;player.defaultPlaybackRate=player.playbackRate=slow?.7:1;player.play().catch(()=>{});return}deviceSay(t,slow)};
 function deviceSay(t,slow){if(!voice)return;try{const busy=speechSynthesis.speaking||speechSynthesis.pending;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace("…",""));u.voice=voice;u.lang=voice.lang;u.rate=slow?.55:.8;u.onend=said;window.__utt=u;if(busy)setTimeout(()=>speechSynthesis.speak(u),80);else speechSynthesis.speak(u)}catch(e){}}
-const voicePick=()=>useDevice()?"":`<div class="acct vp"><span>Voice</span><span class="seg">${[["f","Female"],["m","Male"]].map(([k,n])=>`<button class="sm${voiceSex===k?" on":""}" data-act="voice" data-id="${k}" aria-pressed="${voiceSex===k}">${n}</button>`).join("")}</span></div>`;
+const voicePick=()=>{const cur=useDevice()?"d":voiceSex;
+  return `<div class="acct vp"><span>Voice</span><span class="seg">${[...(hasPhoneVoice()?[["d","Phone"]]:[]),["f","Female"],["m","Male"]].map(([k,n])=>`<button class="sm${cur===k?" on":""}" data-act="voice" data-id="${k}" aria-pressed="${cur===k}">${n}</button>`).join("")}</span></div>`};
 const REVI='<svg class="ti tr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>';
 // the elephant guide (an Asian elephant). mood: "" (idle), "m-happy", "m-sad" or "m-talk"
 const MASCOT_SVG='<svg class="el" viewBox="8 22 184 158" aria-hidden="true" focusable="false"><g class="spark" ><path d="M28 40 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#e3a72b"/></g><g class="spark"><path d="M170 30 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#e3a72b"/></g><g class="body"><g class="earL"><path d="M56 68 C40 62 24 70 22 88 C20 106 28 120 42 128 C47 132 53 129 55 122 Z" fill="#c2b8b0" stroke="#9e938b" stroke-width="2"/><path d="M52 76 C40 72 31 80 30 93 C29 105 35 115 45 120 C49 113 51 100 52 76 Z" fill="#d3cac3" opacity=".8"/><path d="M56 68 C42 63 28 69 24 80" fill="none" stroke="#9e938b" stroke-width="4" stroke-linecap="round"/><g class="frk"><circle cx="30" cy="112" r="2" fill="#f0b7a8"/><circle cx="36" cy="120" r="1.6" fill="#f0b7a8"/><circle cx="27" cy="103" r="1.4" fill="#f0b7a8"/><circle cx="41" cy="124" r="1.3" fill="#f0b7a8"/></g></g><g class="earR"><path d="M144 68 C160 62 176 70 178 88 C180 106 172 120 158 128 C153 132 147 129 145 122 Z" fill="#c2b8b0" stroke="#9e938b" stroke-width="2"/><path d="M148 76 C160 72 169 80 170 93 C171 105 165 115 155 120 C151 113 149 100 148 76 Z" fill="#d3cac3" opacity=".8"/><path d="M144 68 C158 63 172 69 176 80" fill="none" stroke="#9e938b" stroke-width="4" stroke-linecap="round"/><g class="frk"><circle cx="170" cy="112" r="2" fill="#f0b7a8"/><circle cx="164" cy="120" r="1.6" fill="#f0b7a8"/><circle cx="173" cy="103" r="1.4" fill="#f0b7a8"/><circle cx="159" cy="124" r="1.3" fill="#f0b7a8"/></g></g><path d="M50 100 C47 72 58 46 78 40 C89 37 95 39 100 42.5 C105 39 111 37 122 40 C142 46 153 72 150 100 C148 128 127 142 100 142 C73 142 52 128 50 100 Z" fill="#b7aca3"/><path d="M93 42 Q100 47 107 42" fill="none" stroke="#9e938b" stroke-width="2.5" opacity=".25" stroke-linecap="round"/><path d="M66 53 Q72 46 80 43.5 M134 53 Q128 46 120 43.5" fill="none" stroke="#fff" stroke-width="3" opacity=".25" stroke-linecap="round"/><circle cx="62" cy="106" r="7" fill="#f2a7a0" opacity=".7"/><circle cx="138" cy="106" r="7" fill="#f2a7a0" opacity=".7"/><g><ellipse class="eye" cx="80" cy="92" rx="6" ry="8" fill="#4a3f38"/><circle class="eye" cx="82" cy="89" r="2" fill="#fff"/><path class="happyEye" d="M73 94 Q80 84 87 94" fill="none" stroke="#4a3f38" stroke-width="3.5" stroke-linecap="round"/></g><g><ellipse class="eye" cx="120" cy="92" rx="6" ry="8" fill="#4a3f38"/><circle class="eye" cx="122" cy="89" r="2" fill="#fff"/><path class="happyEye" d="M113 94 Q120 84 127 94" fill="none" stroke="#4a3f38" stroke-width="3.5" stroke-linecap="round"/></g><path class="smile" d="M62 121 Q70 132 79 125" fill="none" stroke="#4a3f38" stroke-width="3" stroke-linecap="round"/><path class="frown" d="M62 130 Q70 121 79 128" fill="none" stroke="#4a3f38" stroke-width="3" stroke-linecap="round"/><ellipse class="mouthO" cx="71" cy="124" rx="6.5" ry="7.5" fill="#4a3f38"/><g class="trunk"><path d="M100 112 C100 138 98 152 106 164 C110 170 120 170 122 162" fill="none" stroke="#9e938b" stroke-width="25" stroke-linecap="round"/><path d="M100 112 C100 138 98 152 106 164 C110 170 120 170 122 162" fill="none" stroke="#b7aca3" stroke-width="20" stroke-linecap="round"/><path d="M95 122 h10 M95 134 h9 M97 146 h9" stroke="#9e938b" stroke-width="2" stroke-linecap="round" opacity=".6"/><g class="frk"><circle cx="96" cy="118" r="2.2" fill="#f0b7a8"/><circle cx="104" cy="122" r="1.8" fill="#f0b7a8"/><circle cx="99" cy="128" r="1.5" fill="#f0b7a8"/><circle cx="105" cy="113" r="1.6" fill="#f0b7a8"/></g><circle cx="122" cy="162" r="5" fill="#9e938b"/><path d="M125 157 q5 1 4 7" fill="none" stroke="#9e938b" stroke-width="3" stroke-linecap="round"/></g><ellipse cx="100" cy="112" rx="11" ry="7" fill="#b7aca3"/><g class="frk"><circle cx="88" cy="104" r="1.6" fill="#f0b7a8"/><circle cx="112" cy="104" r="1.6" fill="#f0b7a8"/><circle cx="92" cy="110" r="1.3" fill="#f0b7a8"/><circle cx="108" cy="110" r="1.3" fill="#f0b7a8"/></g></g></svg>';
@@ -1486,19 +1494,27 @@ function makeQuiz(items,pool,boxOf){
 }
 
 /* ---------------- screens ---------------- */
+// a coconut palm on the far bank: x = where it stands, k = size, f = leaning the other way, n = which sway rhythm
+const palm=(x,k,f,n)=>`<g transform="translate(${x} 204) scale(${f?-k:k} ${k})"><path d="M-4 0 C-8 -36 -14 -64 -30 -92 L-24 -95 C-8 -66 0 -36 4 0Z"/><path class="sway s${n}" style="transform-origin:-28px -94px" d="M-28 -94 C-48 -110 -74 -110 -92 -96 C-68 -104 -48 -102 -28 -90Z M-28 -94 C-12 -114 16 -118 34 -106 C12 -108 -8 -102 -26 -89Z M-28 -94 C-32 -116 -46 -130 -68 -134 C-48 -122 -38 -110 -31 -91Z M-28 -94 C-20 -76 0 -66 22 -66 C0 -76 -14 -84 -26 -93Z M-28 -94 C-42 -82 -52 -64 -52 -44 C-46 -64 -38 -78 -26 -90Z"/></g>`;
 function hero(onWho){
   const done=Object.keys(S.done).length;
   const inner=onWho?""
     :`<div class="stats"><span>${done}/${L.length} lessons · ${S.xp} XP · ${streakNow()}-day streak</span></div>`;
   return `<header class="hero${onWho?" hsm":""}">
-<svg viewBox="0 0 800 280" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Kerala backwaters at sunset with coconut palms and a houseboat">
+<svg viewBox="0 0 800 280" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Kerala backwaters below rolling hills, with coconut palms and a houseboat">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b4a3b"/><stop offset="1" stop-color="#2f7d5c"/></linearGradient>
+<linearGradient id="skyd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17806e"/><stop offset="1" stop-color="#6cb99a"/></linearGradient>
 <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6d58"/><stop offset="1" stop-color="#0a3b2f"/></linearGradient></defs>
-<rect width="800" height="280" fill="url(#sky)"/>
-<circle cx="640" cy="170" r="54" fill="#e3a72b"/><circle cx="640" cy="170" r="70" fill="#e3a72b" opacity=".18"/>
-<path d="M0 196 C120 180 220 188 330 182 S560 176 800 188 V280 H0Z" fill="#14543f"/>
+<g class="eve"><rect width="800" height="280" fill="url(#sky)"/>
+<circle cx="640" cy="146" r="54" fill="#e3a72b"/><circle cx="640" cy="146" r="72" fill="#e3a72b" opacity=".18"/></g>
+<g class="day"><rect width="800" height="280" fill="url(#skyd)"/>
+<circle cx="742" cy="62" r="34" fill="#f6c94e"/><circle cx="742" cy="62" r="50" fill="#f6c94e" opacity=".2"/><circle cx="742" cy="62" r="70" fill="#f6c94e" opacity=".08"/></g>
+<path d="M0 200 V170 C40 158 72 146 112 152 C150 158 172 134 214 126 C258 118 292 152 332 154 C372 156 402 130 452 122 C500 114 532 146 576 150 C622 154 652 132 702 126 C742 121 772 140 800 146 V200Z" fill="#1f6d56"/>
+<path d="M0 206 V184 C50 178 90 162 140 168 C190 174 222 158 272 162 C330 167 362 180 420 174 C478 168 512 152 562 158 C612 164 642 180 700 174 C742 170 772 162 800 166 V206Z" fill="#14543f"/>
 <rect y="206" width="800" height="74" fill="url(#wat)"/>
-<g fill="#e3a72b" opacity=".55" class="glint"><rect x="600" y="218" width="80" height="3" rx="1.5"/><rect x="615" y="230" width="50" height="3" rx="1.5"/><rect x="628" y="242" width="24" height="3" rx="1.5"/><rect x="586" y="224" width="18" height="2" rx="1"/><rect x="668" y="236" width="20" height="2" rx="1"/><rect x="636" y="252" width="10" height="2" rx="1"/></g>
+<g fill="#e3a72b" opacity=".55" class="glint eve"><rect x="600" y="218" width="80" height="3" rx="1.5"/><rect x="615" y="230" width="50" height="3" rx="1.5"/><rect x="628" y="242" width="24" height="3" rx="1.5"/><rect x="586" y="224" width="18" height="2" rx="1"/><rect x="668" y="236" width="20" height="2" rx="1"/><rect x="636" y="252" width="10" height="2" rx="1"/></g>
+<g fill="#fff3c4" opacity=".5" class="glint day" transform="translate(102 0)"><rect x="600" y="218" width="80" height="3" rx="1.5"/><rect x="615" y="230" width="50" height="3" rx="1.5"/><rect x="628" y="242" width="24" height="3" rx="1.5"/><rect x="586" y="224" width="18" height="2" rx="1"/><rect x="668" y="236" width="20" height="2" rx="1"/><rect x="636" y="252" width="10" height="2" rx="1"/></g>
+<g fill="#0c3b2f">${[[452,.5,1,1],[516,.62,0,2],[598,.46,1,3],[688,.56,0,1],[34,.8,0,2],[300,.58,1,3],[372,.5,0,1]].map(([x,k,f,n])=>palm(x,k,f,n)).join("")}<path d="M380 207 C430 201 480 203 720 202 V208 H380Z"/></g>
 <g class="hb"><g transform="translate(0 194)"><g class="bob">
 <path d="M-6 30 C30 36 150 36 186 30" stroke="#06281f" stroke-width="8" opacity=".35" fill="none"/>
 <path d="M30 4 C32 -24 148 -24 150 4Z" fill="#c98a2b"/><path d="M68 -16 C70 -33 110 -33 112 -16Z" fill="#b0731f"/>
@@ -2560,7 +2576,7 @@ app.addEventListener("click",e=>{
   if(act){
     if(act==="pick"){if(view.name==="me"){if(who&&who.id===pid)return;clearTimeout(pt);flush();view={name:"learn"};LS.set(TABK,{name:"learn"})}pick(pid)}
     else if(act==="theme")setTheme(pid);
-    else if(act==="voice"){voiceSex=pid==="m"?"m":"f";LS.set(VKEY,voiceSex);render();speak("നമസ്കാരം")}
+    else if(act==="voice"){if(pid==="d"){phoneVoice=true}else{phoneVoice=false;voiceSex=pid==="m"?"m":"f";LS.set(VKEY,voiceSex)}LS.set("mlLearn.phoneVoice",phoneVoice);render();speak("നമസ്കാരം")}
     else if(act==="edit"){editId=pid;delId=null;render();const i=document.getElementById("rn-"+pid);if(i)i.focus()}
     else if(act==="cancel"){editId=delId=null;render()}
     else if(act==="del"){delId=pid;render()}
