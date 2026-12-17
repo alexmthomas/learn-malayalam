@@ -209,7 +209,9 @@ h2.sec{font-size:22px;margin:22px 0 4px;color:var(--leaf)}
 .sall .sen{font-size:clamp(22px,6vw,28px);font-weight:700;line-height:1.25}.sall .str{font-size:18px;font-weight:600;color:var(--gold2)}
 .sctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.sctl .sm{display:inline-flex;align-items:center;gap:6px}.sctl svg{width:20px;height:20px}
 .wpanel{margin-top:16px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.wph{display:flex;justify-content:space-between;align-items:center;gap:10px}.wph .ml{font-size:34px;font-weight:700}
+.wph{display:flex;justify-content:space-between;align-items:center;gap:10px}.wph .ml{font-size:34px;font-weight:700;flex:1 1 auto;min-width:0}.wph .hear{flex:none;white-space:nowrap}
+/* .fit text shrinks to its box when a long word would not fit (fitText) */
+.fit{white-space:nowrap;overflow-x:clip;max-width:100%}.swd .fit{justify-self:stretch}
 .wph .hear{display:inline-flex;align-items:center;gap:6px}.wph svg{width:20px;height:20px}
 .wtr{font-size:20px;font-weight:600;color:var(--gold2)}.wen{font-size:17px}
 .wpanel h3{font-size:15px;color:var(--leaf);margin:12px 0 2px}.wpanel p{margin:0;font-size:16px}
@@ -1432,10 +1434,10 @@ function playConv(from){
 function sentenceView(){
   const v=view,sp=spById[v.sid],list=SPS.filter(x=>x.topic===sp.topic),i=list.indexOf(sp),tp=SPT.find(x=>x.id===sp.topic),prev=list[i-1];
   const chips=sp.words.map((w,j)=>{const e=SW[w.w]||[w.w,""];
-    return `<button class="swd${v.sw===j?" on":""}" data-sw="${j}" aria-label="${esc(w.w)}: ${esc(e[1])}"><span class="ml">${esc(w.ml)}</span><span class="swt">${esc(e[0])}</span><span class="swe" lang="en">${esc(e[1])}</span></button>`}).join("");
+    return `<button class="swd${v.sw===j?" on":""}" data-sw="${j}" aria-label="${esc(w.w)}: ${esc(e[1])}"><span class="ml fit">${esc(w.ml)}</span><span class="swt">${esc(e[0])}</span><span class="swe" lang="en">${esc(e[1])}</span></button>`}).join("");
   let panel="";
   if(v.sw!=null&&sp.words[v.sw]){const w=sp.words[v.sw].w,e=SW[w]||[w,"","",""];
-    panel=`<div class="wpanel" aria-live="polite"><div class="wph"><span class="ml">${esc(w)}</span><button class="sm hear" data-speak="${esc(w)}" data-sex="${sp.sex}">${SPK} Hear it</button></div>
+    panel=`<div class="wpanel" aria-live="polite"><div class="wph"><span class="ml fit">${esc(w)}</span><button class="sm hear" data-speak="${esc(w)}" data-sex="${sp.sex}">${SPK} Hear it</button></div>
 <div class="wtr">${esc(e[0])}</div><div class="wen">${esc(e[1])}</div>${e[2]?`<h3>How it’s built</h3><p>${esc(e[2])}</p>`:""}${e[3]?`<h3>How to say it</h3><p>${esc(e[3])}</p>`:""}${letterBox(w)}</div>`}
   return `<main class="wrap"><div class="ahead"><button class="back" id="sp-list">‹ ${esc(tp.t)}</button><p>Line ${i+1} of ${list.length}</p></div>
 ${prev?`<div class="prevl"><small>${esc(prev.name)} said</small><span class="ml">${esc(prev.ml)}</span><span lang="en">${esc(prev.en)}</span></div>`:""}
@@ -2118,6 +2120,12 @@ function finish(){
 }
 
 /* ---------------- render & events ---------------- */
+// shrink each .fit word just enough to fit its box (long words such as പരിചയപ്പെട്ടതിൽ on a narrow phone)
+function fitText(){for(const el of app.querySelectorAll(".fit")){el.style.fontSize="";
+  const w=el.clientWidth;if(!w||el.scrollWidth<=w)continue;
+  let fs=parseFloat(getComputedStyle(el).fontSize);fs=Math.max(14,Math.floor(fs*w/el.scrollWidth));el.style.fontSize=fs+"px";
+  while(el.scrollWidth>el.clientWidth&&fs>14)el.style.fontSize=--fs+"px"}}
+if(document.fonts)document.fonts.ready.then(fitText);
 function render(){
   const tabs=document.getElementById("tabs");
   if(who&&TABS.includes(view.name))LS.set(TABK,view.name==="speak"?{name:"speak",topic:view.topic||null,sid:view.sid||null}:{name:view.name});
@@ -2137,6 +2145,7 @@ function render(){
     app.innerHTML=view.name==="speak"?speakView():view.name==="abc"?abcView():view.name==="rev"?revView():view.name==="write"?writeView():view.name==="dict"?dictView():learnView();
     if(view.name==="dict")showCat(0,false);
     if(hadQ&&view.name==="dict"){const i=document.getElementById("dq");i.focus();i.setSelectionRange(i.value.length,i.value.length)}
+    fitText();
     for(const b of tabs.querySelectorAll("button"))b.toggleAttribute("aria-current",b.dataset.tab===view.name),b.dataset.tab===view.name&&b.setAttribute("aria-current","page")}
   if(view.name==="lesson"&&view.phase==="quiz"&&!view.answered&&view.quiz[view.q].type==="listen")setTimeout(()=>speak(view.quiz[view.q].it.ml),250);
 }
@@ -2265,7 +2274,7 @@ app.addEventListener("submit",e=>{
   if(profiles.some(p=>(p.name||"").toLowerCase()===n.toLowerCase())){if(msg)msg.textContent="There is already a learner with that name.";return}
   createProfile(n);
 });
-let rz=0;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{const cv=document.getElementById("pad");if(view.name==="wsess"&&ws&&ws.phase==="draw"&&cv&&Math.abs(cv.getBoundingClientRect().width-ws.W)>2){ws.result=null;render()}},200)});
+let rz=0;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{fitText();const cv=document.getElementById("pad");if(view.name==="wsess"&&ws&&ws.phase==="draw"&&cv&&Math.abs(cv.getBoundingClientRect().width-ws.W)>2){ws.result=null;render()}},200)});
 render();
 connect();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
