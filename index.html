@@ -275,7 +275,9 @@ nav.tabs .cnt{position:absolute;top:6px;left:calc(50% + 8px);background:var(--go
 .sctl.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sctl.two .sm{justify-content:center;padding-inline:8px}
 .steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}.steps.four::before{left:12.5%;right:12.5%}
 .more{margin-top:8px}.more summary{cursor:pointer;color:var(--leaf);font-weight:700;min-height:44px;display:flex;align-items:center}.more .how{margin-top:0}
-.chips.jumps{margin-top:4px}h2.sec{scroll-margin-top:12px}
+/* Alphabet: the section chips and the letter panel stay pinned together; the chip for the section in view is highlighted */
+.apin{position:sticky;top:0;z-index:3;background:var(--bg);padding-bottom:2px}.apin .detail{position:static;padding:0 0 8px}
+.chips.jumps{margin-top:4px;margin-bottom:8px;padding-top:8px;padding-bottom:2px}
 /* a numbered path, not boxes: nothing here is tappable, so nothing looks like a button */
 .steps{list-style:none;counter-reset:st;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4px;margin:14px 0 0;padding:0;position:relative}
 .steps::before{content:"";position:absolute;top:11px;left:16.67%;right:16.67%;border-top:2px dotted var(--line)}
@@ -322,7 +324,7 @@ nav.tabs .cnt{position:absolute;top:6px;left:calc(50% + 8px);background:var(--go
 .drow b{display:block;font-size:15px;line-height:1.25}.drow small{color:var(--mute);font-size:13px}
 .back{margin:10px 0 8px}
 .dcard{background:var(--card);border:2px solid var(--gold);border-radius:20px;padding:16px;margin-bottom:18px}
-.dhead{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.dhead>div:first-child{flex:1 1 auto;min-width:0}.dhead{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
 .dhead .sm{display:inline-flex;gap:6px;align-items:center}.dhead .sm svg{width:18px;height:18px}
 .dml{font-size:clamp(40px,11vw,60px);font-weight:700;line-height:1.15;color:var(--leaf);overflow-wrap:anywhere}
 .dtr{font-size:22px;font-weight:700;color:var(--gold2)}
@@ -374,7 +376,7 @@ label{font-weight:600;font-size:15px}
 .cell.got>span{position:relative}.cell.got>span::after{content:"";position:absolute;top:2px;right:-16px;width:14px;height:14px;border-radius:50%;background:#c4880f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/9px no-repeat}
 .dok{flex:none;margin-inline-start:auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#d39516,#b47a0a);color:#fff}.dok svg{width:14px;height:14px}
 .drow>span:nth-child(2){min-width:0}
-.dcard .lrn.on{background:var(--bg);color:var(--gold2);border:2px solid var(--gold)}.dlrn{margin:12px 0 0;min-height:44px;display:inline-flex;align-items:center;gap:8px}.dlrn svg{width:18px;height:18px}
+.dcard .lrn.on{background:var(--bg);color:var(--gold2);border:2px solid var(--gold)}@media(max-width:360px){.prow .sm,.dlrn{font-size:14px;padding:0 10px;white-space:nowrap}.prow{gap:6px}}.dwrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.dwrow .dml{min-width:0}.dlrn{flex:none;margin:0;min-height:40px;display:inline-flex;align-items:center;gap:8px}.dlrn svg{width:18px;height:18px}
 .chip2.gold{border-color:var(--gold);color:var(--gold2)}.chip2.gold.on{background:var(--gold2);border-color:var(--gold2);color:var(--bg)}
 .boxes div:last-child i{background:linear-gradient(#d39516,#b47a0a)}.lesson.lg .st i{font-style:normal;opacity:.35}
 .unit{font-size:20px;margin-top:30px}
@@ -1586,8 +1588,8 @@ function abcView(){
   return `<main class="wrap"><div class="ahead"><h1>How the script works</h1><p>Tap a letter${canSpeak()?" to hear it":" for details"}.</p></div>
 <ol class="steps four">${[["Syllables","ക is ka"],["Vowels","short, long"],["Consonants","a 5 × 5 grid"],["Extras","chillu, joins"]].map(([t,d])=>`<li><b>${t}</b><small>${d}</small></li>`).join("")}</ol>
 <details class="more"><summary>More about how it works</summary><div class="how">${how.map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join("")}</div></details>
-<div class="chips jumps" role="navigation" aria-label="Jump to a section">${[["Vowels","Vowels ·"],["Consonants","Consonants"],["Vowel signs","Vowel signs"],["Chillu","Chillu"],["Joined","Joined"],["Numbers","Malayalam numerals"]].map(([t,h])=>`<button class="chip2" data-jump="${h}">${t}</button>`).join("")}</div>
-<div class="detail" id="detail"><div><div><span class="ml" id="d-ml">അ</span><p><b id="d-tr">a</b><br><span id="d-hint">Vowel · short (long form ആ)</span></p></div><p class="dtip" id="d-tip">${esc(HINT["അ"])}</p></div></div>
+<div class="apin"><div class="chips jumps" role="navigation" aria-label="Jump to a section">${[["Vowels","Vowels ·"],["Consonants","Consonants"],["Vowel signs","Vowel signs"],["Chillu","Chillu"],["Joined","Joined"],["Numbers","Malayalam numerals"]].map(([t,h])=>`<button class="chip2" data-jump="${h}">${t}</button>`).join("")}</div>
+<div class="detail" id="detail"><div><div><span class="ml" id="d-ml">അ</span><p><b id="d-tr">a</b><br><span id="d-hint">Vowel · short (long form ആ)</span></p></div><p class="dtip" id="d-tip">${esc(HINT["അ"])}</p></div></div></div>
 <h2 class="sec">Vowels · സ്വരങ്ങൾ</h2><p class="tip">Five short/long pairs. The long letter is often the short one with an extra loop, hook or sign.</p>
 <div class="scroll"><table class="cg"><thead><tr><th></th><th>Short</th><th>Long</th></tr></thead><tbody>
 ${VP.map(([s,l])=>`<tr><th scope="row">${esc(ROM[s])} / ${esc(ROM[l])}</th><td>${cell(s)}</td><td>${cell(l)}</td></tr>`).join("")}</tbody></table></div>
@@ -2198,9 +2200,8 @@ function wordCard(e,unknown,back){
   const tr=unknown?spoken(info).join(""):e.tr;
   const sp=canSpeak();
   return `<article class="dcard" aria-label="${esc(e.ml)}">
-${back?`<div class="dpin"><div class="prow">${back}${sp?`<button class="sm hear" data-speak="${esc(e.ml)}">${SPK} Hear word</button>`:""}</div>`:""}<div class="dhead"><div><div class="dml ml">${esc(e.ml)}</div><div class="dtr">${esc(tr)}</div><div class="den">${unknown?"Not in this dictionary yet, but here is how it is built.":esc(e.en)}</div>${e.cat?`<span class="badge">${esc(e.cat)}</span>`:""}</div>
+${back?`<div class="dpin"><div class="prow">${back}${sp?`<button class="sm hear" data-speak="${esc(e.ml)}">${SPK} Hear word</button>`:""}</div>`:""}<div class="dhead"><div><div class="dwrow"><div class="dml ml fit">${esc(e.ml)}</div>${!unknown&&DICT.includes(e)?(dLearned(e.ml)?`<button class="sm lrn on dlrn" data-dlearn="${DICT.indexOf(e)}" aria-pressed="true" title="Tap to undo">${CHK} Learned</button>`:`<button class="sm lrn dlrn" data-dlearn="${DICT.indexOf(e)}" aria-pressed="false">Mark as learned</button>`):""}</div><div class="dtr">${esc(tr)}</div><div class="den">${unknown?"Not in this dictionary yet, but here is how it is built.":esc(e.en)}</div>${e.cat?`<span class="badge">${esc(e.cat)}</span>`:""}</div>
 ${sp&&!back?`<button class="sm" data-speak="${esc(e.ml)}">${SPK} Hear word</button>`:""}</div>${back?"</div>":""}
-${!unknown&&DICT.includes(e)?(dLearned(e.ml)?`<button class="sm lrn on dlrn" data-dlearn="${DICT.indexOf(e)}" aria-pressed="true">${CHK} Learned <small>· tap to undo</small></button>`:`<button class="sm lrn dlrn" data-dlearn="${DICT.indexOf(e)}" aria-pressed="false">Mark as learned</button>`):""}
 <h3>Letter by letter</h3>
 ${akChips(aks,info,sp)}
 <p class="sound">Say it: ${spoken(info).map(s=>`<span>${esc(s)}</span>`).join(" · ")} → <b>${esc(tr)}</b></p>
@@ -2401,7 +2402,7 @@ function sailBoat(){
   g.animate([{transform:`translateX(${a}px)`},{transform:`translateX(${b}px)`}],{duration:dur,iterations:Infinity,delay:-(Date.now()%dur)});
 }
 function render(){
-  queueMicrotask(syncBack);queueMicrotask(sailBoat);
+  queueMicrotask(syncBack);queueMicrotask(sailBoat);queueMicrotask(()=>abcSpy());
   const tabs=document.getElementById("tabs");
   if(who&&TABS.includes(view.name))LS.set(TABK,view.name==="speak"?{name:"speak",topic:view.topic||null,sid:view.sid||null}:{name:view.name});
   if(!who&&!busy())view={name:"who"};
@@ -2426,7 +2427,8 @@ function render(){
 }
 app.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.jump){const h=[...app.querySelectorAll("h2.sec")].find(x=>x.textContent.startsWith(b.dataset.jump));if(h)h.scrollIntoView({block:"start"});return}
+  if(b.dataset.jump){const h=jumpHead(b.dataset.jump),pin=app.querySelector(".apin");
+    if(h)window.scrollTo({top:h.getBoundingClientRect().top+window.scrollY-(pin?pin.offsetHeight:0)-10});abcSpy(b);return}
   const v=view;
   if(b.id==="home-hide"){try{localStorage.setItem("ml-home-card","hidden")}catch(e){}const h=b.closest(".home");if(h)h.remove();return}
   if(b.dataset.lesson){startLesson(+b.dataset.lesson);window.scrollTo(0,0);return}
@@ -2552,6 +2554,20 @@ app.addEventListener("submit",e=>{
   if(profiles.some(p=>(p.name||"").toLowerCase()===n.toLowerCase())){if(msg)msg.textContent="There is already a learner with that name.";return}
   createProfile(n);
 });
+// Alphabet: highlight the chip for the section under the pinned bar (or the one just tapped), and keep it in view
+const jumpHead=t=>[...app.querySelectorAll("h2.sec")].find(x=>x.textContent.startsWith(t));
+// a tapped chip stays highlighted until the reader scrolls by hand (the last sections can't reach the top of the screen)
+let spyLock=null;for(const e of ["touchstart","wheel","keydown"])window.addEventListener(e,()=>{spyLock=null},{passive:true});
+function abcSpy(force){
+  if(view.name!=="abc")return;const pin=app.querySelector(".apin");if(!pin)return;
+  const chips=[...pin.querySelectorAll("[data-jump]")],line=pin.getBoundingClientRect().bottom+24;
+  if(force)spyLock=force;let on=spyLock&&chips.includes(spyLock)?spyLock:chips[0];
+  if(!spyLock)for(const c of chips){const h=jumpHead(c.dataset.jump);if(h&&h.getBoundingClientRect().top<=line)on=c}
+  for(const c of chips){const a=c===on;c.classList.toggle("on",a);if(a)c.setAttribute("aria-current","true");else c.removeAttribute("aria-current")}
+  const row=on.parentElement,l=on.offsetLeft,r=l+on.offsetWidth;
+  if(l<row.scrollLeft+24||r>row.scrollLeft+row.clientWidth-24)row.scrollLeft=l-(row.clientWidth-on.offsetWidth)/2;
+}
+let spyT=0;window.addEventListener("scroll",()=>{if(view.name!=="abc"||spyT)return;spyT=requestAnimationFrame(()=>{spyT=0;abcSpy()})},{passive:true});
 let rz=0;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{fitText();sailBoat();const cv=document.getElementById("pad");if(view.name==="wsess"&&ws&&ws.phase==="draw"&&cv&&Math.abs(cv.getBoundingClientRect().width-ws.W)>2){ws.result=null;render()}},200)});
 render();
 connect();
