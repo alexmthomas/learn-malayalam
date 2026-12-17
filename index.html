@@ -87,6 +87,9 @@ nav.tabs button[aria-current=page] .ml{color:var(--gold2)}
 .q.en{font-family:"Google Sans","Noto Sans Malayalam",sans-serif;font-size:clamp(28px,7vw,40px)}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
 .opts.one{grid-template-columns:minmax(0,1fr)}
+.ow{position:relative;display:grid}.ow .opt{padding-right:54px}
+.oplay{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--leaf);background:color-mix(in srgb,var(--leaf) 12%,transparent)}
+.oplay svg{width:22px;height:22px}.kicker .tip svg{width:15px;height:15px;vertical-align:-2px}
 .opt{background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;min-height:64px;padding:10px 12px;font-size:18px;font-weight:600}
 .opt.ml{font-size:28px;font-weight:700;padding-top:14px}
 .opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}
@@ -1733,7 +1736,10 @@ ${canSpeak()?`<button class="say" id="say" aria-label="Hear it">${SPK} Hear it</
     const mlOpt=q.field==="ml";
     const long=q.opts.some(o=>String(o[q.field]).length>16);
     const opts=q.opts.map((o,j)=>{let c="opt"+(mlOpt?" ml":"");if(a){if(o.key===it.key)c+=" ok";else if(j===a.pick)c+=" bad"}
-      return `<button class="${c}" data-opt="${j}" id="opt-${j}" ${a?"disabled":""}>${esc(o[q.field])}</button>`}).join("");
+      const btn=`<button class="${c}" data-opt="${j}" id="opt-${j}" ${a?"disabled":""}>${esc(o[q.field])}</button>`;
+      // sound questions: each spelling can be heard, since romanization alone is open to interpretation
+      return q.type==="ml2tr"?`<div class="ow">${btn}<button class="oplay" data-speak="${esc(o.ml)}" aria-label="Hear ${esc(o[q.field])}">${SPK}</button></div>`:btn}).join("");
+    if(q.type==="ml2tr")ask+=`<br><span class="tip">Tap ${SPK} to hear each choice.</span>`;
     s=`<p class="kicker">${ask}</p>${prompt}<div class="opts${long||mlOpt&&q.opts.some(o=>o.ml.length>10)?" one":""}">${opts}</div>${fb}`;
   }else if(v.srs){
     const left=dueNow().length,nx=nextDue();
