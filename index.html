@@ -273,13 +273,15 @@ nav.tabs .cnt{position:absolute;top:6px;left:calc(50% + 8px);background:var(--go
 .ulock .ut{font:700 19px/1.2 "Google Sans","Noto Sans Malayalam",sans-serif;color:var(--mute)}.ulock .un{font-size:14px;color:var(--mute);white-space:nowrap}
 .ulock .un::after{content:" ›";font-size:18px}.ulock[open] .un::after{content:" ⌄"}
 .sctl.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sctl.two .sm{justify-content:center;padding-inline:8px}
-.steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:520px){.steps.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}.steps.four::before{left:12.5%;right:12.5%}
 .more{margin-top:8px}.more summary{cursor:pointer;color:var(--leaf);font-weight:700;min-height:44px;display:flex;align-items:center}.more .how{margin-top:0}
 .chips.jumps{margin-top:4px}h2.sec{scroll-margin-top:12px}
-.steps{list-style:none;counter-reset:st;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 0;padding:0}
-.steps li{counter-increment:st;display:grid;align-content:start;justify-items:center;text-align:center;gap:1px;padding:10px 4px;background:var(--card);border-radius:14px}
-.steps li::before{content:counter(st);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--leaf);color:#fff;font:700 13px/1 "Google Sans",sans-serif;margin-bottom:4px}
-.steps b{font-size:15px;line-height:1.2;color:var(--ink)}.steps small{font-size:13px;color:var(--mute);line-height:1.25}
+/* a numbered path, not boxes: nothing here is tappable, so nothing looks like a button */
+.steps{list-style:none;counter-reset:st;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4px;margin:14px 0 0;padding:0;position:relative}
+.steps::before{content:"";position:absolute;top:11px;left:16.67%;right:16.67%;border-top:2px dotted var(--line)}
+.steps li{counter-increment:st;display:grid;align-content:start;justify-items:center;text-align:center;gap:1px;position:relative}
+.steps li::before{content:counter(st);display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--leaf);color:var(--leaf);font:700 12px/1 "Google Sans",sans-serif;margin-bottom:4px}
+.steps b{font-size:14px;line-height:1.2;color:var(--ink)}.steps small{font-size:12.5px;color:var(--mute);line-height:1.25}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}
 .how div{background:var(--card);border-radius:16px;padding:12px 14px}
 .how b{display:block;color:var(--leaf);font:700 19px/1.2 "Google Sans","Noto Sans Malayalam",sans-serif}
@@ -1566,7 +1568,7 @@ function abcView(){
     ["Consonants form a grid","25 consonants sit in five rows, ordered from the throat to the lips. Each row runs plain, breathy, voiced, voiced breathy, nasal."],
     ["Then come the extras","Glide sounds, hissing sounds, three special Malayalam sounds, vowel-less chillu letters, and joined letters for clusters such as മ്മ."]];
   return `<main class="wrap"><div class="ahead"><h1>How the script works</h1><p>Tap a letter${canSpeak()?" to hear it":" for details"}.</p></div>
-<ol class="steps four">${[["Syllables","ക is ka, not k"],["Vowel pairs","short and long"],["Consonants","a 5 × 5 grid"],["Extras","chillu, joins"]].map(([t,d])=>`<li><b>${t}</b><small>${d}</small></li>`).join("")}</ol>
+<ol class="steps four">${[["Syllables","ക is ka"],["Vowels","short, long"],["Consonants","a 5 × 5 grid"],["Extras","chillu, joins"]].map(([t,d])=>`<li><b>${t}</b><small>${d}</small></li>`).join("")}</ol>
 <details class="more"><summary>More about how it works</summary><div class="how">${how.map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join("")}</div></details>
 <div class="chips jumps" role="navigation" aria-label="Jump to a section">${[["Vowels","Vowels ·"],["Consonants","Consonants"],["Vowel signs","Vowel signs"],["Chillu","Chillu"],["Joined","Joined"],["Numbers","Malayalam numerals"]].map(([t,h])=>`<button class="chip2" data-jump="${h}">${t}</button>`).join("")}</div>
 <div class="detail" id="detail"><div><div><span class="ml" id="d-ml">അ</span><p><b id="d-tr">a</b><br><span id="d-hint">Vowel · short (long form ആ)</span></p></div><p class="dtip" id="d-tip">${esc(HINT["അ"])}</p></div></div>
