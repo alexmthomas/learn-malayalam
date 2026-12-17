@@ -361,7 +361,11 @@ label{font-weight:600;font-size:15px}
 .how{display:block;margin-top:10px}
 .how div{padding:10px 0;border-bottom:1px solid var(--line)}
 .how div:last-child{border-bottom:0}
-.wcard{padding:14px 2px;border-bottom:1px solid var(--line)}
+.wcard{padding:12px 2px;border-bottom:1px solid var(--line)}
+.wcard .wtop{display:grid;gap:0}.wcard .wtop b{font-size:14px;font-weight:500;color:var(--mute)}.wcard .wg{padding-top:0}
+.wcard .lvls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.wcard .lv{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;min-height:40px}
+.lv i{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--line);font-size:12px}.lv.done i{background:none}
 .ls>.wcard:first-child{border-top:1px solid var(--line)}
 .dcard{padding:0}
 .dpin{position:sticky;top:0;z-index:3;background:var(--bg);padding:4px 0 10px;border-bottom:1px solid var(--line)}
@@ -1125,9 +1129,10 @@ const WG=[
 ];
 // The level 1 tracing animation is switched off for now; set to true to bring it back.
 const SHOW_GUIDE=false;
-const LV=[{n:"Trace",d:"Trace over the faint letter.",pass:80},
- {n:"With hints",d:"Write it on a blank pad. Hint shows the letter for a moment.",pass:75},
- {n:"From memory",d:"Write it from the sound alone.",pass:75}];
+// n: name, s: short button label, h: a few words for the Writing tab's steps, d: the instruction in a session
+const LV=[{n:"Trace",s:"Trace",h:"over the letter",d:"Trace over the faint letter.",pass:80},
+ {n:"With hints",s:"Hints",h:"blank pad",d:"Write it on a blank pad. Hint shows the letter for a moment.",pass:75},
+ {n:"From memory",s:"Memory",h:"by ear",d:"Write it from the sound alone.",pass:75}];
 
 /* ---------------- state & storage ---------------- */
 // Learners live in the artifact database at data/users/<account id>/<learner id>
@@ -1667,11 +1672,10 @@ function writeView(){
   const cards=WG.map(g=>{
     const r=W[g.id]||{lv:0};
     const lvls=LV.map((l,i)=>{const n=i+1,open=r.lv>=n-1,done=r.lv>=n;
-      return `<button class="lv${done?" done":""}" data-wg="${g.id}" data-lv="${n}" id="wl-${g.id}-${n}" ${open?"":"disabled"} aria-label="${l.n}${done?", passed":open?"":", locked"}">${done?"★ ":""}${l.n}</button>`}).join("");
-    return `<div class="wcard"><div class="wtop"><span class="wg ml">${esc(g.c.slice(0,g.id==="ww"?2:5).join(" "))}</span><b>${esc(g.t)}</b></div><div class="lvls">${lvls}</div></div>`}).join("");
-  return `<main class="wrap"><div class="ahead"><h1>Writing</h1><p>Three levels for each set of letters. Pass one to open the next.</p></div>
-<div class="how">${LV.map((l,i)=>`<div><b>Level ${i+1}: ${l.n}</b><p>${l.d}</p></div>`).join("")}</div>
-
+      return `<button class="lv${done?" done":""}" data-wg="${g.id}" data-lv="${n}" id="wl-${g.id}-${n}" ${open?"":"disabled"} aria-label="Level ${n}, ${l.n}${done?", passed":open?"":", locked"}"><i>${done?"★":n}</i>${l.s}</button>`}).join("");
+    return `<div class="wcard"><div class="wtop"><span class="wg ml">${esc(g.c.slice(0,g.id==="ww"?2:5).join(" "))}</span><b>${esc(g.t.replace(/:\s*[\u0D00-\u0D7F\s]+$/,""))}</b></div><div class="lvls">${lvls}</div></div>`}).join("");
+  return `<main class="wrap"><div class="ahead"><h1>Writing</h1><p>Three levels per set. Pass one to open the next.</p></div>
+<ol class="steps">${LV.map(l=>`<li><b>${l.s}</b><small>${l.h}</small></li>`).join("")}</ol>
 <div class="ls" style="margin-top:14px">${cards}</div>${SHOW_GUIDE?`<p class="tip" style="margin-top:16px">Handwriting guides use real pen strokes from the <a href="https://gitlab.com/smc/handwriting" target="_blank" rel="noopener">SMC handwriting project</a> (MIT License, © 2019 Santhosh Thottingal).</p>`:""}<div style="height:20px"></div></main>`;
 }
 function wsessView(){
