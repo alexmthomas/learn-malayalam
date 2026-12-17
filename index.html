@@ -274,7 +274,7 @@ nav.tabs .cnt{position:absolute;top:6px;left:calc(50% + 8px);background:var(--go
 /* Review folded at the top of Learn */
 .rfold{margin:16px 0 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .rfold summary{display:flex;align-items:center;gap:12px;min-height:64px;cursor:pointer;list-style:none}.rfold summary::-webkit-details-marker{display:none}
-.rfold .ri{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--leaf);color:var(--leaf);flex:none}.rfold .ri svg{width:20px;height:20px}
+.rfold .ri{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--leaf);color:#fff;flex:none}.rfold .ri svg{width:20px;height:20px}
 .rfold summary b{display:block;font-size:17px}.rfold summary small{display:block;color:var(--mute);font-size:14px}.rfold summary small.hot{color:var(--gold2);font-weight:700}
 .rfold summary .chev{margin-inline-start:auto;transition:transform .2s}.rfold[open] summary .chev{transform:rotate(90deg)}
 .rfold .rbody{padding-bottom:16px}.rbody .due:not(.ok){border-top:0;padding-top:2px}.rbody .due:not(.ok)>b,.rbody .due:not(.ok)>span{display:none}.rbody .due:not(.ok) .go{margin-top:0}.rfold .rbody>.due:first-child{margin-top:0}
@@ -375,10 +375,11 @@ label{font-weight:600;font-size:15px}
 .ls,.rlist{gap:0}
 .lesson{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 2px;min-height:72px}
 .ls>.lesson:first-child{border-top:1px solid var(--line)}
-.lesson .g{width:48px;height:48px;font-size:23px;background:none;color:var(--leaf);border:2px solid currentColor}
-.lesson.done .g{background:none;color:var(--gold2)}
-.lesson.next .g{background:var(--leaf);border-color:var(--leaf);color:#fff}
-.lesson.lock{opacity:.45}.lesson.lock .g{background:none;color:var(--mute)}
+/* every list icon is a filled circle with white linework: green, gold once finished, grey when locked */
+.lesson .g{width:48px;height:48px;font-size:23px;background:var(--leaf);color:#fff;border:0}
+
+.lesson.next .g{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gold)}
+.lesson.lock{opacity:.45}.lesson.lock .g{background:var(--line);color:var(--mute)}
 .lesson{grid-template-columns:48px minmax(0,1fr) auto}
 .lesson .st{color:var(--mute);font-weight:500}
 .lesson.next .st{color:var(--gold2);font-weight:700}
