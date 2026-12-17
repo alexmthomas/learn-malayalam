@@ -142,6 +142,16 @@ nav.tabs .ti{width:26px;height:26px;margin-top:6px}
 h2.sec{font-size:22px;margin:22px 0 4px;color:var(--leaf)}
 .tip{font-size:15px;color:var(--mute);margin:4px 0 0}
 .banner.home ol{margin:8px 0;padding-left:22px}.banner.home li{margin:3px 0}.banner.home p{margin:8px 0}.banner.home .s{font-size:14px;opacity:.8}
+.hero.hsm{min-height:0}.hero.hsm .t{padding-bottom:64px}
+.who h2.unit{margin-top:18px}.wnote{margin:-2px 0 10px;font-size:14px;color:var(--mute)}
+.pick .chev{margin-inline-start:auto}.chev{font-size:26px;line-height:1;color:var(--mute);padding-inline:4px}
+.addf{margin-top:12px}.addf label{display:block;font-weight:700;margin-bottom:6px}.addf .tip:empty{display:none}
+.addf.first{background:var(--card);border-radius:18px;padding:16px}.addf.first label{font-size:20px}
+.wsub{font-size:15px;color:var(--mute);font-weight:600;margin:26px 0 8px}
+.wopts{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.wopt{display:flex;align-items:center;gap:10px;width:100%;text-align:start;padding:12px 14px;min-height:60px;border-bottom:1px solid var(--line);background:none}
+.wopt b{display:block;font-size:16px}.wopt small{display:block;color:var(--mute);font-size:14px}.wopt .chev{margin-inline-start:auto}
+.wopts .vp{margin:0;padding:10px 14px}.wopts>:last-child{border-bottom:0}
 .acct{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;font-size:15px}
 .banner{background:color-mix(in srgb,var(--gold) 18%,var(--bg));border-radius:14px;padding:12px 14px;font-size:15px;margin-top:14px}
 .empty{background:var(--card);border-radius:20px;padding:24px;margin-top:18px;text-align:center}
@@ -1416,9 +1426,9 @@ function makeQuiz(items,pool,boxOf){
 /* ---------------- screens ---------------- */
 function hero(onWho){
   const done=Object.keys(S.done).length;
-  const inner=onWho?(mode==="cloud"?"":`<div class="stats"><span>${profiles.length} learner${profiles.length===1?"":"s"}</span></div>`)
+  const inner=onWho?""
     :`<div class="stats"><button class="chip" id="switch" aria-label="${who.guest?"Sign in or choose a learner":mode==="cloud"?"Your account":"Switch learner"}">${esc(who.name)} · ${who.guest?"sign in":mode==="cloud"?"account":"switch"}</button><span>${done}/${L.length} lessons</span><span>${S.xp} XP</span><span>${streakNow()} day streak</span></div>`;
-  return `<header class="hero">
+  return `<header class="hero${onWho?" hsm":""}">
 <svg viewBox="0 0 800 280" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Kerala backwaters at sunset with coconut palms and a houseboat">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b4a3b"/><stop offset="1" stop-color="#2f7d5c"/></linearGradient>
 <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6d58"/><stop offset="1" stop-color="#0a3b2f"/></linearGradient></defs>
@@ -1454,11 +1464,6 @@ ${inner}</div>
 const saveLine=()=>who&&who.guest&&view.name!=="who"?"Guest: progress isn't being saved.":mode==="cloud"?"Saved to your Google account."
   :mode==="connecting"?"Connecting to your saved progress…":"Saved on this device only.";
 const noteBox=()=>note?`<div class="banner">${esc(note)}</div>`:"";
-function acct(){
-  if(!fbOn()||mode==="connecting")return "";
-  if(mode==="cloud")return "";
-  return `<div class="banner"><b>Save progress online</b><p style="margin:4px 0 10px">Sign in to keep your progress on any device.</p><button class="sm" data-act="gin">Sign in with Google</button><p class="tip" id="gmsg" aria-live="polite" style="margin:8px 0 0"></p></div>`;
-}
 // signed in: the learner list becomes the person's own account page
 function accountView(){
   if(!who)return hero(true)+`<main class="wrap"><div class="empty"><p>Loading your progress…</p></div></main>`;
@@ -1477,16 +1482,20 @@ function whoView(){
     const d=p.p||{},n=Object.keys(d.done||{}).length,id=esc(p.id);
     if(editId===p.id)return `<div class="pcard edit"><label for="rn-${id}">Name</label><div class="row"><input id="rn-${id}" class="txt" maxlength="30" value="${esc(p.name)}"></div>
 <div class="row"><button class="sm" data-act="ren" data-id="${id}">Save</button>${delId===p.id?`<button class="sm d" data-act="del-y" data-id="${id}">Erase ${esc(p.name)} and all progress</button>`:`<button class="sm d" data-act="del" data-id="${id}">Delete</button>`}<button class="sm" data-act="cancel">Cancel</button></div></div>`;
-    return `<div class="pcard"><button class="pick" data-act="pick" data-id="${id}"><span class="av">${esc((p.name||"?").trim().charAt(0).toUpperCase()||"?")}</span><span><b>${esc(p.name)}</b><span class="s">${n}/${L.length} lessons · ${d.xp||0} XP</span></span></button><button class="sm" data-act="edit" data-id="${id}" aria-label="Edit ${esc(p.name)}">Edit</button></div>`}).join("");
+    return `<div class="pcard"><button class="pick" data-act="pick" data-id="${id}"><span class="av">${esc((p.name||"?").trim().charAt(0).toUpperCase()||"?")}</span><span><b>${esc(p.name)}</b><span class="s">${n}/${L.length} lessons · ${d.xp||0} XP</span></span><span class="chev" aria-hidden="true">›</span></button><button class="sm" data-act="edit" data-id="${id}" aria-label="Edit ${esc(p.name)}">Edit</button></div>`}).join("");
   const conn=mode==="connecting";
   const old=oldData();
-  return hero(true)+`<main class="wrap"><h2 class="unit">Who’s learning?<small>${esc(saveLine())}</small></h2>${noteBox()}${acct()}
+  const none=!profiles.length;
+  // the main task (pick or add a learner) first; other ways in and settings in one compact list below
+  const opt=(act,t,d)=>`<button class="wopt" data-act="${act}"><span><b>${t}</b><small>${d}</small></span><span class="chev" aria-hidden="true">›</span></button>`;
+  const opts=[fbOn()&&!conn?opt("gin","Sign in with Google","Keep your progress on any device"):"",
+    opt("guest","Try it without saving","Progress is lost when you close the page"),
+    old?opt("import",`Bring in progress from before`,`${old.xp} XP, ${Object.keys(old.done).length} lessons`):""].join("");
+  return hero(true)+`<main class="wrap who"><h2 class="unit">Who’s learning?<small>${esc(saveLine())}</small></h2>${note?`<p class="wnote">${esc(note)}</p>`:""}
 ${conn?`<div class="empty"><p>Loading learners…</p>${slow?`<p class="tip">Still loading.</p><button class="go alt" data-act="local">Continue on this device only</button>`:""}</div>`:`
-<div class="ls">${list||`<p class="tip">No learners yet.</p>`}</div>
-<form id="addf" class="pcard edit" style="margin-top:14px"><label for="pname">Add a learner</label><div class="row"><input id="pname" class="txt" maxlength="30" autocomplete="off" placeholder="Name"><button class="sm add" type="submit">Add</button></div><p class="tip" id="addmsg"></p></form>
-<div class="banner" style="margin-top:14px"><b>Just trying it out?</b><p style="margin:4px 0 10px">You can use the app without signing in or adding a learner, but your progress won't be saved. It will be lost when you close or reload the page.</p><button class="sm" data-act="guest">Continue without saving</button></div>
-${old?`<button class="go alt" data-act="import">Bring in progress from before (${old.xp} XP, ${Object.keys(old.done).length} lessons)</button>`:""}`}
-${voicePick()}
+${none?"":`<div class="ls">${list}</div>`}
+<form id="addf" class="addf${none?" first":""}"><label for="pname">${none?"What’s your name?":"Add a learner"}</label><div class="row"><input id="pname" class="txt" maxlength="30" autocomplete="off" placeholder="Name"><button class="sm add" type="submit">${none?"Start":"Add"}</button></div><p class="tip" id="addmsg"></p></form>
+<h3 class="wsub">More options</h3><div class="wopts">${opts}${voicePick()}</div><p class="tip" id="gmsg" aria-live="polite"></p>`}
 </main>`;
 }
 function learnView(){
